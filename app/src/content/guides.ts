@@ -2,11 +2,11 @@
    (fast, readable by search engines), each one pointing to the calculator. Numbers come from the same data as the app.
    Relative imports only: vite.config.js loads this file. Facts checked 5 Nov 2026 against the sources listed per page. */
 import { DEFAULT_GOV } from "../lib/gov";
-import { withFine } from "../lib/tax";
+import { athensToday, rollGov, withFine } from "../lib/tax";
 import { GUIDE_LINKS } from "./guideLinks";
 import { CREDIT } from "./credit";
 
-const g = DEFAULT_GOV;
+const g = rollGov(DEFAULT_GOV, athensToday());
 const y = g.taxYear;
 const eur = (n: number) => new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR" }).format(n);
 const dmy = (iso: string) => iso.split("-").reverse().map((x) => String(+x)).join("/");

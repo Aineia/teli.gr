@@ -1,113 +1,102 @@
-// Checks AADE for road-tax news. GitHub runs it every Monday and Thursday (.github/workflows/publish.yml).
-// - New AADE announcements a vehicle owner may need (road tax, myCAR, off-the-road, plates, transfers…) are added to the site (src/content/aade-data.ts).
-// - It opens a GitHub issue (GitHub emails you) when there's a new announcement, when the numbers in the law
-//   article change, or when AADE can't be read for two weeks.
-// - It never changes tax amounts by itself: those need a person to check them.
-// Run by hand with:  node scripts/check-aade.mjs   (in the app folder)
+// Bounded official-source collection. Headlines update automatically; news never rewrites tax rules.
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { athensDate, dateFromUrl, htmlToText, lawFingerprint, mainContent, mergeNotices } from "../functions/logic.js";
+import { athensDate } from "../functions/logic.js";
+import { digest, mergeNews, parsePage, relevant } from "./news-logic.mjs";
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DATA = join(APP, "src", "content", "aade-data.ts");
-const STATE = join(APP, "scripts", "aade-state.json");
-// AADE's list of press releases, pages 1 and 2 (about 30 announcements). Each item has a one-line summary,
-// so the check needs only these 2 requests. AADE blocks rapid requests, so it waits between them.
-const NEWS_PAGES = ["https://www.aade.gr/deltia-typoy-anakoinoseis", "https://www.aade.gr/deltia-typoy-anakoinoseis?page=1"];
-const LAW_URL = "https://www.taxheaven.gr/law/5177/2025/arthro/55";
-// Greek accents move (τέλη, τελών, τέλους), so accents are removed before matching.
-const plain = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-// What a vehicle owner may need to act on: road tax, myCAR, off-the-road, plates, transfer, registration tax, EVs, motorbikes.
-const RELEVANT = [/τελ(η|ων|ους|ος)\s+κυκλοφορ/, /\bmycar\b/, /\bmyauto\b/, /ακινησι/, /πινακιδ/, /μεταβιβασ\w*\s+(του\s+|των\s+)?οχημ/,
-  /τελ(ος|ους)\s+ταξινομ/, /ηλεκτρικ\w*\s+(αυτοκινητ|οχημ)/, /μοτοσικλετ/, /(ιδιοκτητ|κατοχ)\w*\s+(ι\.?χ\.?|οχημ|αυτοκινητ)/];
-// AADE also announces customs seizures ("κατασχέθηκαν οχήματα…"): not news for owners.
-const IGNORE = [/λαθρ/, /κατασχ/, /δεσμευ/, /συλληψ/, /εντοπισ/, /διακινησ/, /ναρκωτ/];
-const relevant = (title) => { const t = plain(title); return RELEVANT.some((k) => k.test(t)) && !IGNORE.some((k) => k.test(t)); };
-const FIXTURES = process.env.CHECK_FIXTURES; // tests only: a folder of saved pages instead of the internet
-
-async function get(url) {
-  if (FIXTURES) {
-    const f = join(FIXTURES, url.replace(/^https?:\/\//, "").replace(/[^a-z0-9]+/gi, "_") + ".html");
-    if (!existsSync(f)) throw new Error(`no fixture for ${url}`);
-    return readFileSync(f, "utf8");
-  }
-  const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; teli-kykloforias road-tax checker)", "accept-language": "el" }, signal: AbortSignal.timeout(20000) });
-  if (!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
-  return r.text();
-}
-
-// aade-data.ts is plain JSON after the "=" sign, so it can be read and written without a TypeScript tool.
-const src = readFileSync(DATA, "utf8");
-const start = src.indexOf("= {") + 2, end = src.lastIndexOf("}") + 1;
+const DATA = join(APP, "src/content/aade-data.ts"), STATE = join(APP, "scripts/aade-state.json");
+const sources = JSON.parse(readFileSync(join(APP, "src/content/news-sources.json"), "utf8"));
+const src = readFileSync(DATA, "utf8"), start = src.indexOf("= {") + 2, end = src.lastIndexOf("}") + 1;
+if (start < 2) throw new Error("News data must contain a JSON object");
 const data = JSON.parse(src.slice(start, end));
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : {};
-state.seen ??= []; state.lawFp ??= null; state.failures ??= 0;
+state.sources ??= {}; state.digests ??= {};
+const fixtures = process.env.CHECK_FIXTURES;
+const now = new Date().toISOString().replace(/\.\d+Z$/, "Z"), today = athensDate();
+const pause = (ms) => fixtures ? Promise.resolve() : new Promise((r) => setTimeout(r, ms));
 
-const today = athensDate();
-const added = [], alerts = [], problems = [];
-let newsOk = false;
-
-// Items on a list page: <a href="/deltia-typoy-anakoinoseis/.../deltio-typoy-DDMMYYYY">Δελτίο Τύπου … <div class="subtitle">summary</div></a>
-function items(html) {
-  const out = new Map();
-  for (const m of html.matchAll(/<a\b[^>]*?href="([^"#?]*\/deltia-typoy-anakoinoseis\/[^"#?]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
-    const url = "https://www.aade.gr" + m[1].replace(/^https?:\/\/(www\.)?aade\.gr/i, "");
-    const date = dateFromUrl(url, null);
-    if (!date || out.has(url)) continue;
-    const sub = (m[2].match(/class="subtitle"[^>]*>([\s\S]*?)<\/div>/i) || [])[1] || "";
-    out.set(url, { url, date, title: htmlToText(sub) || htmlToText(m[2]) });
+async function get(url, source) {
+  if (fixtures) return readFileSync(join(fixtures, url.replace(/^https?:\/\//, "").replace(/[^a-z0-9]+/gi, "_") + ".html"), "utf8");
+  let last;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      // Preserve publisher-tested headers; AADE and Finance reject different client signatures.
+      const r = await fetch(url, { headers: { "user-agent": source.userAgent || "Mozilla/5.0 (compatible; teli-kykloforias road-tax checker)", "accept-language": "el" }, signal: AbortSignal.timeout(25000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!source.hosts.includes(new URL(r.url).hostname)) throw new Error("Redirected outside the official source");
+      if (Number(r.headers.get("content-length")) > 2_000_000) throw new Error("Response too large");
+      let total = 0; const chunks = [];
+      for await (const chunk of r.body) {
+        total += chunk.length;
+        if (total > 2_000_000) throw new Error("Response too large");
+        chunks.push(chunk);
+      }
+      return Buffer.concat(chunks).toString("utf8");
+    } catch (e) { last = e; if (attempt === 0) await pause(5000); }
   }
-  return [...out.values()];
+  throw last;
 }
-const pause = (ms) => (FIXTURES ? Promise.resolve() : new Promise((r) => setTimeout(r, ms)));
 
-try {
-  const firstRun = state.seen.length === 0;
-  const all = [];
-  for (const [i, page] of NEWS_PAGES.entries()) {
+const incoming = [], health = [], problems = [];
+let changedCount = 0;
+// Sources are independent; one blocked ministry must not stop successful AADE updates.
+await Promise.all(sources.map(async (source) => {
+  const previous = state.sources[source.id] ?? {};
+  // Migrate the historical stamp as AADE-only, never as proof that the new sources were checked.
+  const lastGood = previous.checkedAt ?? (source.id === "aade" ? data.checkedAt || null : null);
+  let complete = true, count = 0;
+  for (const [i, url] of source.pages.entries()) {
     if (i) await pause(8000);
-    try { all.push(...items(await get(page))); } catch (e) { if (!i) throw e; problems.push(`Page 2 skipped: ${e.message}`); }
+    try {
+      const items = parsePage(await get(url, source), source);
+      count += items.length;
+      for (const n of items) {
+        const fp = digest(n), changed = state.digests[n.url] !== fp;
+        // Re-evaluate edited headlines and the latest backlog on first setup.
+        const matches = relevant(n.title, n.summary);
+        if (matches) { incoming.push(n); if (changed) changedCount++; }
+        else data.notices = data.notices.filter((old) => old.url !== n.url);
+        state.digests[n.url] = fp;
+      }
+    } catch (e) { complete = false; problems.push(`${source.id}: ${url}: ${e.message}${e.cause?.code ? ` (${e.cause.code})` : ""}`); }
   }
-  if (!all.length) throw new Error("no announcements found on the page (has AADE changed its layout?)");
-  newsOk = true;
-  for (const it of all) {
-    if (state.seen.includes(it.url)) continue;
-    state.seen.push(it.url);
-    if (firstRun) continue; // the first run only learns what already exists
-    if (relevant(it.title)) added.push({ date: it.date, title: it.title.slice(0, 200), url: it.url, source: "aade.gr" });
-  }
-  state.seen = state.seen.slice(-400);
-} catch (e) { problems.push(`Couldn't read AADE's announcements: ${e.message}`); }
-
-try {
-  const fp = lawFingerprint(mainContent(await get(LAW_URL)));
-  if (state.lawFp && state.lawFp !== fp) alerts.push(`The numbers in the road-tax law article changed: ${LAW_URL}\nCheck the amounts. If they changed, the calculator needs an update (app/src/lib/gov.ts).`);
-  state.lawFp = fp;
-} catch (e) { problems.push(`Couldn't read the law article: ${e.message}`); }
-
-state.failures = newsOk ? 0 : state.failures + 1;
-if (state.failures === 4) alerts.push(`The automatic check couldn't read AADE for two weeks in a row.\n${problems.join("\n")}\nThe site still works with the data it has.`);
-
-if (added.length) data.notices = mergeNotices(data.notices, added).map(({ date, title, url, source }) => ({ date, title, url, source }));
-if (newsOk) data.checkedAt = new Date().toISOString().replace(/\.\d+Z$/, "Z");
-writeFileSync(DATA, src.slice(0, start) + JSON.stringify(data, null, 2) + src.slice(end));
+  state.sources[source.id] = { checkedAt: complete ? now : lastGood, failures: complete ? 0 : (previous.failures || 0) + 1 };
+  health.push({ id: source.id, label: source.label, url: source.url, status: complete ? "ok" : "error", checkedAt: complete ? now : lastGood, attemptedAt: now, items: count });
+}));
+health.sort((a, b) => sources.findIndex((s) => s.id === a.id) - sources.findIndex((s) => s.id === b.id));
+data.schema = 2;
+data.attemptedAt = now;
+data.sources = health;
+data.notices = mergeNews(data.notices, incoming, today);
+// Global date refers to the latest successful AADE news check, not law verification.
+data.checkedAt = health.find((s) => s.id === "aade").checkedAt || data.checkedAt;
+state.schema = 2;
+state.digests = Object.fromEntries(Object.entries(state.digests).slice(-2000));
+delete state.lawFp; delete state.seen; delete state.failures;
+writeFileSync(DATA, 'import type { NewsData } from "../lib/news-data";\n\n// Generated by the official-source collector. Tax rules are stored separately.\nexport const AADE_DATA: NewsData = ' + JSON.stringify(data, null, 2) + ';\n');
 writeFileSync(STATE, JSON.stringify(state, null, 2) + "\n");
 
-// Tell the owner. On GitHub this opens an issue, and GitHub emails it to you.
-const lines = [
-  ...added.map((n) => `New AADE announcement for vehicle owners (now shown on your site):\n${n.title}\n${n.url}\nIf it changes the deadline or the amounts, the calculator itself still needs an update.`),
-  ...alerts,
-];
-const summary = [`AADE check ${today}: ${added.length} new announcement(s), ${alerts.length} alert(s).`, ...problems].join("\n");
+const failed = health.filter((s) => s.status !== "ok");
+const summary = [`Vehicle news ${today}: ${changedCount} matching new/edited item(s); ${health.length - failed.length}/${health.length} sources checked.`, ...health.map((s) => `${s.id}: ${s.status}; last complete check: ${s.checkedAt || "never"}; ${s.items} items parsed`), ...problems].join("\n");
 console.log(summary);
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.replace(/\n/g, "\n\n") + "\n");
-if (lines.length) {
-  const title = added.length ? `AADE: ${added[0].title}`.slice(0, 120) : "Road-tax site: please check";
-  const body = lines.join("\n\n---\n\n");
-  if (process.env.GITHUB_ACTIONS) {
-    try { execFileSync("gh", ["issue", "create", "--title", title, "--body", body], { stdio: "inherit" }); }
-    catch (e) { console.log(`Could not open an issue: ${e.message}\n${body}`); }
-  } else console.log(`\n${title}\n${body}`);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n\`\`\`text\n${summary}\n\`\`\`\n`);
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `failed=${failed.length > 0}\n`);
+// One persistent operational issue; do not make a new issue for each headline.
+if (process.env.GITHUB_ACTIONS === "true" && process.env.NEWS_NOTIFY === "1") {
+  try {
+    const title = "Vehicle news: source checks need attention";
+    const issues = JSON.parse(execFileSync("gh", ["issue", "list", "--state", "open", "--search", `${title} in:title`, "--json", "number,title"], { encoding: "utf8" }));
+    const issue = issues.find((i) => i.title === title);
+    if (failed.length) {
+      const args = issue ? ["issue", "edit", String(issue.number)] : ["issue", "create", "--title", title];
+      execFileSync("gh", [...args, "--body", `${summary}\n\nSuccessful sources still publish. Failed sources retain their last successful dates and news. The workflow fails visibly after deployment and retries on the next six-hour schedule.`], { stdio: "inherit" });
+    } else if (issue) execFileSync("gh", ["issue", "close", String(issue.number), "--reason", "completed"], { stdio: "inherit" });
+  } catch (e) { console.error(`::error::Could not update source-health issue: ${e.message}`); process.exitCode = 1; }
+}
+if (failed.length) {
+  console.error("::error::Some official-source checks failed. Publish retained/partial data, then mark the workflow failed.");
+  process.exitCode = 1;
 }

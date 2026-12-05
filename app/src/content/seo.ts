@@ -2,6 +2,7 @@
    (React replaces it on load), hreflang links between the languages, FAQ structured data and share image.
    Uses relative imports only, because vite.config.js loads this file directly. */
 import { DEFAULT_GOV } from "../lib/gov";
+import { athensToday, rollGov } from "../lib/tax";
 import { el } from "../i18n/el";
 import { en } from "../i18n/en";
 import { zh } from "../i18n/zh";
@@ -22,7 +23,7 @@ export const PAGES: Record<SeoLang, { path: string; og: string; locale: string }
 };
 const LANG_LIST = Object.keys(PAGES) as SeoLang[];
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const g = DEFAULT_GOV;
+const g = rollGov(DEFAULT_GOV, athensToday());
 
 export function seoHead(siteUrl: string, lang: SeoLang = "el") {
   const t = D[lang]; const page = PAGES[lang];

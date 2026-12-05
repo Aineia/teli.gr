@@ -19,6 +19,8 @@ import { cn } from "@/lib/utils";
 import { BandTable, EUR, EUR0, InfoTip, MotoIcon, N, PlateMark, Question, RATE, SectionCard, StepNumber, Stepper, fmtDate, monthName } from "@/components/bits";
 import { CcChart, Co2Chart } from "@/components/TaxChart";
 import { useGov } from "@/lib/gov";
+import { useNow } from "@/lib/clock";
+import { staleNews } from "@/lib/news-data";
 import { track } from "@/lib/track";
 import { AlertsCard, AlertVote } from "@/components/AlertsCard";
 import { CookieBanner, PrivacyDialog } from "@/components/Privacy";
@@ -87,7 +89,8 @@ export default function App() {
     f(); window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f);
   }, []);
   const togglePrivacy = (o: boolean) => { setPrivacyOpen(o); if (!o && location.hash === "#privacy") history.replaceState(null, "", location.pathname + location.search); };
-  const { gov, source } = useGov();
+  const now = useNow();
+  const { gov, source } = useGov(now);
   const [s, setS] = React.useState<State>(load);
   const update = (patch: Partial<State>) => setS((p) => ({ ...p, touched: true, ...patch }));
   const patchV = (patch: Partial<Vehicle>) => setS((p) => ({ ...p, touched: true, vehicles: p.vehicles.map((v) => (v.id === p.active ? { ...v, ...patch } : v)) }));
@@ -95,7 +98,6 @@ export default function App() {
   React.useEffect(() => { document.documentElement.dataset.text = s.text; }, [s.text]);
   React.useEffect(() => { document.querySelectorAll(".plate-year").forEach((n) => (n.textContent = String(gov.taxYear))); document.title = t.meta.docTitle(gov.taxYear); }, [gov.taxYear, t]);
 
-  const now = React.useMemo(() => new Date(), []);
   const stage = stageFor(gov, now);
   const days = daysLeft(gov, now);
   const deadlineLong = fmtDate(gov.deadline, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -195,6 +197,7 @@ export default function App() {
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
             <span>{t.intro.trust(fmtDate(gov.checkedAt, { day: "numeric", month: "short", year: "numeric" }))}</span>
           </p>
+          {staleNews(gov, now.getTime()) && <p className="-mt-2 text-sm text-warn" role="status">{t.news.delayed}</p>}
           <p className="max-w-[62ch] text-base text-muted-foreground sm:text-lg">{t.intro.lead(e.needsValue ? 4 : 3)}</p>
           <div className={cn("grid gap-2 rounded-2xl border-2 px-4 py-3", stage === 0 ? "border-[hsl(146_45%_80%)] bg-brand-soft" : "border-[hsl(4_70%_85%)] bg-danger-soft")}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -202,7 +205,7 @@ export default function App() {
               {stage === 0 ? (
                 <>
                   <span><strong className="font-bold">{t.intro.deadline}</strong> {deadlineLong}</span>
-                  <Badge variant="solid" className="num">{t.intro.daysLeft(days)}</Badge>
+                  <Badge variant="solid" className="num">{athensToday(now) === gov.deadline ? t.news.dueToday : t.intro.daysLeft(days)}</Badge>
                 </>
               ) : (
                 <span><strong className="font-bold">{t.intro.expired(deadlineShort, Math.round(stagePct(gov, stage) * 100))[0]}</strong> {t.intro.expired(deadlineShort, Math.round(stagePct(gov, stage) * 100))[1]}</span>
@@ -431,12 +434,12 @@ export default function App() {
             onPointerMove={(ev) => { if (dragY.current !== null && dragY.current - ev.clientY > 24) { dragY.current = null; setSheetOpen(true); } }}
             onPointerUp={() => { dragY.current = null; }}>
             <DrawerTrigger asChild>
-              <button type="button" className="mx-auto grid w-full max-w-6xl gap-2 pb-3 pt-2 text-left" aria-label={t.answer.peekAria(EUR.format(result.tax))}>
+              <button type="button" className="mx-auto grid w-full max-w-6xl gap-2 pb-3 pt-2 text-left" aria-label={t.answer.peekAria(EUR.format(payToday))}>
                 <span className="mx-auto h-1.5 w-12 rounded-full bg-input" aria-hidden="true" />
                 <span className="flex items-center gap-3">
                   <span className="grid min-w-0">
-                    <span className="text-sm text-muted-foreground">{result.exempt ? t.answer.peekExempt : t.answer.peekPay(deadlineShort)}</span>
-                    <span className={cn("num text-2xl font-extrabold leading-tight", result.exempt && "text-brand")}>{EUR.format(result.tax)}</span>
+                    <span className="text-sm text-muted-foreground">{result.exempt ? t.answer.peekExempt : stage > 0 ? t.answer.today(EUR.format(payToday)) : t.answer.peekPay(deadlineShort)}</span>
+                    <span className={cn("num text-2xl font-extrabold leading-tight", result.exempt && "text-brand")}>{EUR.format(payToday)}</span>
                   </span>
                   <span className="ml-auto inline-flex h-11 items-center gap-1.5 rounded-lg bg-primary px-4 font-semibold text-primary-foreground"><ChevronUp className="size-5" aria-hidden="true" />{t.answer.details}</span>
                 </span>
@@ -548,7 +551,9 @@ function AnswerCard({ gov, result, summary, name, stage, days, deadlineShort, pa
   const [copied, setCopied] = React.useState<"idle" | "ok" | "manual">("idle");
   const links = React.useMemo(() => reminderLinks(gov, t), [gov, t]);
   const pageUrl = typeof location !== "undefined" ? location.origin + location.pathname : "";
-  const shareText = result ? t.answer.familyText(gov.taxYear, EUR.format(result.tax), summary, deadlineShort, pageUrl) : "";
+  const shareText = !result ? "" : stage > 0 && !result.exempt
+    ? `${t.meta.appName(gov.taxYear)} · ${summary}\n${t.answer.today(EUR.format(payToday))} ${t.answer.lateNote}\n${pageUrl}`
+    : t.answer.familyText(gov.taxYear, EUR.format(result.tax), summary, deadlineShort, pageUrl);
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function" && !inClaude();
   const share = async () => { track("share_family"); try { await navigator.share({ text: shareText }); } catch { /* closed */ } };
   const copy = async () => { track("share_copy"); try { await navigator.clipboard.writeText(shareText); setCopied("ok"); setTimeout(() => setCopied("idle"), 2500); } catch { setCopied("manual"); } };
@@ -576,7 +581,7 @@ function AnswerCard({ gov, result, summary, name, stage, days, deadlineShort, pa
           <>
             <div className="grid gap-1.5">
               <span className="font-semibold text-muted-foreground">{result.exempt ? t.answer.exemptLead : paid ? t.answer.paidLead : t.answer.payLead}</span>
-              <span className={cn("num text-[2.75rem] font-extrabold leading-none tracking-tight", result.exempt && "text-brand")}>{EUR.format(result.tax)}</span>
+              <span className={cn("num text-[2.75rem] font-extrabold leading-none tracking-tight", result.exempt && "text-brand")}>{EUR.format(paid ? result.tax : payToday)}</span>
               <span className="text-muted-foreground">{summary.startsWith(`${name} · `) ? summary.slice(name.length + 3) : summary}</span>
               {!result.exempt && <span className="text-sm text-muted-foreground">{t.answer.estimate}</span>}
               {bigMoto && <p className="mt-1 flex gap-2 rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn"><TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><span>{t.answer.bigMoto}</span></p>}
@@ -785,17 +790,16 @@ function NewCarCard({ gov, value, setValue, current, textScale }: { gov: Gov; va
 
 /* Electric cars: no road tax, the state grant (hidden after its deadline) and the official charger map. */
 function EvBox() {
-  const e = useT().newCar.ev;
-  const grantOpen = athensToday() <= EV.grantUntil;
+  const t = useT();
+  const e = t.newCar.ev;
   const link = "inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-brand underline underline-offset-4";
   return (
     <div className="grid gap-2 rounded-xl border p-4">
       <span className="flex items-center gap-2 font-semibold"><Zap className="size-5 shrink-0 text-brand" aria-hidden="true" />{e.title}</span>
       <p className="m-0">{e.tax}</p>
-      {grantOpen && <p className="m-0">{e.grant(EUR0.format(EV.grant), fmtDate(EV.grantUntil, { day: "numeric", month: "numeric", year: "numeric" }))} <InfoTip className="-my-1.5">{e.tip}</InfoTip></p>}
-      <p className="m-0">{e.charge(N.format(EV.points))}</p>
+      <p className="m-0">{t.news.evInfo}</p>
       <div className="flex flex-wrap gap-x-5">
-        {grantOpen && <a href={EV.grantUrl} target="_blank" rel="noopener" onClick={() => track("ev_grant_click")} className={link}>{e.grantLink}<ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></a>}
+        <a href={EV.grantUrl} target="_blank" rel="noopener" onClick={() => track("ev_grant_click")} className={link}>{e.grantLink}<ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></a>
         <a href={EV.mapUrl} target="_blank" rel="noopener" onClick={() => track("ev_map_click")} className={link}>{e.mapLink}<ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></a>
       </div>
     </div>
@@ -823,9 +827,15 @@ function LateTable({ gov, tax, stage }: { gov: Gov; tax: number | null; stage: n
 function FreshnessNote({ gov, source }: { gov: Gov; source: "builtin" | "live" }) {
   const t = useT();
   return (
-    <p className="flex items-center gap-2 text-sm text-muted-foreground">
-      <RefreshCw className="size-4" aria-hidden="true" />
-      {source === "live" ? t.know.live(fmtDate(gov.checkedAt)) : t.know.builtin(fmtDate(gov.checkedAt))}
-    </p>
+    <div className="grid gap-2 text-sm text-muted-foreground">
+      <p className="flex items-center gap-2"><RefreshCw className="size-4 shrink-0" aria-hidden="true" />{source === "live" ? t.know.live(fmtDate(gov.checkedAt)) : t.know.builtin(fmtDate(gov.checkedAt))}</p>
+      <p>{t.news.scope}</p>
+      {!!gov.newsSources?.length && <ul aria-label={t.news.sources} className="m-0 grid list-none gap-2 p-0">
+        {gov.newsSources.map((s) => <li key={s.id} className="grid gap-0.5 border-t pt-2">
+          <a href={s.url} target="_blank" rel="noopener" className="font-semibold text-brand underline underline-offset-4">{new URL(s.url).hostname.replace(/^www\./, "")}</a>
+          <span>{s.checkedAt ? t.news.checked(fmtDate(s.checkedAt, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) : t.news.pending}{s.status !== "ok" ? ` · ${t.news.retrying}` : ""}</span>
+        </li>)}
+      </ul>}
+    </div>
   );
 }

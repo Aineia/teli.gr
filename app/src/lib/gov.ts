@@ -1,6 +1,7 @@
 import * as React from "react";
 import { athensToday, rollGov, type Gov } from "./tax.ts";
 import { AADE_DATA } from "../content/aade-data.ts";
+import { parseNews } from "./news-data.ts";
 
 /* Built-in official data (amounts checked 4 Nov 2026). News and the check date come from content/aade-data.ts,
    which the scheduled AADE check updates. A hosted page with a live data URL can replace all of it at run time. */
@@ -28,6 +29,8 @@ export const DEFAULT_GOV: Gov = {
     { label: "ΑΑΔΕ", url: "https://www.aade.gr" },
   ],
   checkedAt: AADE_DATA.checkedAt,
+  newsSources: AADE_DATA.sources,
+  newsAttemptedAt: AADE_DATA.attemptedAt,
 };
 
 /* Accept a stored document only if it has the full, sane shape; otherwise keep the built-in data. */
@@ -56,7 +59,7 @@ export function parseGov(raw: unknown): Gov | null {
 export type GovState = { gov: Gov; source: "builtin" | "live"; note?: string };
 
 /* Subscribe once to gov/current. Renders with built-in data first; lights up when the store answers. */
-export function useGov(): GovState {
+export function useGov(now: Date): GovState {
   const [state, setState] = React.useState<GovState>(() => ({ gov: rollGov(DEFAULT_GOV, athensToday()), source: "builtin" }));
   React.useEffect(() => {
     let unsub: (() => void) | undefined; let dead = false;
@@ -81,5 +84,35 @@ export function useGov(): GovState {
     }).catch(() => {});
     return () => { dead = true; unsub?.(); };
   }, []);
-  return state;
+  React.useEffect(() => {
+    if (import.meta.env.VITE_TARGET === "artifact") return;
+    let dead = false, ctl: AbortController | undefined;
+    let lastAttempt = 0;
+    const refresh = async () => {
+      if (document.hidden || ctl || Date.now() - lastAttempt < 60000) return;
+      lastAttempt = Date.now(); ctl = new AbortController();
+      const timeout = setTimeout(() => ctl?.abort(), 10000);
+      try {
+        const r = await fetch("/news.json", { cache: "no-store", signal: ctl.signal });
+        if (!r.ok) throw new Error("News unavailable");
+        const text = await r.text();
+        if (text.length > 150000) throw new Error("News snapshot too large");
+        const news = parseNews(JSON.parse(text));
+        if (!news) throw new Error("Invalid news snapshot");
+        if (!dead) setState((p) => {
+          if (p.gov.newsAttemptedAt && news.attemptedAt! < p.gov.newsAttemptedAt) return p;
+          return { ...p, gov: { ...p.gov, notices: news.notices, checkedAt: news.checkedAt, newsSources: news.sources, newsAttemptedAt: news.attemptedAt, newsUnavailable: false } };
+        });
+      } catch {
+        if (!dead) setState((p) => ({ ...p, gov: { ...p.gov, newsUnavailable: true } }));
+      } finally { clearTimeout(timeout); ctl = undefined; }
+    };
+    const visibility = () => { if (!document.hidden) void refresh(); };
+    void refresh();
+    const timer = setInterval(refresh, 15 * 60000);
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("focus", visibility);
+    return () => { dead = true; clearInterval(timer); ctl?.abort(); document.removeEventListener("visibilitychange", visibility); window.removeEventListener("focus", visibility); };
+  }, []);
+  return { ...state, gov: rollGov(state.gov, athensToday(now)) };
 }

@@ -5,13 +5,13 @@ Read `README.md` first. It covers what the site is, where it's hosted, the dates
 ## The owner
 - Eni, a product designer. Not a developer: he publishes through the github.com website, not git.
 - Always end with step-by-step github.com instructions.
-- Never tell him to upload `app/src/content/aade-data.ts` or `app/scripts/aade-state.json`. GitHub's automatic AADE check writes them twice a week.
+- Never tell him to upload `app/src/content/aade-data.ts` or `app/scripts/aade-state.json`. GitHub's automatic AADE check writes them every six hours.
 
 ## Run it
 ```
 cd app
 npm ci              # once
-npm test            # tax calculation + translations (must pass)
+npm test            # calculations, translations, news collection + backend helpers (must pass)
 npm run build:site  # rebuilds ../deploy/site
 cd ../deploy && SITE_ADDRESS=http://localhost:5050 node fill.mjs   # fills deploy/public for a local preview
 ```
@@ -32,6 +32,7 @@ cd ../deploy && SITE_ADDRESS=http://localhost:5050 node fill.mjs   # fills deplo
    - Do Not Track and Global Privacy Control mean no counting.
    - If data handling changes, update the «Απόρρητο» texts (`privacy` in each language file).
    - The security policy (CSP) lives in `deploy/firebase.json` and is also applied on GitHub.
+   - News freshness is not tax-rule verification. Keep per-source success dates; a failed check must retain older news and remain visible. Never hash a paywall as law content.
 5. **Copy:** plain Greek, short sentences, answer first. The "independent tool, not AADE" line under the title stays.
 6. **Accessibility:**
    - WCAG 2.1 AA.
@@ -50,7 +51,7 @@ cd ../deploy && SITE_ADDRESS=http://localhost:5050 node fill.mjs   # fills deplo
   - FAQ links (`faq.ts`);
   - AADE news (`aade-data.ts`);
   - credit and owner name (`credit.ts`).
-- `app/scripts/check-aade.mjs`: the twice-weekly AADE check, run by `github-workflow.yml`.
+- `app/scripts/check-aade.mjs`: the six-hourly official-source collector, run by `github-workflow.yml`.
 - `deploy/settings.json`: domain, GoatCounter code (`eni`), contact email.
 
 ## Other AI tools

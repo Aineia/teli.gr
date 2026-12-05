@@ -21,7 +21,10 @@ export type Gov = {
   monthly: { fromLabel: string; note: string };  // pay-by-the-month option
   notices: { date: string; title: string; url?: string; source?: string }[];
   sources: { label: string; url: string }[];
-  checkedAt: string;                             // ISO time of the last official check
+  checkedAt: string;                             // Last successful AADE news check, not tax-rule verification
+  newsSources?: import("./news-data").NewsSource[];
+  newsAttemptedAt?: string;
+  newsUnavailable?: boolean;
 };
 
 export const CO2_NAMES: Record<Co2Key, string> = { nedc: "NEDC", wltp: "WLTP" };
