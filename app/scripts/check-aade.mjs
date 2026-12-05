@@ -23,7 +23,8 @@ async function get(url, source) {
   let last;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; Teli vehicle news; https://teli-gr.github.io/)", "accept-language": "el", accept: "application/rss+xml, application/atom+xml, text/html;q=0.9" }, signal: AbortSignal.timeout(25000) });
+      // Preserve publisher-tested headers; AADE and Finance reject different client signatures.
+      const r = await fetch(url, { headers: { "user-agent": source.userAgent || "Mozilla/5.0 (compatible; teli-kykloforias road-tax checker)", "accept-language": "el" }, signal: AbortSignal.timeout(25000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       if (!source.hosts.includes(new URL(r.url).hostname)) throw new Error("Redirected outside the official source");
       if (Number(r.headers.get("content-length")) > 2_000_000) throw new Error("Response too large");
@@ -40,6 +41,7 @@ async function get(url, source) {
 }
 
 const incoming = [], health = [], problems = [];
+let changedCount = 0;
 // Sources are independent; one blocked ministry must not stop successful AADE updates.
 await Promise.all(sources.map(async (source) => {
   const previous = state.sources[source.id] ?? {};
@@ -52,14 +54,14 @@ await Promise.all(sources.map(async (source) => {
       const items = parsePage(await get(url, source), source);
       count += items.length;
       for (const n of items) {
-        const fp = digest(n);
+        const fp = digest(n), changed = state.digests[n.url] !== fp;
         // Re-evaluate edited headlines and the latest backlog on first setup.
         const matches = relevant(n.title, n.summary);
-        if (matches) incoming.push(n);
+        if (matches) { incoming.push(n); if (changed) changedCount++; }
         else data.notices = data.notices.filter((old) => old.url !== n.url);
         state.digests[n.url] = fp;
       }
-    } catch (e) { complete = false; problems.push(`${source.id}: ${url}: ${e.message}`); }
+    } catch (e) { complete = false; problems.push(`${source.id}: ${url}: ${e.message}${e.cause?.code ? ` (${e.cause.code})` : ""}`); }
   }
   state.sources[source.id] = { checkedAt: complete ? now : lastGood, failures: complete ? 0 : (previous.failures || 0) + 1 };
   health.push({ id: source.id, label: source.label, url: source.url, status: complete ? "ok" : "error", checkedAt: complete ? now : lastGood, attemptedAt: now, items: count });
@@ -78,7 +80,7 @@ writeFileSync(DATA, 'import type { NewsData } from "../lib/news-data";\n\n// Gen
 writeFileSync(STATE, JSON.stringify(state, null, 2) + "\n");
 
 const failed = health.filter((s) => s.status !== "ok");
-const summary = [`Vehicle news ${today}: ${incoming.length} matching new/edited item(s); ${health.length - failed.length}/${health.length} sources checked.`, ...health.map((s) => `${s.id}: ${s.status}; last complete check: ${s.checkedAt || "never"}; ${s.items} items parsed`), ...problems].join("\n");
+const summary = [`Vehicle news ${today}: ${changedCount} matching new/edited item(s); ${health.length - failed.length}/${health.length} sources checked.`, ...health.map((s) => `${s.id}: ${s.status}; last complete check: ${s.checkedAt || "never"}; ${s.items} items parsed`), ...problems].join("\n");
 console.log(summary);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n\`\`\`text\n${summary}\n\`\`\`\n`);
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `failed=${failed.length > 0}\n`);

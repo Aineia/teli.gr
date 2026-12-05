@@ -3,6 +3,7 @@ import type { Dict } from "./el";
 
 export const zh: Dict = {
   news: {
+    dueToday: "今天截止",
     delayed: "部分来源近期未更新。请在新闻栏目查看来源状态。",
     scope: "新闻每6小时自动检查一次。截止日期和税务规则另行审核。",
     sources: "来源状态",

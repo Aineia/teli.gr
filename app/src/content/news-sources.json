@@ -3,32 +3,57 @@
     "id": "aade",
     "label": "ΑΑΔΕ",
     "url": "https://www.aade.gr/deltia-typoy-anakoinoseis",
-    "hosts": ["www.aade.gr", "aade.gr"],
+    "hosts": [
+      "www.aade.gr",
+      "aade.gr"
+    ],
     "format": "aade",
-    "pages": ["https://www.aade.gr/deltia-typoy-anakoinoseis", "https://www.aade.gr/deltia-typoy-anakoinoseis?page=1", "https://www.aade.gr/deltia-typoy-anakoinoseis?page=2"]
+    "pages": [
+      "https://www.aade.gr/deltia-typoy-anakoinoseis",
+      "https://www.aade.gr/deltia-typoy-anakoinoseis?page=1",
+      "https://www.aade.gr/deltia-typoy-anakoinoseis?page=2"
+    ]
   },
   {
     "id": "finance",
     "label": "Υπουργείο Εθνικής Οικονομίας και Οικονομικών",
     "url": "https://minfin.gov.gr/",
-    "hosts": ["minfin.gov.gr", "www.minfin.gov.gr"],
+    "hosts": [
+      "minfin.gov.gr",
+      "www.minfin.gov.gr"
+    ],
     "format": "rss",
-    "pages": ["https://minfin.gov.gr/feed/", "https://minfin.gov.gr/feed/?paged=2"]
+    "pages": [
+      "https://minfin.gov.gr/feed/",
+      "https://minfin.gov.gr/feed/?paged=2"
+    ],
+    "userAgent": "Mozilla/5.0"
   },
   {
     "id": "transport",
     "label": "Υπουργείο Υποδομών και Μεταφορών",
     "url": "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49",
-    "hosts": ["www.yme.gov.gr", "yme.gov.gr"],
+    "hosts": [
+      "www.yme.gov.gr",
+      "yme.gov.gr"
+    ],
     "format": "rss",
-    "pages": ["https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49?format=feed&type=rss"]
+    "pages": [
+      "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49?format=feed&type=rss"
+    ]
   },
   {
     "id": "digital",
     "label": "Υπουργείο Ψηφιακής Διακυβέρνησης",
     "url": "https://www.mindigital.gr/archives/category/deltia-typou-anakoinoseis",
-    "hosts": ["www.mindigital.gr", "mindigital.gr"],
+    "hosts": [
+      "www.mindigital.gr",
+      "mindigital.gr"
+    ],
     "format": "rss",
-    "pages": ["https://www.mindigital.gr/archives/category/deltia-typou-anakoinoseis/feed", "https://www.mindigital.gr/archives/category/deltia-typou-anakoinoseis/feed?paged=2"]
+    "pages": [
+      "https://www.mindigital.gr/feed",
+      "https://www.mindigital.gr/feed?paged=2"
+    ]
   }
 ]

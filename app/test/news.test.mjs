@@ -75,6 +75,8 @@ test("Collector publishes all sources, backfills relevant recent items, emits a 
   const { run, data } = fixtureRun(); assert.equal(run.status, 0, run.stderr);
   assert.equal(data.sources.length, 4); assert.equal(data.sources.every((s) => s.status === "ok"), true);
   assert.equal(data.notices.length, 4); assert.ok(parseNews(data)); assert.equal(staleNews({ checkedAt: data.checkedAt, newsSources: data.sources }), false);
+  assert.equal(staleNews({ checkedAt: data.checkedAt, newsSources: data.sources }, Date.parse(data.attemptedAt) + 37 * 3600000), true);
+  assert.equal("cc" in parseNews({ ...data, cc: { bad: "must not reach the calculator" } }), false);
 });
 test("One failed page preserves that source's date, other sources still publish, and the check fails", () => {
   const { run, data } = fixtureRun({ missing: ["aade:1"] });

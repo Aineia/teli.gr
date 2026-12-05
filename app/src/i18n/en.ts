@@ -5,6 +5,7 @@ const days = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
 
 export const en: Dict = {
   news: {
+    dueToday: "Due today",
     delayed: "Some sources have not updated recently. See their status in the news section.",
     scope: "News is checked automatically every 6 hours. Deadlines and tax rules are reviewed separately.",
     sources: "Source status",

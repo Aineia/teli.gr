@@ -205,7 +205,7 @@ export default function App() {
               {stage === 0 ? (
                 <>
                   <span><strong className="font-bold">{t.intro.deadline}</strong> {deadlineLong}</span>
-                  <Badge variant="solid" className="num">{t.intro.daysLeft(days)}</Badge>
+                  <Badge variant="solid" className="num">{athensToday(now) === gov.deadline ? t.news.dueToday : t.intro.daysLeft(days)}</Badge>
                 </>
               ) : (
                 <span><strong className="font-bold">{t.intro.expired(deadlineShort, Math.round(stagePct(gov, stage) * 100))[0]}</strong> {t.intro.expired(deadlineShort, Math.round(stagePct(gov, stage) * 100))[1]}</span>
@@ -551,7 +551,9 @@ function AnswerCard({ gov, result, summary, name, stage, days, deadlineShort, pa
   const [copied, setCopied] = React.useState<"idle" | "ok" | "manual">("idle");
   const links = React.useMemo(() => reminderLinks(gov, t), [gov, t]);
   const pageUrl = typeof location !== "undefined" ? location.origin + location.pathname : "";
-  const shareText = result ? t.answer.familyText(gov.taxYear, EUR.format(result.tax), summary, deadlineShort, pageUrl) : "";
+  const shareText = !result ? "" : stage > 0 && !result.exempt
+    ? `${t.meta.appName(gov.taxYear)} · ${summary}\n${t.answer.today(EUR.format(payToday))} ${t.answer.lateNote}\n${pageUrl}`
+    : t.answer.familyText(gov.taxYear, EUR.format(result.tax), summary, deadlineShort, pageUrl);
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function" && !inClaude();
   const share = async () => { track("share_family"); try { await navigator.share({ text: shareText }); } catch { /* closed */ } };
   const copy = async () => { track("share_copy"); try { await navigator.clipboard.writeText(shareText); setCopied("ok"); setTimeout(() => setCopied("idle"), 2500); } catch { setCopied("manual"); } };
@@ -579,7 +581,7 @@ function AnswerCard({ gov, result, summary, name, stage, days, deadlineShort, pa
           <>
             <div className="grid gap-1.5">
               <span className="font-semibold text-muted-foreground">{result.exempt ? t.answer.exemptLead : paid ? t.answer.paidLead : t.answer.payLead}</span>
-              <span className={cn("num text-[2.75rem] font-extrabold leading-none tracking-tight", result.exempt && "text-brand")}>{EUR.format(result.tax)}</span>
+              <span className={cn("num text-[2.75rem] font-extrabold leading-none tracking-tight", result.exempt && "text-brand")}>{EUR.format(paid ? result.tax : payToday)}</span>
               <span className="text-muted-foreground">{summary.startsWith(`${name} · `) ? summary.slice(name.length + 3) : summary}</span>
               {!result.exempt && <span className="text-sm text-muted-foreground">{t.answer.estimate}</span>}
               {bigMoto && <p className="mt-1 flex gap-2 rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn"><TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><span>{t.answer.bigMoto}</span></p>}

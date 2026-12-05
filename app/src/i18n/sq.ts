@@ -5,6 +5,7 @@ const left = (n: number) => (n === 1 ? "ka mbetur 1 ditë" : `kanë mbetur ${n} 
 
 export const sq: Dict = {
   news: {
+    dueToday: "Afati mbaron sot",
     delayed: "Disa burime nuk janë përditësuar së fundmi. Shikoni gjendjen e tyre te lajmet.",
     scope: "Lajmet kontrollohen automatikisht çdo 6 orë. Afatet dhe rregullat tatimore shqyrtohen veçmas.",
     sources: "Gjendja e burimeve",
