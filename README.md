@@ -9,17 +9,28 @@ A free road-tax calculator for Greece, in Greek, English, Albanian, Chinese and 
 - **Visitor counter:** https://eni.goatcounter.com (code `eni`). Only visitors who tap «Ναι» on the card at the bottom are counted. Smart-alerts votes are counted for everyone who votes.
 - **Settings:** `deploy/settings.json` (domain, GoatCounter code, contact email). Change them on github.com: open the file, click the pencil, edit, then **Commit changes**.
 - **Contact email on the site:** hi@eneapapa.com
-- **Automatic AADE check:** every Monday and Thursday morning (GitHub Actions).
-  - New AADE announcements for vehicle owners appear on the site by themselves.
-  - GitHub emails you an "issue" when a person needs to look: new AADE news, the law's numbers changed, or AADE unreachable for two weeks.
-  - It never changes tax amounts by itself.
+- **Automatic vehicle news:** GitHub Actions checks every six hours (00:17, 06:17, 12:17 and 18:17 UTC; starts may be delayed by GitHub).
+  - Official sources: AADE; the Finance Ministry; the Transport Ministry; the Digital Governance Ministry.
+  - Topics: road tax/myCAR, immobilisation, plates, transfers, insurance and KTEO checks, motorcycle licensing, EV programmes and road-code changes. Crime reports, procurement and freight/public-transport-only items are filtered out.
+  - Successful sources update independently. Each source shows its own last complete check and whether a retry is needed.
+  - A partial or failed check keeps the last successful data, deploys available news, then marks the workflow failed. One operational issue tracks source failures and closes automatically on recovery.
+  - The page reads same-origin `/news.json` on opening, every 15 minutes while visible, and on returning to the tab. No third-party news scripts run in the visitor's browser.
+  - This is a news collector, **not an automatic legal interpretation service**. It does not infer a new payment deadline or rewrite rates from headlines. Those values remain in `app/src/lib/gov.ts`; new official announcements can require a reviewed rules update.
+  - The former TaxHeaven fingerprint was removed: a subscription page must never count as a successful law check.
+
+## Automatic updates and their limits
+- `app/src/content/news-sources.json` is the source registry. URLs are restricted to each official publisher's hosts.
+- AADE's latest three listing pages and the configured ministry RSS pages are checked with bounded requests, timeouts and retries. The first run imports matching recent items; edited items are re-evaluated. Duplicate URLs are merged; items older than 180 days expire; at most 40 are displayed.
+- This is bounded collection, not an exhaustive government archive. Announcements outside those pages or without matching title/summary terms can be missed. PDF bodies are not interpreted.
+- The countdown refreshes every minute and on returning to the tab. Tax year, deadline and fine stages roll forward together; the static guides and SEO use the same year at build time.
+- The freshness stamp explicitly refers to **AADE news**, not verification of the calculator's tax tables. Source failures or checks older than 36 hours produce a visible warning.
+- EV funding amounts and availability are linked to the official programme instead of presenting a saved amount as current. Personal push/email reminders remain a proposed feature, not an enabled service.
+- `npm test` covers calculation/translation checks, source parsers, filtering, edited news, partial/total failure, snapshot validation and backend helpers. `npm run build:site` runs these checks before building.
 
 ## Dates to remember
-- **Mon 9 Nov 2026:** first automatic AADE check. The date under the title ("Έλεγχος ΑΑΔΕ: …") should change.
 - **10 Dec 2026:** decide on smart alerts using the GoatCounter votes (`alerts_interest-yes-…` / `alerts_interest-no-…`).
   - Many yes: build them (`app/SETUP.md`).
   - Few: remove the card.
-- **31 Dec 2026:** the electric-car grant line hides itself.
 - **1 Nov 2027:** the site switches to 2028 by itself. Check the rates and the deadline then.
 
 ## Changing the site later (github.com only)
@@ -60,6 +71,6 @@ A free road-tax calculator for Greece, in Greek, English, Albanian, Chinese and 
   - The AADE check itself: `app/scripts/check-aade.mjs`.
 - **`deploy/`:** `settings.json`, the built site (`site/`) and `fill.mjs`, which fills in the address, counter and email.
   - `deploy/README.md` explains every GoatCounter event (what `pay_click`, `result_shown`… mean) and the Firebase way to publish.
-- **`github-workflow.yml`:** a copy of `.github/workflows/publish.yml` on GitHub (publishing plus the AADE check).
+- **`github-workflow.yml`:** a copy of `.github/workflows/publish.yml` on GitHub (publishing plus official-source collection).
 - **`app/SETUP.md`:** smart alerts (Phase 2). Off; it needs Firebase's paid Blaze plan.
 - **To try the site on a computer:** in the `app` folder run `npm ci` once, then `npm run build:site`.

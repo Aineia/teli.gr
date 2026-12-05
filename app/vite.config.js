@@ -4,6 +4,7 @@ import { viteSingleFile } from "vite-plugin-singlefile";
 import path from "node:path";
 import { seoBody, seoHead } from "./src/content/seo.ts";
 import { GUIDES, guideHtml } from "./src/content/guides.ts";
+import { AADE_DATA } from "./src/content/aade-data.ts";
 
 /* VITE_TARGET=artifact builds the Claude-hosted page (no manifest, no SEO fallback). Default = public website. */
 function seo(env) {
@@ -57,10 +58,19 @@ function guides(env) {
   };
 }
 
+function newsSnapshot(env) {
+  return {
+    name: "teli-news-snapshot",
+    generateBundle() {
+      if (env.VITE_TARGET !== "artifact") this.emitFile({ type: "asset", fileName: "news.json", source: JSON.stringify(AADE_DATA) });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   return {
-    plugins: [react(), seo(env), preloadLang(env), guides(env), ...(env.VITE_TARGET === "artifact" ? [viteSingleFile()] : [])],
+    plugins: [react(), seo(env), preloadLang(env), guides(env), newsSnapshot(env), ...(env.VITE_TARGET === "artifact" ? [viteSingleFile()] : [])],
     resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
     publicDir: env.VITE_TARGET === "artifact" ? false : "public",
     // Claude page: one self-contained file. Website: normal Vite output (small index.html + cached /assets files).

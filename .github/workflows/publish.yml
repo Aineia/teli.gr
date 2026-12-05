@@ -1,12 +1,13 @@
-# Publishes the site on GitHub Pages and checks AADE for road-tax news.
-# It runs when you upload changes, every Monday and Thursday morning, and when you press "Run workflow" (Actions tab).
+# Publishes the site and collects official vehicle news every six hours.
+# Source failures remain visible even when the retained/partial news snapshot is deployed.
 name: Publish site
 
 on:
   push:
     branches: [main]
+  pull_request:
   schedule:
-    - cron: "23 6 * * 1,4"   # Monday and Thursday, 08:23 Athens time in winter (06:23 UTC)
+    - cron: "17 */6 * * *"   # UTC; GitHub may delay scheduled starts
   workflow_dispatch:
 
 permissions:
@@ -16,12 +17,14 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      refresh_failed: ${{ steps.news.outcome == 'failure' }}
     steps:
       - uses: actions/checkout@v6
 
@@ -41,14 +44,24 @@ jobs:
           fi
           echo "url=https://$OWNER.github.io" >> "$GITHUB_OUTPUT"
 
-      - name: Check AADE for news
-        if: github.event_name != 'push'
+      - name: Install build and collector dependencies
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+
+      - name: Test calculator, translations and news collection
+        working-directory: app
+        run: npm test
+
+      - name: Check official sources for vehicle news
+        id: news
+        continue-on-error: true
         run: node app/scripts/check-aade.mjs
         env:
           GH_TOKEN: ${{ github.token }}
+          NEWS_NOTIFY: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && '1' || '0' }}
 
       - name: Save the check
-        if: github.event_name != 'push'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -61,7 +74,6 @@ jobs:
       - name: Build the site
         working-directory: app
         run: |
-          npm ci --no-audit --no-fund
           npm run build:site
 
       - name: Fill in the address
@@ -71,12 +83,15 @@ jobs:
           META_CSP: "1"
 
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
 
       - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: deploy/public
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -85,3 +100,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  source-health:
+    needs: [build, deploy]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report incomplete collection after publishing available news
+        env:
+          REFRESH_FAILED: ${{ needs.build.outputs.refresh_failed }}
+        run: |
+          if [ "$REFRESH_FAILED" = "true" ]; then
+            echo "::error::One or more official sources could not be checked. See the build summary. Available news was retained; the next scheduled check retries automatically."
+            exit 1
+          fi

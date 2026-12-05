@@ -2,6 +2,15 @@ import type { Dict } from "./el";
 /* 简体中文 — 面向在希腊生活的华人。官方网站上会看到的希腊语术语放在括号里，方便对照。 */
 
 export const zh: Dict = {
+  news: {
+    delayed: "部分来源近期未更新。请在新闻栏目查看来源状态。",
+    scope: "新闻每6小时自动检查一次。截止日期和税务规则另行审核。",
+    sources: "来源状态",
+    checked: (date: string) => `检查时间：${date}（希腊时间）`,
+    pending: "尚未完成检查",
+    retrying: "系统将自动重试",
+    evInfo: "请在项目官方网站查看当前补贴金额、条件和申请名额。",
+  },
   meta: {
     appName: (y) => `${y}年希腊车辆道路税`,
     docTitle: (y) => `${y}年希腊车辆道路税计算器`,
@@ -24,7 +33,7 @@ export const zh: Dict = {
     daysLeft: (n) => `还剩${n}天`,
     expired: (date, pct) => [`缴费期限已于${date}截止。`, `现在缴纳需加收${pct}%滞纳金。`] as const,
     latest: (date) => `最新消息（${date}）：`,
-    trust: (date) => `AADE 核对：${date} · 独立工具，并非 AADE`,
+    trust: (date: string) => `AADE 新闻：${date} · 独立工具，并非 AADE`,
   },
   example: {
     badge: "示例",
@@ -208,8 +217,8 @@ export const zh: Dict = {
     source: (s) => `来源${s ? `：${s}` : ""}`,
     sure: "金额准确吗？",
     sureText: "计算依据希腊法律中适用于私人车辆的规定。最终以myCAR缴费通知单上的金额为准。不适用于货车、大巴、出租车和轻便摩托车。",
-    live: (date) => `最近一次与 AADE 核对：${date}。`,
-    builtin: (date) => `最近一次与 AADE 核对：${date}。`,
+    live: (date: string) => `最近一次完整检查 AADE 新闻：${date}。`,
+    builtin: (date: string) => `最近一次完整检查 AADE 新闻：${date}。`,
   },
   footer: {
     madeBy: "由 {site} 用 {heart} 制作", heart: "爱",

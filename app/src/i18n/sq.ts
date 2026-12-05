@@ -4,6 +4,15 @@ import type { Dict } from "./el";
 const left = (n: number) => (n === 1 ? "ka mbetur 1 ditë" : `kanë mbetur ${n} ditë`);
 
 export const sq: Dict = {
+  news: {
+    delayed: "Disa burime nuk janë përditësuar së fundmi. Shikoni gjendjen e tyre te lajmet.",
+    scope: "Lajmet kontrollohen automatikisht çdo 6 orë. Afatet dhe rregullat tatimore shqyrtohen veçmas.",
+    sources: "Gjendja e burimeve",
+    checked: (date: string) => `Kontrolluar: ${date} (ora e Greqisë)`,
+    pending: "Ende nuk ka kontroll të përfunduar",
+    retrying: "Kontrolli do të riprovohet automatikisht",
+    evInfo: "Shikoni faqen zyrtare të programit për shumat, kushtet dhe disponueshmërinë aktuale të subvencionit.",
+  },
   meta: {
     appName: (y) => `Taksa e qarkullimit ${y}`,
     docTitle: (y) => `Taksa e qarkullimit në Greqi ${y}: llogaritësi`,
@@ -26,7 +35,7 @@ export const sq: Dict = {
     daysLeft: (n) => left(n),
     expired: (date, pct) => [`Afati mbaroi më ${date}.`, `Nëse paguani tani, ka shtesë për vonesë prej ${pct}%.`] as const,
     latest: (date) => `Lajm, ${date}:`,
-    trust: (date) => `Kontrolli me AADE: ${date} · Mjet i pavarur, jo AADE`,
+    trust: (date: string) => `Lajmet e AADE: ${date} · Mjet i pavarur, jo AADE`,
   },
   example: {
     badge: "Shembull",
@@ -214,8 +223,8 @@ export const sq: Dict = {
     source: (s) => `Burimi${s ? `: ${s}` : ""}`,
     sure: "Sa e saktë është shuma?",
     sureText: "Llogaritja ndjek ligjin për mjetet private. Shuma që vlen është ajo te njoftimi në myCAR. Nuk përfshihen kamionët, autobusët, taksitë dhe mopedët.",
-    live: (date) => `Kontrolli i fundit me AADE: ${date}.`,
-    builtin: (date) => `Kontrolli i fundit me AADE: ${date}.`,
+    live: (date: string) => `Kontrolli i fundit i plotë i lajmeve të AADE: ${date}.`,
+    builtin: (date: string) => `Kontrolli i fundit i plotë i lajmeve të AADE: ${date}.`,
   },
   footer: {
     madeBy: "Bërë me {heart} nga {site}", heart: "dashuri",

@@ -4,6 +4,15 @@ import type { Dict } from "./el";
 const days = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
 
 export const en: Dict = {
+  news: {
+    delayed: "Some sources have not updated recently. See their status in the news section.",
+    scope: "News is checked automatically every 6 hours. Deadlines and tax rules are reviewed separately.",
+    sources: "Source status",
+    checked: (date: string) => `Checked: ${date} (Greek time)`,
+    pending: "No completed check yet",
+    retrying: "The check will retry automatically",
+    evInfo: "Check the official programme page for current grant amounts, terms and availability.",
+  },
   meta: {
     appName: (y) => `Greek Road Tax ${y}`,
     docTitle: (y) => `Greek Road Tax ${y} Calculator`,
@@ -26,7 +35,7 @@ export const en: Dict = {
     daysLeft: (n) => `${days(n)} left`,
     expired: (date, pct) => [`The deadline passed on ${date}.`, `If you pay now, there is a ${pct}% late surcharge.`] as const,
     latest: (date) => `News, ${date}:`,
-    trust: (date) => `AADE check: ${date} · An independent tool, not AADE`,
+    trust: (date: string) => `AADE news: ${date} · An independent tool, not AADE`,
   },
   example: {
     badge: "Example",
@@ -210,8 +219,8 @@ export const en: Dict = {
     source: (s) => `Source${s ? `: ${s}` : ""}`,
     sure: "How accurate is the amount?",
     sureText: "The calculation follows the law for private vehicles. The amount that counts is the one on your myCAR notice. Lorries, buses, taxis and mopeds are not covered.",
-    live: (date) => `Last checked with AADE: ${date}.`,
-    builtin: (date) => `Last checked with AADE: ${date}.`,
+    live: (date: string) => `Last complete AADE news check: ${date}.`,
+    builtin: (date: string) => `Last complete AADE news check: ${date}.`,
   },
   footer: {
     madeBy: "Made with {heart} by {site}", heart: "love",
