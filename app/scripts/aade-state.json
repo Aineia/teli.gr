@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-05T23:41:59Z",
+      "checkedAt": "2026-12-06T07:34:10Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-05T23:41:59Z",
+      "checkedAt": "2026-12-06T07:34:10Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-05T23:41:59Z",
+      "checkedAt": "2026-12-06T07:34:10Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-05T23:41:59Z",
+      "checkedAt": "2026-12-06T07:34:10Z",
       "failures": 0
     }
   },
@@ -112,7 +112,8 @@
     "https://minfin.gov.gr/diakiryxi-a-epanaliptikis-dimoprasias-misthosis-akinitou-katallilou-gia-ti-stegasi-tou-astynomikou-tmimatos-kai-tmimatos-dioxis-exichniasis-egklimaton-t-d-e-e-irakleiou-tis-diefthynsis-astynom/": "f9b01d60bc1722f6b2c3314baa3c95046e469a35449545c130a7795f2f817d04",
     "https://minfin.gov.gr/nikos-papathanasis-perissotera-apo-543-ekat-evro-gia-ependytika-schedia-445-neon-kai-yfistamenon-epicheiriseon-aforoun-mikra-nisia-me-eos-3100-katoikous-stis-perifereies-notiou-voreiou-aigaiou-ka/": "f57fa7c3cf807bee4cdfe3301ac1dbde4dde6fc59f528f6dc25c9aad942e4b03",
     "https://minfin.gov.gr/kyriakos-pierrakakis-stochos-mas-na-katastisoume-tin-evropi-enan-apo-tous-elkystikoterous-ependytikous-proorismous-pagkosmios/": "45d89382dd0a176d9528a14be418f6c1a975d7d540124f28c10d1453188aaa63",
-    "https://minfin.gov.gr/kyriakos-pierrakakis-realistikos-o-stochos-gia-afxisi-79-ton-ependyseon-tha-echoume-to-megalytero-programma-dimosion-ependyseon-stin-istoria-tis-choras-ypsous-11-dis-evro/": "fdfc3ec816789564e835aa04eebe5d046b404c3ee98cdd4a4146ab68ff55fc3a"
+    "https://minfin.gov.gr/kyriakos-pierrakakis-realistikos-o-stochos-gia-afxisi-79-ton-ependyseon-tha-echoume-to-megalytero-programma-dimosion-ependyseon-stin-istoria-tis-choras-ypsous-11-dis-evro/": "fdfc3ec816789564e835aa04eebe5d046b404c3ee98cdd4a4146ab68ff55fc3a",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-06122026": "fd4ec7d7075ac298dae55c26873382c081d2ec293144cedca7046870ebe3a430"
   },
   "schema": 2
 }
