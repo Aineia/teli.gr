@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-06T20:31:51Z",
+      "checkedAt": "2026-12-07T08:12:35Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-06T20:31:51Z",
+      "checkedAt": "2026-12-07T08:12:35Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-06T20:31:51Z",
+      "checkedAt": "2026-12-07T08:12:35Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-06T20:31:51Z",
+      "checkedAt": "2026-12-07T08:12:35Z",
       "failures": 0
     }
   },
