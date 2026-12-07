@@ -294,7 +294,7 @@ export const en: Dict = {
     statsState: (s) => `Visit counting: ${s === "on" ? "on" : s === "off" ? "off" : "not chosen yet"}`,
     gpc: "Your browser asks us not to count you (Global Privacy Control or Do Not Track), so we don't.",
     erase: "Delete everything from this device", eraseSure: "This deletes your vehicles and all your choices from this browser. Continue?", eraseYes: "Yes, delete", cancel: "Cancel",
-    updated: "Last updated: 6 November 2026.",
+    updated: "Last updated: 7 December 2026.",
     close: "Close",
   },
   gov: {

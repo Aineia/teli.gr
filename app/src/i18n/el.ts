@@ -292,7 +292,7 @@ export const el = {
     statsState: (s: "on" | "off" | "none") => `Μέτρηση επισκέψεων: ${s === "on" ? "ενεργή" : s === "off" ? "ανενεργή" : "δεν έχετε επιλέξει"}`,
     gpc: "Ο browser σας ζητά να μη σας μετράμε (Global Privacy Control ή Do Not Track), οπότε δεν μετράμε.",
     erase: "Διαγραφή όλων από αυτή τη συσκευή", eraseSure: "Θα σβηστούν τα οχήματα και όλες οι επιλογές σας από αυτόν τον browser. Συνέχεια;", eraseYes: "Ναι, διαγραφή", cancel: "Άκυρο",
-    updated: "Τελευταία ενημέρωση: 6 Νοεμβρίου 2026.",
+    updated: "Τελευταία ενημέρωση: 7 Δεκεμβρίου 2026.",
     close: "Κλείσιμο",
   },
   /* Official text that arrives in Greek (built-in notices, sources). Other languages translate the known ones. */

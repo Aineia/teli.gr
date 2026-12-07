@@ -298,7 +298,7 @@ export const sq: Dict = {
     statsState: (s) => `Numërimi i vizitave: ${s === "on" ? "aktiv" : s === "off" ? "joaktiv" : "nuk keni zgjedhur ende"}`,
     gpc: "Shfletuesi juaj kërkon të mos ju numërojmë (Global Privacy Control ose Do Not Track), prandaj nuk numërojmë.",
     erase: "Fshi gjithçka nga kjo pajisje", eraseSure: "Do të fshihen mjetet dhe të gjitha zgjedhjet tuaja nga ky shfletues. Të vazhdojmë?", eraseYes: "Po, fshi", cancel: "Anulo",
-    updated: "Përditësuar më: 6 nëntor 2026.",
+    updated: "Përditësuar më: 7 dhjetor 2026.",
     close: "Mbyll",
   },
   gov: {

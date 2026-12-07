@@ -292,7 +292,7 @@ export const zh: Dict = {
     statsState: (s) => `访问统计：${s === "on" ? "已开启" : s === "off" ? "已关闭" : "尚未选择"}`,
     gpc: "您的浏览器要求我们不要统计您（Global Privacy Control 或 Do Not Track），因此我们不统计。",
     erase: "从此设备删除所有数据", eraseSure: "这将从此浏览器删除您的车辆和所有选择。继续吗？", eraseYes: "是，删除", cancel: "取消",
-    updated: "最后更新：2026年11月6日。",
+    updated: "最后更新：2026年12月7日。",
     close: "关闭",
   },
   gov: {
