@@ -22,6 +22,7 @@ A free road-tax calculator for Greece, in Greek, English, Albanian, Chinese and 
 
 - Use Node.js 22.12 or newer. The dependency lock pins the tested build tools.
 - Saved calculator data is validated before use. Corrupt records cannot crash the page; valid vehicles and preferences are retained, and restored vehicles stay bounded to six.
+- If storage is blocked, consent choices still work for the open tab. Rejecting analytics dismisses the banner and sends no analytics; the next visit can ask again.
 - Source requests retry invalid HTTP 200 pages as well as network failures. Off-source/insecure redirects and oversized responses fail validation; unsuccessful checks retain previous news and dates.
 - Public news snapshots reject duplicate URLs, impossible/future dates and inconsistent check timestamps. Reconnecting to the network triggers a refresh without waiting for the next polling interval.
 - Browser tests cover source navigation, remembered choices, every mobile language, corrupt saved data, blocked storage and news recovery. These checks run automatically before publishing code changes.

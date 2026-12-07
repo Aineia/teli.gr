@@ -22,9 +22,11 @@ export function browserSaysNo(): boolean {
   return n.globalPrivacyControl === true || n.doNotTrack === "1" || n.msDoNotTrack === "1" || (window as unknown as { doNotTrack?: string }).doNotTrack === "1";
 }
 const AT = "teli.consent.at", YEAR = 365 * 24 * 3600 * 1000;
+let sessionChoice: Consent | null = null;
 /* The choice is kept for 12 months, then we ask again. */
 export function getConsent(): Consent | null {
   if (browserSaysNo()) return "denied";
+  if (sessionChoice) return sessionChoice;
   try {
     const v = localStorage.getItem(KEY), at = Number(localStorage.getItem(AT) || 0);
     if (v !== "granted" && v !== "denied") return null;
@@ -77,7 +79,8 @@ function start() {
 const listeners = new Set<() => void>();
 export function onConsentChange(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; }
 export function setConsent(v: Consent) {
-  try { localStorage.setItem(KEY, v); localStorage.setItem(AT, String(Date.now())); } catch { /* ignore */ }
+  sessionChoice = v;
+  try { localStorage.setItem(KEY, v); localStorage.setItem(AT, String(Date.now())); sessionChoice = null; } catch { /* honor the choice for this tab when storage is blocked */ }
   if (v === "granted") start(); else { queue.length = 0; clearGA(); }
   listeners.forEach((fn) => fn());
 }
@@ -90,9 +93,10 @@ export function gaEvent(event: string, props?: Record<string, string | number>) 
 
 /* «Διαγραφή από αυτή τη συσκευή»: removes everything this site saved in the browser, then reloads. */
 export function eraseLocal() {
-  for (const store of [localStorage, sessionStorage]) {
-    try { Object.keys(store).filter((k) => k.startsWith("teli.")).forEach((k) => store.removeItem(k)); } catch { /* ignore */ }
+  for (const name of ["localStorage", "sessionStorage"] as const) {
+    try { const store = window[name]; Object.keys(store).filter((k) => k.startsWith("teli.")).forEach((k) => store.removeItem(k)); } catch { /* unavailable storage has no readable data to erase */ }
   }
+  sessionChoice = null;
   clearGA();
   location.reload();
 }
