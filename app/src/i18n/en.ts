@@ -5,6 +5,17 @@ const days = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
 
 export const en: Dict = {
   news: {
+    viewAll: "View all news",
+    allTitle: "Vehicle and road-tax news",
+    articleCount: (n: number) => `${n} announcements · Newest first`,
+    close: "Close",
+    leaveTitle: "Open the source website?",
+    leaveBody: "The article opens in a new tab. Your calculation stays here.",
+    stay: "Stay here",
+    continue: "Continue",
+    dontAsk: "Don’t ask again for news links on this device.",
+    askPreference: "Ask before opening news links",
+    preferenceHelp: "This choice is saved only in this browser. You can change it here or erase it with the rest of your saved data.",
     dueToday: "Due today",
     delayed: "Some sources have not updated recently. See their status in the news section.",
     scope: "News is checked automatically every 6 hours. Deadlines and tax rules are reviewed separately.",

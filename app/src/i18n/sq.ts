@@ -5,6 +5,17 @@ const left = (n: number) => (n === 1 ? "ka mbetur 1 ditë" : `kanë mbetur ${n} 
 
 export const sq: Dict = {
   news: {
+    viewAll: "Të gjitha lajmet",
+    allTitle: "Lajme për mjetet dhe taksat",
+    articleCount: (n: number) => `${n} njoftime · Më të rejat në fillim`,
+    close: "Mbyll",
+    leaveTitle: "Të hapet faqja e burimit?",
+    leaveBody: "Artikulli hapet në një skedë të re. Llogaritja juaj mbetet këtu.",
+    stay: "Qëndro këtu",
+    continue: "Vazhdo",
+    dontAsk: "Mos më pyet më për lidhjet e lajmeve në këtë pajisje.",
+    askPreference: "Pyet para hapjes së lajmeve",
+    preferenceHelp: "Kjo zgjedhje ruhet vetëm në këtë shfletues. Mund ta ndryshoni këtu ose ta fshini bashkë me të dhënat e tjera.",
     dueToday: "Afati mbaron sot",
     delayed: "Disa burime nuk janë përditësuar së fundmi. Shikoni gjendjen e tyre te lajmet.",
     scope: "Lajmet kontrollohen automatikisht çdo 6 orë. Afatet dhe rregullat tatimore shqyrtohen veçmas.",

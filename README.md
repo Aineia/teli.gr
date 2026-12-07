@@ -18,6 +18,13 @@ A free road-tax calculator for Greece, in Greek, English, Albanian, Chinese and 
   - This is a news collector, **not an automatic legal interpretation service**. It does not infer a new payment deadline or rewrite rates from headlines. Those values remain in `app/src/lib/gov.ts`; new official announcements can require a reviewed rules update.
   - The former TaxHeaven fingerprint was removed: a subscription page must never count as a successful law check.
 
+## Reading news
+
+- The latest headline opens its original publisher. **View all news** opens a keyboard-accessible popover with dated article rows, publisher domains, hover/focus feedback and a bounded scrolling list.
+- News links show the destination before opening a new tab; the calculation stays in the original tab. Cancel, Escape and closing the confirmation keep the visitor on the calculator.
+- **Don’t ask again** is saved only when Continue is chosen. It applies to news links in this browser, including the news accordion. **Privacy → Ask before opening news links** restores confirmation; erasing local data clears the choice too. This preference is not sent to any server.
+- Interface checks: `cd app`, `npx playwright install chromium` once, then `npm run build:site && npm run test:browser`. Pull requests and pushes run these browser checks in CI; scheduled news collection keeps the existing lightweight checks.
+
 ## Automatic updates and their limits
 - `app/src/content/news-sources.json` is the source registry. URLs are restricted to each official publisher's hosts.
 - AADE's latest three listing pages and the configured ministry RSS pages are checked with bounded requests, timeouts and retries. The first run imports matching recent items; edited items are re-evaluated. Duplicate URLs are merged; items older than 180 days expire; at most 40 are displayed.

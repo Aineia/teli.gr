@@ -76,6 +76,16 @@ jobs:
         run: |
           npm run build:site
 
+      - name: Install Chromium for interface checks
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        working-directory: app
+        run: npx playwright install --with-deps chromium
+
+      - name: Check news navigation in a real browser
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        working-directory: app
+        run: npm run test:browser
+
       - name: Fill in the address
         run: node deploy/fill.mjs
         env:

@@ -24,6 +24,8 @@ import { staleNews } from "@/lib/news-data";
 import { track } from "@/lib/track";
 import { AlertsCard, AlertVote } from "@/components/AlertsCard";
 import { CookieBanner, PrivacyDialog } from "@/components/Privacy";
+import { NewsHighlights } from "@/components/NewsHighlights";
+import { NewsLink } from "@/components/NewsLinks";
 import { pushSupport } from "@/lib/alerts";
 import {
   CO2_NAMES, athensToday, calc, co2Band, co2Tax, daysLeft, deadlineMs, isCo2Period, periodFor, round2, stageFor, stagePct, withFine,
@@ -165,8 +167,6 @@ export default function App() {
 
   const chip = "inline-flex min-h-8 items-center rounded-full border bg-card px-3 text-xs font-medium text-muted-foreground shadow-[0_1px_0_rgba(16,24,40,0.04)] transition-colors hover:border-brand hover:text-brand";
   const pad = { paddingLeft: "max(1rem, env(safe-area-inset-left, 0px))", paddingRight: "max(1rem, env(safe-area-inset-right, 0px))" };
-  const latest = [...gov.notices].sort((a, b) => b.date.localeCompare(a.date))[0];
-  const latestText = latest ? govText(t, lang, latest.title) : null;
 
   return (
     <div className="min-h-screen pb-24 lg:pb-0">
@@ -211,12 +211,7 @@ export default function App() {
                 <span><strong className="font-bold">{t.intro.expired(deadlineShort, Math.round(stagePct(gov, stage) * 100))[0]}</strong> {t.intro.expired(deadlineShort, Math.round(stagePct(gov, stage) * 100))[1]}</span>
               )}
             </div>
-            {latest && latestText && (
-              <a href="#updates" onClick={() => setKnowOpen("updates")} className="flex flex-wrap items-baseline gap-x-2 text-sm text-foreground/85 underline-offset-4 hover:underline">
-                <span className="inline-flex items-center gap-1.5 font-semibold"><span className={cn("size-2 rounded-full", source === "live" ? "bg-brand" : "bg-muted-foreground")} aria-hidden="true" />{t.intro.latest(fmtDate(latest.date, { day: "numeric", month: "short" }))}</span>
-                <span lang={latestText.greek ? "el" : undefined}>{latestText.text}{latestText.greek && <span className="ml-1 text-muted-foreground">({t.inGreekTag})</span>}</span>
-              </a>
-            )}
+            <NewsHighlights notices={gov.notices} />
           </div>
           {lang !== "el" && (
             <Accordion type="single" collapsible className="rounded-2xl border bg-card px-4">
@@ -362,7 +357,7 @@ export default function App() {
                           <li key={i} className="grid gap-0.5 rounded-xl border px-4 py-3">
                             <span className="text-sm font-semibold text-muted-foreground">{fmtDate(n.date)}</span>
                             <span lang={nt.greek ? "el" : undefined}>{nt.text}{nt.greek && <span className="ml-1 text-sm text-muted-foreground">({t.inGreekTag})</span>}</span>
-                            {n.url && <a className="text-sm font-semibold text-brand underline underline-offset-4" href={n.url} target="_blank" rel="noopener">{t.know.source(n.source)}{lang !== "el" ? ` (${t.inGreekTag})` : ""}</a>}
+                            {n.url && <NewsLink className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand underline underline-offset-4" href={n.url} title={n.title}>{t.know.source(n.source)}{lang !== "el" ? ` (${t.inGreekTag})` : ""}<ArrowUpRight className="size-4" aria-hidden="true" /></NewsLink>}
                           </li>
                         ); })}
                       </ul>

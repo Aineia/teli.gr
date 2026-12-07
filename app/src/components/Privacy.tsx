@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { CREDIT } from "@/content/credit";
+import { NewsLinkPreference } from "@/components/NewsLinks";
 import { browserSaysNo, contactEmail, eraseLocal, gaId, getConsent, goatCode, hasStats, onConsentChange, setConsent, type Consent } from "@/lib/consent";
 
 const GITHUB_PRIVACY = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement";
@@ -102,7 +103,8 @@ export function PrivacyDialog({ open, onOpenChange }: { open: boolean; onOpenCha
               </div>
             </div>
           ))}
-          <div className={stats ? "grid gap-2 border-t pt-3" : "grid gap-2"}>
+          <NewsLinkPreference />
+          <div className="grid gap-2 border-t pt-3">
             {!sure ? (
               <Button type="button" size="sm" variant="outline" className="justify-self-start" onClick={() => setSure(true)}><Trash2 /> {p.erase}</Button>
             ) : (
