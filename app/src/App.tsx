@@ -26,25 +26,12 @@ import { AlertsCard, AlertVote } from "@/components/AlertsCard";
 import { CookieBanner, PrivacyDialog } from "@/components/Privacy";
 import { NewsHighlights } from "@/components/NewsHighlights";
 import { NewsLink } from "@/components/NewsLinks";
+import { blankVehicle, load, KEY, type Vehicle, type State } from "@/lib/saved-state";
 import { pushSupport } from "@/lib/alerts";
 import {
   CO2_NAMES, athensToday, calc, co2Band, co2Tax, daysLeft, deadlineMs, isCo2Period, periodFor, round2, stageFor, stagePct, withFine,
   type Gov, type Kind, type Power, type Result,
 } from "@/lib/tax";
-
-/* ---------- state ---------- */
-type Vehicle = { id: string; kind: Kind | null; year: string; fromNov: boolean | null; power: Power | null; co2: string; cc: string; name?: string; paidYear?: number };
-type State = { vehicles: Vehicle[]; active: string; months: number; newCo2: string; text: "md" | "lg" | "xl"; touched: boolean };
-const newId = () => Math.random().toString(36).slice(2, 9);
-/* Nothing is pre-selected: the person answers every question themselves. */
-const blankVehicle = (id = newId(), kind: Kind | null = null): Vehicle => ({ id, kind, year: "", fromNov: null, power: null, co2: "", cc: "" });
-const START: State = { vehicles: [blankVehicle("v1")], active: "v1", months: 4, newCo2: "", text: "md", touched: false };
-const KEY = "teli.v3";
-function load(): State {
-  // saved answers come back; an untouched old example does not
-  try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.touched && Array.isArray(s.vehicles) && s.vehicles.length) return { ...START, ...s }; } catch { /* storage unavailable */ }
-  return START;
-}
 
 /* ---------- derived per vehicle ---------- */
 function evaluate(gov: Gov, v: Vehicle) {
@@ -146,7 +133,7 @@ export default function App() {
   const [removed, setRemoved] = React.useState<{ vehicle: Vehicle; index: number } | null>(null);
   React.useEffect(() => { if (!removed) return; const t = setTimeout(() => setRemoved(null), 7000); return () => clearTimeout(t); }, [removed]);
   const addVehicle = (kind: Kind) => {
-    const id = newId();
+    const id = blankVehicle().id;
     update({ vehicles: [...s.vehicles, blankVehicle(id, kind)], active: id });
     setTimeout(() => document.getElementById("q-year")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   };

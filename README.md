@@ -18,6 +18,14 @@ A free road-tax calculator for Greece, in Greek, English, Albanian, Chinese and 
   - This is a news collector, **not an automatic legal interpretation service**. It does not infer a new payment deadline or rewrite rates from headlines. Those values remain in `app/src/lib/gov.ts`; new official announcements can require a reviewed rules update.
   - The former TaxHeaven fingerprint was removed: a subscription page must never count as a successful law check.
 
+## Runtime resilience
+
+- Use Node.js 22.12 or newer. The dependency lock pins the tested build tools.
+- Saved calculator data is validated before use. Corrupt records cannot crash the page; valid vehicles and preferences are retained, and restored vehicles stay bounded to six.
+- Source requests retry invalid HTTP 200 pages as well as network failures. Off-source/insecure redirects and oversized responses fail validation; unsuccessful checks retain previous news and dates.
+- Public news snapshots reject duplicate URLs, impossible/future dates and inconsistent check timestamps. Reconnecting to the network triggers a refresh without waiting for the next polling interval.
+- Browser tests cover source navigation, remembered choices, every mobile language, corrupt saved data, blocked storage and news recovery. These checks run automatically before publishing code changes.
+
 ## Reading news
 
 - The latest headline opens its original publisher. **View all news** opens a keyboard-accessible popover with dated article rows, publisher domains, hover/focus feedback and a bounded scrolling list. On phones, the deadline and countdown sit together above a separate news section.

@@ -108,11 +108,13 @@ export function useGov(now: Date): GovState {
       } finally { clearTimeout(timeout); ctl = undefined; }
     };
     const visibility = () => { if (!document.hidden) void refresh(); };
+    const online = () => { lastAttempt = 0; void refresh(); };
     void refresh();
     const timer = setInterval(refresh, 15 * 60000);
     document.addEventListener("visibilitychange", visibility);
     window.addEventListener("focus", visibility);
-    return () => { dead = true; clearInterval(timer); ctl?.abort(); document.removeEventListener("visibilitychange", visibility); window.removeEventListener("focus", visibility); };
+    window.addEventListener("online", online);
+    return () => { dead = true; clearInterval(timer); ctl?.abort(); document.removeEventListener("visibilitychange", visibility); window.removeEventListener("focus", visibility); window.removeEventListener("online", online); };
   }, []);
   return { ...state, gov: rollGov(state.gov, athensToday(now)) };
 }
