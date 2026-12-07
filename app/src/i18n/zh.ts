@@ -3,6 +3,17 @@ import type { Dict } from "./el";
 
 export const zh: Dict = {
   news: {
+    viewAll: "查看全部新闻",
+    allTitle: "车辆与道路税新闻",
+    articleCount: (n: number) => `${n}条公告 · 最新在前`,
+    close: "关闭",
+    leaveTitle: "打开来源网站？",
+    leaveBody: "文章将在新标签页中打开。您的计算结果保留在此页面。",
+    stay: "留在此页",
+    continue: "继续",
+    dontAsk: "在此设备上打开新闻链接时不再询问。",
+    askPreference: "打开新闻链接前询问",
+    preferenceHelp: "此选项仅保存在当前浏览器中。您可以在此修改，或与其他已保存的数据一起删除。",
     dueToday: "今天截止",
     delayed: "部分来源近期未更新。请在新闻栏目查看来源状态。",
     scope: "新闻每6小时自动检查一次。截止日期和税务规则另行审核。",

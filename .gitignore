@@ -5,3 +5,5 @@ deploy/public/
 .env
 .env.local
 *.log
+app/test-results/
+app/playwright-report/
