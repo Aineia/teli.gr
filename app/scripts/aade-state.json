@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-07T12:23:18Z",
+      "checkedAt": "2026-12-07T12:25:09Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-07T12:23:18Z",
+      "checkedAt": "2026-12-07T12:25:09Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-07T12:23:18Z",
+      "checkedAt": "2026-12-07T12:25:09Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-07T08:12:35Z",
-      "failures": 1
+      "checkedAt": "2026-12-07T12:25:09Z",
+      "failures": 0
     }
   },
   "digests": {
@@ -114,7 +114,9 @@
     "https://minfin.gov.gr/kyriakos-pierrakakis-stochos-mas-na-katastisoume-tin-evropi-enan-apo-tous-elkystikoterous-ependytikous-proorismous-pagkosmios/": "45d89382dd0a176d9528a14be418f6c1a975d7d540124f28c10d1453188aaa63",
     "https://minfin.gov.gr/kyriakos-pierrakakis-realistikos-o-stochos-gia-afxisi-79-ton-ependyseon-tha-echoume-to-megalytero-programma-dimosion-ependyseon-stin-istoria-tis-choras-ypsous-11-dis-evro/": "fdfc3ec816789564e835aa04eebe5d046b404c3ee98cdd4a4146ab68ff55fc3a",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-06122026": "fd4ec7d7075ac298dae55c26873382c081d2ec293144cedca7046870ebe3a430",
-    "https://www.mindigital.gr/archives/9440": "76145d6765e0f061af26a8cc591865fc3214c5e00043318e4841872d129ed179"
+    "https://www.mindigital.gr/archives/9440": "76145d6765e0f061af26a8cc591865fc3214c5e00043318e4841872d129ed179",
+    "https://minfin.gov.gr/prosklisi-gia-tin-ypovoli-protasis-sto-tpa-ypourgeiou-ethnikis-oikonomias-kai-oikonomikon-2026-2030-ypoprogramma-v-tomea-dimosion-ependyseon-kai-chrimatodotikon-ergaleion-axona-proter/": "0f8440e58294e2e7b73dcee0ff63f2b158d00256212f8f466c53004d9801111a",
+    "https://minfin.gov.gr/eidopoiisi-gia-anartisi-tis-apo-10-03-2026-kai-me-geniko-arithmo-katathesis-kai-eidiko-arithmo-katathesis-gak-eak-710-693-2026-aitisis-gia-ton-kathorismo-prosorinis-timis-monadas-apozimiosis/": "234af3ae9317ae3d0a2897cf5b30fd913bceccb2acdd70e0a940da7a05e01acd"
   },
   "schema": 2
 }
