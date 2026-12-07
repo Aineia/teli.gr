@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { athensDate } from "../functions/logic.js";
 import { digest, mergeNews, parsePage, relevant } from "./news-logic.mjs";
+import { requestNewsPage } from "./news-request.mjs";
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = join(APP, "src/content/aade-data.ts"), STATE = join(APP, "scripts/aade-state.json");
@@ -19,25 +20,8 @@ const now = new Date().toISOString().replace(/\.\d+Z$/, "Z"), today = athensDate
 const pause = (ms) => fixtures ? Promise.resolve() : new Promise((r) => setTimeout(r, ms));
 
 async function get(url, source) {
-  if (fixtures) return readFileSync(join(fixtures, url.replace(/^https?:\/\//, "").replace(/[^a-z0-9]+/gi, "_") + ".html"), "utf8");
-  let last;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      // Preserve publisher-tested headers; AADE and Finance reject different client signatures.
-      const r = await fetch(url, { headers: { "user-agent": source.userAgent || "Mozilla/5.0 (compatible; teli-kykloforias road-tax checker)", "accept-language": "el" }, signal: AbortSignal.timeout(25000) });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      if (!source.hosts.includes(new URL(r.url).hostname)) throw new Error("Redirected outside the official source");
-      if (Number(r.headers.get("content-length")) > 2_000_000) throw new Error("Response too large");
-      let total = 0; const chunks = [];
-      for await (const chunk of r.body) {
-        total += chunk.length;
-        if (total > 2_000_000) throw new Error("Response too large");
-        chunks.push(chunk);
-      }
-      return Buffer.concat(chunks).toString("utf8");
-    } catch (e) { last = e; if (attempt === 0) await pause(5000); }
-  }
-  throw last;
+  if (fixtures) return parsePage(readFileSync(join(fixtures, url.replace(/^https?:\/\//, "").replace(/[^a-z0-9]+/gi, "_") + ".html"), "utf8"), source);
+  return requestNewsPage(url, source);
 }
 
 const incoming = [], health = [], problems = [];
@@ -51,7 +35,7 @@ await Promise.all(sources.map(async (source) => {
   for (const [i, url] of source.pages.entries()) {
     if (i) await pause(8000);
     try {
-      const items = parsePage(await get(url, source), source);
+      const items = await get(url, source);
       count += items.length;
       for (const n of items) {
         const fp = digest(n), changed = state.digests[n.url] !== fp;

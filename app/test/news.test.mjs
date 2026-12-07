@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { digest, mergeNews, parsePage, relevant, safeUrl } from "../scripts/news-logic.mjs";
 import { parseNews, staleNews } from "../src/lib/news-data.ts";
+import { requestNewsPage } from "../scripts/news-request.mjs";
 
 const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sources = JSON.parse(readFileSync(join(app, "src/content/news-sources.json"), "utf8"));
@@ -52,7 +53,7 @@ test("Edited announcements replace by URL; old/future items expire", () => {
 
 function fixtureRun({ missing = [], previous } = {}) {
   const root = mkdtempSync(join(tmpdir(), "teli-news-test-"));
-  for (const file of ["scripts/check-aade.mjs", "scripts/news-logic.mjs", "functions/logic.js", "src/content/news-sources.json"]) {
+  for (const file of ["scripts/check-aade.mjs", "scripts/news-logic.mjs", "scripts/news-request.mjs", "functions/logic.js", "src/content/news-sources.json"]) {
     mkdirSync(dirname(join(root, file)), { recursive: true }); cpSync(join(app, file), join(root, file));
   }
   symlinkSync(join(app, "node_modules"), join(root, "node_modules"), "dir");
@@ -100,5 +101,34 @@ test("Public snapshot rejects missing health, unsafe links, duplicates, unknown 
     (d) => d.sources[1] = d.sources[0],
     (d) => d.sources[0].id = "unknown",
     (d) => d.attemptedAt = "2099-01-01T00:00:00Z",
+    (d) => d.notices[0].date = "2026-02-31",
+    (d) => d.notices[0].date = "2099-01-01",
+    (d) => d.notices.push(d.notices[0]),
+    (d) => d.checkedAt = old,
   ]) { const d = structuredClone(data); mutate(d); assert.equal(parseNews(d), null); }
+});
+
+const response = (body, url = finance.pages[0], headers = {}) => {
+  const r = new Response(body, { headers }); Object.defineProperty(r, "url", { value: url }); return r;
+};
+test("HTTP 200 challenge pages are retried and only a validated feed succeeds", async () => {
+  let attempts = 0; const delays = [];
+  const result = await requestNewsPage(finance.pages[0], finance, {
+    fetchImpl: async () => response(++attempts === 1 ? "<html>Access verification required</html>" : rss("minfin.gov.gr")),
+    pause: async (ms) => delays.push(ms),
+  });
+  assert.equal(attempts, 2); assert.deepEqual(delays, [5000]); assert.equal(result.length, 1);
+});
+test("Persistent malformed pages, off-source redirects and oversized responses fail after bounded retries", async () => {
+  for (const make of [
+    () => response("<html>Access denied</html>"),
+    () => response(rss("minfin.gov.gr"), "https://attacker.example/feed"),
+    () => response(rss("minfin.gov.gr"), "http://minfin.gov.gr/feed"),
+    () => response("x", finance.pages[0], { "content-length": "2000001" }),
+    () => response("x".repeat(2000001)),
+  ]) {
+    let attempts = 0;
+    await assert.rejects(() => requestNewsPage(finance.pages[0], finance, { fetchImpl: async () => { attempts++; return make(); }, pause: async () => {} }));
+    assert.equal(attempts, 2);
+  }
 });
