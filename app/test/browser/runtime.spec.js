@@ -44,3 +44,23 @@ test("Bad news keeps cached articles and recovers immediately on reconnect", asy
   await expect(page.locator("main > section [role=status]")).toHaveCount(0);
   await expect(page.locator("main > section").getByRole("link")).toContainText(recovered.notices[0].title);
 });
+
+test("Rejecting analytics is honored for the tab when storage is blocked", async ({ page }) => {
+  const outgoing = [];
+  page.on("request", (r) => { if (/goatcounter\.com|gc\.zgo\.at/.test(r.url())) outgoing.push(r.url()); });
+  await page.addInitScript(() => {
+    Storage.prototype.getItem = () => { throw new DOMException("Storage disabled", "SecurityError"); };
+    Storage.prototype.setItem = () => { throw new DOMException("Storage disabled", "SecurityError"); };
+  });
+  await page.route("http://127.0.0.1:5051/", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/(<meta name="goatcounter" content=")[^"]*(">)/, "$1eni$2");
+    await route.fulfill({ response, body });
+  });
+  await page.goto("/");
+  const banner = page.getByRole("region", { name: "Να μετράμε ανώνυμα την επίσκεψή σας;", exact: true });
+  await expect(banner).toBeVisible();
+  await banner.getByRole("button", { name: "Όχι", exact: true }).click();
+  await expect(banner).toBeHidden();
+  expect(outgoing).toEqual([]);
+});
