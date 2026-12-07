@@ -8,7 +8,7 @@ const latest = sorted[0];
 const preference = "teli.news.skip-confirmation";
 const viewAll = (page) => page.getByRole("button", { name: "Όλες οι ειδήσεις", exact: true });
 const headline = (page) => page.locator("main > section").getByRole("link", { name: latest.title });
-const confirm = (page) => page.getByRole("dialog", { name: "Μετάβαση στην πηγή;", exact: true });
+const confirm = (page) => page.getByRole("dialog").filter({ has: page.getByRole("button", { name: "Συνέχεια και να μη με ρωτάτε ξανά", exact: true }) });
 const list = (page) => page.getByRole("dialog", { name: "Νέα για οχήματα και τέλη", exact: true });
 
 test.beforeEach(async ({ context }) => {
@@ -31,9 +31,8 @@ test("headline has a real source URL; cancel/Escape stay and preserve calculator
   await headline(page).click();
   await expect(confirm(page)).toBeVisible();
   await expect(confirm(page)).toContainText(new URL(latest.url).hostname.replace(/^www\./, ""));
-  await expect(confirm(page).getByRole("button", { name: "Παραμονή εδώ", exact: true })).toBeFocused();
-  await confirm(page).getByRole("checkbox").check();
-  await confirm(page).getByRole("button", { name: "Παραμονή εδώ", exact: true }).click();
+  await expect(confirm(page).getByRole("button", { name: "Συνέχεια", exact: true })).toBeFocused();
+  await confirm(page).getByRole("button", { name: "Κλείσιμο", exact: true }).click();
   await expect(confirm(page)).toBeHidden();
   await expect(headline(page)).toBeFocused();
   expect(context.pages()).toHaveLength(1);
@@ -71,9 +70,8 @@ test("news list has hover/focus feedback, closes for confirmation and restores f
 test("Continue opens the exact source with no opener; remembered choice persists and can be restored", async ({ page, context }) => {
   await page.goto("/");
   await headline(page).click();
-  await confirm(page).getByRole("checkbox").check();
   const opened = context.waitForEvent("page");
-  await confirm(page).getByRole("button", { name: "Συνέχεια", exact: true }).click();
+  await confirm(page).getByRole("button", { name: "Συνέχεια και να μη με ρωτάτε ξανά", exact: true }).click();
   const article = await opened;
   await article.waitForLoadState();
   expect(article.url()).toBe(latest.url);
@@ -111,11 +109,11 @@ test("Continue without remembering asks again; middle-click also requires confir
 });
 
 const languages = [
-  ["/", "Όλες οι ειδήσεις", "Νέα για οχήματα και τέλη", "Μετάβαση στην πηγή;"],
-  ["/en/", "View all news", "Vehicle and road-tax news", "Open the source website?"],
-  ["/sq/", "Të gjitha lajmet", "Lajme për mjetet dhe taksat", "Të hapet faqja e burimit?"],
-  ["/zh/", "查看全部新闻", "车辆与道路税新闻", "打开来源网站？"],
-  ["/ru/", "Все новости", "Новости о транспорте и налоге", "Открыть сайт источника?"],
+  ["/", "Όλες οι ειδήσεις", "Νέα για οχήματα και τέλη", (site) => `Μετάβαση στο ${site};`],
+  ["/en/", "View all news", "Vehicle and road-tax news", (site) => `Open ${site}?`],
+  ["/sq/", "Të gjitha lajmet", "Lajme për mjetet dhe taksat", (site) => `Të hapet ${site}?`],
+  ["/zh/", "查看全部新闻", "车辆与道路税新闻", (site) => `打开 ${site}？`],
+  ["/ru/", "Все новости", "Новости о транспорте и налоге", (site) => `Открыть ${site}?`],
 ];
 for (const [url, viewLabel, listLabel, confirmationLabel] of languages) {
   test(`360px ${url}: readable header, bounded scrolling list and usable confirmation`, async ({ page }) => {
@@ -130,10 +128,12 @@ for (const [url, viewLabel, listLabel, confirmationLabel] of languages) {
     expect(box.x).toBeGreaterThanOrEqual(15);
     expect(box.x + box.width).toBeLessThanOrEqual(345);
     await panel.getByRole("link").last().scrollIntoViewIfNeeded();
+    const destination = new URL(await panel.getByRole("link").last().getAttribute("href")).hostname.replace(/^www\./, "");
     await panel.getByRole("link").last().click();
-    const prompt = page.getByRole("dialog", { name: confirmationLabel, exact: true });
+    const prompt = page.getByRole("dialog", { name: confirmationLabel(destination), exact: true });
     await expect(prompt).toBeVisible();
-    await expect(prompt.getByRole("checkbox")).toBeVisible();
+    await expect(prompt.getByRole("checkbox")).toHaveCount(0);
+    await expect(prompt.getByRole("button")).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
     const promptBox = await prompt.boundingBox();
     expect(promptBox.x).toBeGreaterThanOrEqual(15);

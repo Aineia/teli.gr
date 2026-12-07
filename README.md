@@ -20,9 +20,9 @@ A free road-tax calculator for Greece, in Greek, English, Albanian, Chinese and 
 
 ## Reading news
 
-- The latest headline opens its original publisher. **View all news** opens a keyboard-accessible popover with dated article rows, publisher domains, hover/focus feedback and a bounded scrolling list.
-- News links show the destination before opening a new tab; the calculation stays in the original tab. Cancel, Escape and closing the confirmation keep the visitor on the calculator.
-- **Don’t ask again** is saved only when Continue is chosen. It applies to news links in this browser, including the news accordion. **Privacy → Ask before opening news links** restores confirmation; erasing local data clears the choice too. This preference is not sent to any server.
+- The latest headline opens its original publisher. **View all news** opens a keyboard-accessible popover with dated article rows, publisher domains, hover/focus feedback and a bounded scrolling list. On phones, the deadline and countdown sit together above a separate news section.
+- News links show the destination before opening a new tab; the calculation stays in the original tab. Closing the confirmation or pressing Escape keeps the visitor on the calculator.
+- The compact confirmation has two actions: **Continue** opens once; **Continue & don’t ask again** opens and saves the preference in one click. It applies to news links in this browser, including the news accordion. **Privacy → Ask before opening news links** restores confirmation; erasing local data clears the choice too. This preference is not sent to any server.
 - Interface checks: `cd app`, `npx playwright install chromium` once, then `npm run build:site && npm run test:browser`. Pull requests and pushes run these browser checks in CI; scheduled news collection keeps the existing lightweight checks.
 
 ## Automatic updates and their limits

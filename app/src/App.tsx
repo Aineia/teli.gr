@@ -199,19 +199,19 @@ export default function App() {
           </p>
           {staleNews(gov, now.getTime()) && <p className="-mt-2 text-sm text-warn" role="status">{t.news.delayed}</p>}
           <p className="max-w-[62ch] text-base text-muted-foreground sm:text-lg">{t.intro.lead(e.needsValue ? 4 : 3)}</p>
-          <div className={cn("grid gap-2 rounded-2xl border-2 px-4 py-3", stage === 0 ? "border-[hsl(146_45%_80%)] bg-brand-soft" : "border-[hsl(4_70%_85%)] bg-danger-soft")}>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <CalendarDays className={cn("size-5 shrink-0", stage === 0 ? "text-brand" : "text-danger")} aria-hidden="true" />
+          <div className={cn("overflow-hidden rounded-2xl border-2 bg-card sm:grid sm:gap-2 sm:px-4 sm:py-3", stage === 0 ? "border-[hsl(146_45%_80%)] sm:bg-brand-soft" : "border-[hsl(4_70%_85%)] sm:bg-danger-soft")}>
+            <div className={cn("grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-x-3 gap-y-2 px-4 py-4 sm:flex sm:flex-wrap sm:items-center sm:p-0", stage === 0 ? "bg-brand-soft" : "bg-danger-soft")}>
+              <CalendarDays className={cn("mt-0.5 size-5 shrink-0 sm:mt-0", stage === 0 ? "text-brand" : "text-danger")} aria-hidden="true" />
               {stage === 0 ? (
                 <>
-                  <span><strong className="font-bold">{t.intro.deadline}</strong> {deadlineLong}</span>
-                  <Badge variant="solid" className="num">{athensToday(now) === gov.deadline ? t.news.dueToday : t.intro.daysLeft(days)}</Badge>
+                  <span className="grid gap-0.5 sm:block"><strong className="text-sm font-medium text-muted-foreground sm:text-base sm:font-bold sm:text-foreground">{t.intro.deadline}</strong>{" "}<time dateTime={gov.deadline} className="text-base font-semibold sm:font-normal"><span className="sm:hidden">{fmtDate(gov.deadline)}</span><span className="hidden sm:inline">{deadlineLong}</span></time></span>
+                  <Badge variant="solid" className="num col-start-2 justify-self-start">{athensToday(now) === gov.deadline ? t.news.dueToday : t.intro.daysLeft(days)}</Badge>
                 </>
               ) : (
                 <span><strong className="font-bold">{t.intro.expired(deadlineShort, Math.round(stagePct(gov, stage) * 100))[0]}</strong> {t.intro.expired(deadlineShort, Math.round(stagePct(gov, stage) * 100))[1]}</span>
               )}
             </div>
-            <NewsHighlights notices={gov.notices} />
+            {gov.notices.length > 0 && <div className="border-t border-border/70 px-4 py-2 sm:border-0 sm:p-0"><NewsHighlights notices={gov.notices} /></div>}
           </div>
           {lang !== "el" && (
             <Accordion type="single" collapsible className="rounded-2xl border bg-card px-4">
