@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-08T02:00:38Z",
+      "checkedAt": "2026-12-08T18:27:40Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-08T02:00:38Z",
+      "checkedAt": "2026-12-08T18:27:40Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-08T02:00:38Z",
+      "checkedAt": "2026-12-08T18:27:40Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-08T02:00:38Z",
+      "checkedAt": "2026-12-08T18:27:40Z",
       "failures": 0
     }
   },
@@ -121,7 +121,16 @@
     "https://minfin.gov.gr/kyriakos-pierrakakis-to-kritirio-me-vasi-to-opoio-tha-prepei-na-axiologithoume-einai-to-kata-poso-aftes-oi-theseis-ergasias-tha-yparchoun-se-deka-chronia-apo-simera-meleti-tis-mck/": "3a8bd37b7924451430d98a8751c7d506d9c9218d1c1c33b52083955b85518960",
     "https://minfin.gov.gr/kyriakos-pierrakakis-kathe-ependysi-pou-kanete-stin-ellada-kai-kathe-mia-pou-kanoume-stin-kypro-einai-mia-ependysi-stin-asfaleia-kai-tin-kyriarchia-kai-ton-dyo-choron/": "c131605e909b9d83f2542b0fb40b37fc84c197c8a00a0303b190f0f9ff88efdd",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-07122026-0": "1d86b0df7a73a17f8dd9d1dd046c37a81910647b22e48ba93118ce0f84655dbf",
-    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-07122026": "a9237e2ddda299f3fa81951a6fbefb784532eea95dfecc5c019a8bd61883512a"
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-07122026": "a9237e2ddda299f3fa81951a6fbefb784532eea95dfecc5c019a8bd61883512a",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-08122026-0": "5295d2134132477b86cd7c3c55973e9e9a520673caa6906ebc2bccb500e187ed",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-08122026": "33bbe5758668791e38a1517ebcc2294753348345110f4105682407e34fb120dd",
+    "https://www.mindigital.gr/archives/9442": "fc806c9841c6d1efd58666063ec638ea9530e58d438f0ae2c4d4541fad7286f5",
+    "https://minfin.gov.gr/kyriakos-pierrakakis-i-diki-mas-douleia-einai-na-dinoume-lyseis-sta-provlimata-tis-kathimerinotitas-ton-politon-kai-na-kerdizoume-tin-ebistosyni-tous/": "0d938656916b6ff754c08e811f7253f55adf3496df342fef685654001b4f602e",
+    "https://minfin.gov.gr/nikos-papathanasis-20-ekat-evro-gia-tin-endoepicheirisiaki-katartisi-ergazomenon-se-stratigikes-technologies-gia-tin-evropi-kai-tomeis-amynas-kai-asfaleias/": "7f72ff0487b97eab95c67e5cd8b2435c2f93c9c1361164eb11a19a59f6e6965d",
+    "https://minfin.gov.gr/perilipsi-diakiryxis-a%ce%84-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-tmimatos-ithageneias-thesprotias-tou-ypourgeiou-esoterikon/": "0b7499e2d4648c3bd133d7302d2fcb250322eb429d9b5fc753e2f6971bdb8811",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14869-katatethike-sti-vouli-to-nomosxedio-gia-ta-effyi-systimata-metaforon-tin-enisxysi-tis-odikis-asfaleias-kai-tou-sygkoinoniakoy-ergou": "55f66b2c9812ca5f24033418bf7321c0dffbd1cdad40aa54a9c01a9800c27f3f",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14866-xristos-dimas-oi-ypodomes-katalytis-gia-tin-proselkysi-ependyseon-kai-tin-enisxysi-tou-geostratigikoy-rolou-tis-elladas": "ed97f2fec1dc5647aa64df9a4cf04632be2e20fd8590cd7c2e142412aa23f3d5",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14865-37-xiliometra-neon-sidirotroxion-sto-metro-tis-athinas": "e993f5969c84ac4d9e4b6346f324b70b25ee62d3f2f453929557191e458ce125"
   },
   "schema": 2
 }
