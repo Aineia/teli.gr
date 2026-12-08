@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-07T12:57:26Z",
+      "checkedAt": "2026-12-08T02:00:38Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-07T12:57:26Z",
+      "checkedAt": "2026-12-08T02:00:38Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-07T12:57:26Z",
+      "checkedAt": "2026-12-08T02:00:38Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-07T12:57:26Z",
+      "checkedAt": "2026-12-08T02:00:38Z",
       "failures": 0
     }
   },
@@ -116,7 +116,12 @@
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-06122026": "fd4ec7d7075ac298dae55c26873382c081d2ec293144cedca7046870ebe3a430",
     "https://www.mindigital.gr/archives/9440": "76145d6765e0f061af26a8cc591865fc3214c5e00043318e4841872d129ed179",
     "https://minfin.gov.gr/prosklisi-gia-tin-ypovoli-protasis-sto-tpa-ypourgeiou-ethnikis-oikonomias-kai-oikonomikon-2026-2030-ypoprogramma-v-tomea-dimosion-ependyseon-kai-chrimatodotikon-ergaleion-axona-proter/": "0f8440e58294e2e7b73dcee0ff63f2b158d00256212f8f466c53004d9801111a",
-    "https://minfin.gov.gr/eidopoiisi-gia-anartisi-tis-apo-10-03-2026-kai-me-geniko-arithmo-katathesis-kai-eidiko-arithmo-katathesis-gak-eak-710-693-2026-aitisis-gia-ton-kathorismo-prosorinis-timis-monadas-apozimiosis/": "234af3ae9317ae3d0a2897cf5b30fd913bceccb2acdd70e0a940da7a05e01acd"
+    "https://minfin.gov.gr/eidopoiisi-gia-anartisi-tis-apo-10-03-2026-kai-me-geniko-arithmo-katathesis-kai-eidiko-arithmo-katathesis-gak-eak-710-693-2026-aitisis-gia-ton-kathorismo-prosorinis-timis-monadas-apozimiosis/": "234af3ae9317ae3d0a2897cf5b30fd913bceccb2acdd70e0a940da7a05e01acd",
+    "https://minfin.gov.gr/kyriakos-pierrakakis-to-kratos-echei-tin-ypochreosi-na-paei-ston-politi-gia-ton-politi-i-prosarmostikotita-einai-areti-gia-to-kratos-einai-ypochreosi/": "4ff6edc2c87fc2c17f6b54c4cda7eaa2e64c02d324f421bd38f2fe7448f53d5c",
+    "https://minfin.gov.gr/kyriakos-pierrakakis-to-kritirio-me-vasi-to-opoio-tha-prepei-na-axiologithoume-einai-to-kata-poso-aftes-oi-theseis-ergasias-tha-yparchoun-se-deka-chronia-apo-simera-meleti-tis-mck/": "3a8bd37b7924451430d98a8751c7d506d9c9218d1c1c33b52083955b85518960",
+    "https://minfin.gov.gr/kyriakos-pierrakakis-kathe-ependysi-pou-kanete-stin-ellada-kai-kathe-mia-pou-kanoume-stin-kypro-einai-mia-ependysi-stin-asfaleia-kai-tin-kyriarchia-kai-ton-dyo-choron/": "c131605e909b9d83f2542b0fb40b37fc84c197c8a00a0303b190f0f9ff88efdd",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-07122026-0": "1d86b0df7a73a17f8dd9d1dd046c37a81910647b22e48ba93118ce0f84655dbf",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-07122026": "a9237e2ddda299f3fa81951a6fbefb784532eea95dfecc5c019a8bd61883512a"
   },
   "schema": 2
 }
