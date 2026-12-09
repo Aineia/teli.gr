@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-08T18:27:40Z",
+      "checkedAt": "2026-12-09T11:23:38Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-08T18:27:40Z",
+      "checkedAt": "2026-12-09T11:23:38Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-08T18:27:40Z",
+      "checkedAt": "2026-12-09T11:23:38Z",
       "failures": 0
     },
     "finance": {
       "checkedAt": "2026-12-08T18:27:40Z",
-      "failures": 0
+      "failures": 1
     }
   },
   "digests": {
@@ -130,7 +130,9 @@
     "https://minfin.gov.gr/perilipsi-diakiryxis-a%ce%84-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-tmimatos-ithageneias-thesprotias-tou-ypourgeiou-esoterikon/": "0b7499e2d4648c3bd133d7302d2fcb250322eb429d9b5fc753e2f6971bdb8811",
     "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14869-katatethike-sti-vouli-to-nomosxedio-gia-ta-effyi-systimata-metaforon-tin-enisxysi-tis-odikis-asfaleias-kai-tou-sygkoinoniakoy-ergou": "55f66b2c9812ca5f24033418bf7321c0dffbd1cdad40aa54a9c01a9800c27f3f",
     "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14866-xristos-dimas-oi-ypodomes-katalytis-gia-tin-proselkysi-ependyseon-kai-tin-enisxysi-tou-geostratigikoy-rolou-tis-elladas": "ed97f2fec1dc5647aa64df9a4cf04632be2e20fd8590cd7c2e142412aa23f3d5",
-    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14865-37-xiliometra-neon-sidirotroxion-sto-metro-tis-athinas": "e993f5969c84ac4d9e4b6346f324b70b25ee62d3f2f453929557191e458ce125"
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14865-37-xiliometra-neon-sidirotroxion-sto-metro-tis-athinas": "e993f5969c84ac4d9e4b6346f324b70b25ee62d3f2f453929557191e458ce125",
+    "https://www.mindigital.gr/archives/9467": "c5eb9e97568697c754def4f8e4c781ce06e0ac9cc4d05ae5091c710949036049",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14870-xristos-dimas-stin-kykloforia-o-anavathmismenos-anisopedos-komvos-metamorfosis-tis-attikis-odoy": "675e3eabb1fcb97ebf440c0b58cdbbdb67c1b49d1751fb76e231a0d67697f137"
   },
   "schema": 2
 }
