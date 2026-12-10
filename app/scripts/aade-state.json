@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-09T11:23:38Z",
+      "checkedAt": "2026-12-10T03:02:23Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-09T11:23:38Z",
+      "checkedAt": "2026-12-10T03:02:23Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-09T11:23:38Z",
+      "checkedAt": "2026-12-10T03:02:23Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-08T18:27:40Z",
-      "failures": 1
+      "checkedAt": "2026-12-10T03:02:23Z",
+      "failures": 0
     }
   },
   "digests": {
@@ -132,7 +132,17 @@
     "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14866-xristos-dimas-oi-ypodomes-katalytis-gia-tin-proselkysi-ependyseon-kai-tin-enisxysi-tou-geostratigikoy-rolou-tis-elladas": "ed97f2fec1dc5647aa64df9a4cf04632be2e20fd8590cd7c2e142412aa23f3d5",
     "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14865-37-xiliometra-neon-sidirotroxion-sto-metro-tis-athinas": "e993f5969c84ac4d9e4b6346f324b70b25ee62d3f2f453929557191e458ce125",
     "https://www.mindigital.gr/archives/9467": "c5eb9e97568697c754def4f8e4c781ce06e0ac9cc4d05ae5091c710949036049",
-    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14870-xristos-dimas-stin-kykloforia-o-anavathmismenos-anisopedos-komvos-metamorfosis-tis-attikis-odoy": "675e3eabb1fcb97ebf440c0b58cdbbdb67c1b49d1751fb76e231a0d67697f137"
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14870-xristos-dimas-stin-kykloforia-o-anavathmismenos-anisopedos-komvos-metamorfosis-tis-attikis-odoy": "675e3eabb1fcb97ebf440c0b58cdbbdb67c1b49d1751fb76e231a0d67697f137",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-09122026-1": "4f3adb2eefc193d2645a5ace562ef8e9c260c034e478090994760bcce510c514",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-09122026-0": "32c23f4cf61faa8b0ba32210b8a03fd7f0a9052a282960ebe6121219a3ac9c0b",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-09122026": "3ba1e0546cdd467e53527d135d34ab0b51c5d6bc195eb2f33bbe6fc960ad3de2",
+    "https://minfin.gov.gr/sto-parisi-o-proedros-tou-eurogroup-kai-ypourgos-ethnikis-oikonomias-kai-oikonomikon-omilies-gia-tis-prokliseis-kai-to-mellon-tis-evropaikis-oikonomias-ston-kyriako-pierrakaki-to-vraveio-evropaik/": "6072e5e125b4f7db8429c1efc998ac3e63402fb6e55235223e44b2739f0a0846",
+    "https://minfin.gov.gr/exodikastikos-michanismos-ypsilo-examinou-me-2-332-epitycheis-rythmiseis-kai-6-779-oristikes-ypovoles-aitiseon-ton-noemvrio/": "112efbf0a083c17039c1197a20b40f6a4f8c516c103ab56666abe38f0905bd1e",
+    "https://minfin.gov.gr/nikos-papathanasis-oi-anaktiseis-ton-poson-gia-ta-polykentra-anakyklosis-ektelountai-symfona-me-ton-nomo-kai-me-sevasmo-sti-dikaiosyni/": "99b8a6acdd35e19249fd24b296cd046b73f1adee671b41173548029c681802d4",
+    "https://minfin.gov.gr/diakiryxi-b-epanaliptikis-dimoprasias-misthosis-akinitou-gia-tin-stegasi-tis-diefthynsis-astynomias-lakonias-kai-systegazomenon-ypiresion/": "a26335155ca69da59d46f58534645324a3a393b3b0861d81c99f25074a5d7ab6",
+    "https://minfin.gov.gr/diakiryxis-v-epanaliptikis-dimoprasias-misthosis-akinitou-gia-tin-stegasi-tou-a-l-t-palaias-monemvasias/": "0d85e9856e8bc451e65feef80ea2d228d2f2c2a351a66551b46526941ee56cad",
+    "https://www.mindigital.gr/archives/9471": "931e85908d23198ff7fcfec5466f0558c5e934b0ebb8c52b7d39a416b2bb3bb0",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14872-ayksisi-proypologismoy-kai-paratasi-sto-kinoymai-ilektrika": "7cff5b291ddb5eadf1b753c821b09b3f055e4ab6f74d40a2e8eabc29b9d8f092"
   },
   "schema": 2
 }
