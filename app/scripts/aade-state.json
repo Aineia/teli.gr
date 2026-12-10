@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-10T03:02:23Z",
+      "checkedAt": "2026-12-10T22:44:54Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-10T03:02:23Z",
+      "checkedAt": "2026-12-10T22:44:54Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-10T03:02:23Z",
+      "checkedAt": "2026-12-10T22:44:54Z",
       "failures": 0
     },
     "finance": {
       "checkedAt": "2026-12-10T03:02:23Z",
-      "failures": 0
+      "failures": 1
     }
   },
   "digests": {
@@ -142,7 +142,12 @@
     "https://minfin.gov.gr/diakiryxi-b-epanaliptikis-dimoprasias-misthosis-akinitou-gia-tin-stegasi-tis-diefthynsis-astynomias-lakonias-kai-systegazomenon-ypiresion/": "a26335155ca69da59d46f58534645324a3a393b3b0861d81c99f25074a5d7ab6",
     "https://minfin.gov.gr/diakiryxis-v-epanaliptikis-dimoprasias-misthosis-akinitou-gia-tin-stegasi-tou-a-l-t-palaias-monemvasias/": "0d85e9856e8bc451e65feef80ea2d228d2f2c2a351a66551b46526941ee56cad",
     "https://www.mindigital.gr/archives/9471": "931e85908d23198ff7fcfec5466f0558c5e934b0ebb8c52b7d39a416b2bb3bb0",
-    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14872-ayksisi-proypologismoy-kai-paratasi-sto-kinoymai-ilektrika": "7cff5b291ddb5eadf1b753c821b09b3f055e4ab6f74d40a2e8eabc29b9d8f092"
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14872-ayksisi-proypologismoy-kai-paratasi-sto-kinoymai-ilektrika": "7cff5b291ddb5eadf1b753c821b09b3f055e4ab6f74d40a2e8eabc29b9d8f092",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-10122026": "a7fe999c9d43044bb0724907d2ef6bea91d1f46b33e0f60081a6f914187ab109",
+    "https://www.mindigital.gr/archives/9482": "f46b695de4ff8eb9451318d50c8f7e9f727cbd58804dc24c6114427e767a0b65",
+    "https://www.mindigital.gr/archives/9475": "40ffd10042be87d4ce99e2e65aba16621dd7c07e0dc3452dfaf2f01e4f18d3cf",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14904-giorgos-kotsiras-enisxyoume-tin-odiki-asfaleia-kai-diefkolynoume-tin-kathimerinotita-tou-politi": "d006e9232dda1cbba692c62bee06d6b61b21c9f6dbc90638de963a6a3aebdaf5",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14874-paratasi-ypovolis-aitiseon-sti-drasi-e-astypalea": "6e120065618dc0bac151b14d46852cb284c820739a1111038607ec2684055a18"
   },
   "schema": 2
 }
