@@ -40,7 +40,8 @@ function preloadLang(env) {
         if (env.VITE_TARGET === "artifact" || !ctx.bundle) return html;
         const lang = (ctx.filename.match(/[\\/](en|sq|zh|ru)[\\/]index\.html$/) || [])[1] || "el";
         const chunk = Object.values(ctx.bundle).find((c) => c.type === "chunk" && c.name === lang && !c.isEntry);
-        return chunk ? html.replace("</head>", `<link rel="modulepreload" crossorigin href="/${chunk.fileName}">\n</head>`) : html;
+        // FIXED: Added /teli-gr/ to the path
+        return chunk ? html.replace("</head>", `<link rel="modulepreload" crossorigin href="/teli-gr/${chunk.fileName}">\n</head>`) : html;
       },
     },
   };
@@ -70,6 +71,8 @@ function newsSnapshot(env) {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   return {
+    // FIXED: Added base path for GitHub Pages
+    base: "/teli-gr/",
     plugins: [react(), seo(env), preloadLang(env), guides(env), newsSnapshot(env), ...(env.VITE_TARGET === "artifact" ? [viteSingleFile()] : [])],
     resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
     publicDir: env.VITE_TARGET === "artifact" ? false : "public",
