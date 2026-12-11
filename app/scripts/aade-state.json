@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-10T22:44:54Z",
+      "checkedAt": "2026-12-11T12:32:51Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-10T22:44:54Z",
+      "checkedAt": "2026-12-11T12:32:51Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-10T22:44:54Z",
+      "checkedAt": "2026-12-11T12:32:51Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-10T03:02:23Z",
-      "failures": 1
+      "checkedAt": "2026-12-11T12:32:51Z",
+      "failures": 0
     }
   },
   "digests": {
@@ -147,7 +147,29 @@
     "https://www.mindigital.gr/archives/9482": "f46b695de4ff8eb9451318d50c8f7e9f727cbd58804dc24c6114427e767a0b65",
     "https://www.mindigital.gr/archives/9475": "40ffd10042be87d4ce99e2e65aba16621dd7c07e0dc3452dfaf2f01e4f18d3cf",
     "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14904-giorgos-kotsiras-enisxyoume-tin-odiki-asfaleia-kai-diefkolynoume-tin-kathimerinotita-tou-politi": "d006e9232dda1cbba692c62bee06d6b61b21c9f6dbc90638de963a6a3aebdaf5",
-    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14874-paratasi-ypovolis-aitiseon-sti-drasi-e-astypalea": "6e120065618dc0bac151b14d46852cb284c820739a1111038607ec2684055a18"
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14874-paratasi-ypovolis-aitiseon-sti-drasi-e-astypalea": "6e120065618dc0bac151b14d46852cb284c820739a1111038607ec2684055a18",
+    "https://minfin.gov.gr/nikos-papathanasis-i-perifereiaki-anaptyxi-einai-themeliodis-proypothesi-gia-mia-antagonistiki-oikonomia-ischyri-koinoniki-synochi-kai-kalyteri-poiotita-zois/": "b40cec442b197fe1a22920300bfe39d90251386e6bc91da80be454fddea25468",
+    "https://minfin.gov.gr/eidopoiisi-gia-anartisi-eidopoiisis-tis-perifereias-thessalias-grafeio-p-e-trikalon-me-tin-apo-24-7-2026-aitisi-tou-arthrou-21-k-a-a-a-gak-596-2026-eak-83-2026-i-opoia-syziteitai-enopion-tou-t/": "b255626d6c60a56f2dbf6d3568c0e051db6cef0a84127cb710200cad7ac5ccc3",
+    "https://minfin.gov.gr/diakiryxi-v-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-katallilou-gia-tin-stegasi-tou-tmimatos-epitheorisis-ergasiakon-scheseon-kallitheas-tis-anexartitis-archis-epitheorisis-ergasias/": "ba1db556e6b418da9390d91467147ef3ec466ae2064b6006fe76af1c7e2e1344",
+    "https://minfin.gov.gr/kyriakos-pierrakakis-to-psifiako-evro-einai-kathoristiko-gia-tin-kyriarchia-tis-evropis-i-politiki-symfonia-pou-epetefchthi-chthes-einai-exairetika-simantiki/": "f9f54f22a491d36689fd341244e263257e419a163c90db0522d603ec9a5181cb",
+    "https://minfin.gov.gr/ston-kyriako-pierrakaki-to-vraveio-evropaikis-desmefsis-tou-politique-internationale/": "c6fd3e08efea6a9ba0b71337779bb78c107be68f55d2434828c821b20f1f23c8",
+    "https://minfin.gov.gr/nikos-papathanasis-40-ekat-evro-gia-anaptyxi-dexiotiton-anthropinou-dynamikou-mikromesaion-epicheiriseon-stin-techniti-noimosyni/": "a94158ac7181e08ea73ca435ce19bdd7755f3bc3a6b831a9bcdf90f56d759e81",
+    "https://minfin.gov.gr/96-ekat-evro-stis-perifereies-thessalias-kai-notiou-aigaiou-gia-tin-apokatastasi-zimion-apo-fysikes-katastrofes/": "0873fc36122e0a4a39303db71831e8530c94598802c6e775b8392163ce6dba56",
+    "https://minfin.gov.gr/diakiryxi-1is-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-katallilou-gia-ti-stegasi-tou-tmimatos-epitheorisis-ergasiakon-scheseon-karditsas/": "62d9e5aa6fd924a72dac2ef314893cb7b7afd9694a261480de2cc495281ec2be",
+    "https://minfin.gov.gr/stis-vryxelles-o-kyriakos-pierrakakis/": "e6e21bbf43042059b5bdaddc39cf8e635932e77618a7572e9d9c45fa9eabff21",
+    "https://minfin.gov.gr/eidopoiisi-gia-anartisi-tis-dimos-delfon-me-tin-apo-23-7-2026-aitisi-tou-arthrou-21-k-a-a-a-gak-201-2026-eak-85-2026-i-opoia-syziteitai-enopion-tou-trimelous-efeteiou-lamias-stis-12-01-2027-im/": "e3ca084b32224d6f0638cdad5da0dcc06a558d974da5069a67d4898b95d33316",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-11122026": "2b7bcec2efa39d4b9e0a654a679de2e5e503f0e392d2dd729892afe20572b244",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14912-xristos-dimas-ypografi-symvasis-gia-eksi-nea-systimata-epitirisis-tis-enaerias-kykloforias": "cf872cca09940109c5e1813aebdbd73d06d14715b6149498fb1b41f11b94d2c3",
+    "https://minfin.gov.gr/diakiryxi-a-epanaliptikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-apothikis-archaiotiton-milou/": "96dc6a5f76450b8ed1c9a37b8e59724d591681f767d967427f5458b794961371",
+    "https://minfin.gov.gr/diakiryxi-a-epanaliptikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-apothikis-archaiotiton-amorgou/": "aa2da295b7308fbbe77f614fb07e76cd5ca3aa7fc92e528255e4f9bcad96b673",
+    "https://minfin.gov.gr/nikos-papathanasis-programma-epichorigisis-foreon-tou-dimosiou-gia-dieti-apascholisi-500-anergon-55-eton-kai-ano-proypologismos-121-ek-evro-apo-to-tameio-dikaiis-metavasis/": "99dfe147d7dcaab460453430138a76735d0da5e0de843affbccfb007d8091e63",
+    "https://minfin.gov.gr/kyriakos-pierrakakis-i-dimosionomiki-ypefthynotita-den-apotelei-ebodio-stin-ethniki-kyriarchia-antitheta-einai-mia-apo-tis-proypotheseis-pou-tin-kathistoun-efikti/": "f22899c1defe3ebd3c19b12b2a95d9debd03eeff9878fae3b56dfaf5632d8e36",
+    "https://minfin.gov.gr/diakiryxi-a-%ce%84-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tis-apothikis-archaiotiton-keas/": "f82f4bb731fcde9cd89c9f73a534d0c01a1269301c74afc95c760aece70e1905",
+    "https://minfin.gov.gr/diakiryxi-a%ce%84-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-astynomikou-stathmou-iiton/": "78f1510798f10e9a3bea94e8afb3f3584ef5a80ec8be1b1fd4bee18d046492fb",
+    "https://minfin.gov.gr/diakiryxi-a-%ce%84-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-astynomikou-stathmou-amorgou/": "aab406af7b3cb32745c7890f2cb31e97de374cac04ba721a65fc61a58e19d903",
+    "https://minfin.gov.gr/diakiryxi-a-%ce%84-epanaliptikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-astynomikou-stathmou-kimolou/": "d336331aaf161e5665337f1644ac9ad0900ef26e9455c73c0f5f7b88595a3cb0",
+    "https://minfin.gov.gr/diakiryxi-a%ce%84-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-as-koufonisiou/": "bd9ca1aa09ef6d301df3fdca4ba609bfbda290a877543bee6d7877c9a6a8f571",
+    "https://minfin.gov.gr/ypethoo-aade-se-eos-120-doseis-i-rythmisi-ofeilon-dievrynontai-oi-dynatotites-apopliromis/": "35158e6a9ef023db17164d30bbfda769a58005745eefec2f7578c0e82b77fec2"
   },
   "schema": 2
 }
