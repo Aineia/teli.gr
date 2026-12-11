@@ -13,6 +13,7 @@ export default defineConfig({
   },
   webServer: {
     command: "node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 5051 --strictPort",
+    timeout: 120000,
     url: "http://127.0.0.1:5051/teli-gr",
     reuseExistingServer: !process.env.CI,
   },
