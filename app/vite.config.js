@@ -76,9 +76,10 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), seo(env), preloadLang(env), guides(env), newsSnapshot(env), ...(env.VITE_TARGET === "artifact" ? [viteSingleFile()] : [])],
     resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
     publicDir: env.VITE_TARGET === "artifact" ? false : "public",
-    // Claude page: one self-contained file. Website: normal Vite output (small index.html + cached /assets files).
+    // Claude page: one self-contained file. Website: normal Vite output.
     build: env.VITE_TARGET === "artifact"
       ? { target: "es2020", assetsInlineLimit: 100000000, cssCodeSplit: false }
-      : { target: "es2020", rollupOptions: { input: { el: path.resolve(import.meta.dirname, "index.html"), en: path.resolve(import.meta.dirname, "en/index.html"), sq: path.resolve(import.meta.dirname, "sq/index.html"), zh: path.resolve(import.meta.dirname, "zh/index.html"), ru: path.resolve(import.meta.dirname, "ru/index.html") } } },
+      // FIXED: Added outDir: "dist/teli-gr" so the test runner finds it at /teli-gr/
+      : { target: "es2020", outDir: "dist/teli-gr", rollupOptions: { input: { el: path.resolve(import.meta.dirname, "index.html"), en: path.resolve(import.meta.dirname, "en/index.html"), sq: path.resolve(import.meta.dirname, "sq/index.html"), zh: path.resolve(import.meta.dirname, "zh/index.html"), ru: path.resolve(import.meta.dirname, "ru/index.html") } } },
   };
 });
