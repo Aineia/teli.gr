@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-11T15:07:25Z",
+      "checkedAt": "2026-12-12T09:35:47Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-11T15:07:25Z",
+      "checkedAt": "2026-12-12T09:35:47Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-11T15:07:25Z",
+      "checkedAt": "2026-12-12T09:35:47Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-11T15:07:25Z",
+      "checkedAt": "2026-12-12T09:35:47Z",
       "failures": 0
     }
   },
@@ -169,7 +169,9 @@
     "https://minfin.gov.gr/diakiryxi-a-%ce%84-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-astynomikou-stathmou-amorgou/": "aab406af7b3cb32745c7890f2cb31e97de374cac04ba721a65fc61a58e19d903",
     "https://minfin.gov.gr/diakiryxi-a-%ce%84-epanaliptikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-astynomikou-stathmou-kimolou/": "d336331aaf161e5665337f1644ac9ad0900ef26e9455c73c0f5f7b88595a3cb0",
     "https://minfin.gov.gr/diakiryxi-a%ce%84-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-as-koufonisiou/": "bd9ca1aa09ef6d301df3fdca4ba609bfbda290a877543bee6d7877c9a6a8f571",
-    "https://minfin.gov.gr/ypethoo-aade-se-eos-120-doseis-i-rythmisi-ofeilon-dievrynontai-oi-dynatotites-apopliromis/": "35158e6a9ef023db17164d30bbfda769a58005745eefec2f7578c0e82b77fec2"
+    "https://minfin.gov.gr/ypethoo-aade-se-eos-120-doseis-i-rythmisi-ofeilon-dievrynontai-oi-dynatotites-apopliromis/": "35158e6a9ef023db17164d30bbfda769a58005745eefec2f7578c0e82b77fec2",
+    "https://www.mindigital.gr/archives/9486": "b1aeaeb26a160c94caf164f2cdfe81c2b3b6408eb665b2fcacb025a1442bc2c6",
+    "https://www.mindigital.gr/archives/9484": "ebb556b7263e3e5136430e8885a27b27a6b85c177ef70a879779b2ea85857989"
   },
   "schema": 2
 }
