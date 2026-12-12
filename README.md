@@ -141,6 +141,16 @@ For a custom domain, set `"domain": "teli.gr"` and `"basePath": "/"` in
 `deploy/settings.json`, configure the domain in GitHub Pages and DNS, then let
 the publish workflow rebuild the site.
 
+## Source and license
+
+Teli's source is public so recruiters, employers and clients can review the
+work. It is **not open source**.
+
+You may view the repository and clone and run it locally for personal,
+non-commercial evaluation. The code may not be copied into another project,
+redistributed, published as another site or used commercially. See
+[`LICENSE`](LICENSE) for the exact terms.
+
 ## Feedback
 
 Found a wrong amount, a confusing label or something that breaks on your phone?
