@@ -1,6 +1,6 @@
 # Current handoff: Teli
 
-Updated: 12 December 2026. Scope: GitHub Pages project-site deployment and verification.
+Updated: 12 December 2026. Scope: GitHub Pages deployment, project-site paths and the public README.
 
 ## Working-tree baseline
 
@@ -23,6 +23,7 @@ The project-site fix is `fa96ec2`. The reconnect/dialog hardening is `36bd978`. 
 - Hardened reconnect collection so an online event cannot be swallowed while a failed request is clearing.
 - Stabilised the browser harness at four local workers and made recovery fixtures independent of current source-health state.
 - Updated README and PROJECT-START for the `Aineia/teli.gr` project site.
+- Rewrote README as a human-facing project page, modelled on Specter's short product-led structure, with a preview image, user benefits, languages, privacy, local setup, checks, project map and feedback.
 
 ## Verification
 
@@ -30,6 +31,7 @@ The project-site fix is `fa96ec2`. The reconnect/dialog hardening is `36bd978`. 
 - `npm run test:browser`: 13/13 passed twice through `/teli.gr/`, including five 360 px language layouts.
 - Filled deploy artifact: canonical URLs, sitemap, robots, CSP, assets and `news.json` all use `https://aineia.github.io/teli.gr/`.
 - Live checks: `/`, `/en/`, `/news.json` and the main JS asset return HTTP 200.
+- README preview image and all five language/guide links were checked; every published URL returns HTTP 200.
 - Push run 48978876730 on `fa96ec2`: build, browser checks, Pages deploy and source health all passed.
 - Push run 48979586790 on `36bd978`: address validation, unit/source tests, production build, browser checks, Pages deploy and source health all passed.
 - Manual run 48979075224 briefly hit a Finance Ministry feed challenge; the later successful push run cleared it.

@@ -1,92 +1,154 @@
-# Τέλη Κυκλοφορίας 2027
+# Teli
 
-A free road-tax calculator for Greece, in Greek, English, Albanian, Chinese and Russian, plus five Greek guide pages.
+Created and maintained by **[Enea Papa](https://eneapapa.com)**.
 
-**Live:** https://aineia.github.io/teli.gr/
+Greek road tax, without the headache.
 
-## Where everything lives
-- **Website:** GitHub Pages, repository `Aineia/teli.gr`, served as a project site at `https://aineia.github.io/teli.gr/`. **GitHub holds the master copy.** This folder is a backup. Keep the repository name `teli.gr`; do not rename it to `aineia.github.io`, because that would change every path.
-- **Visitor counter:** https://eni.goatcounter.com (code `eni`). Only visitors who tap «Ναι» on the card at the bottom are counted. Smart-alerts votes are counted for everyone who votes.
-- **Settings:** `deploy/settings.json` (domain, project base path, GoatCounter code, contact email). Change them on github.com: open the file, click the pencil, edit, then **Commit changes**.
-- **Contact email on the site:** hi@eneapapa.com
-- **Automatic vehicle news:** GitHub Actions checks every six hours (00:17, 06:17, 12:17 and 18:17 UTC; starts may be delayed by GitHub).
-  - Official sources: AADE; the Finance Ministry; the Transport Ministry; the Digital Governance Ministry.
-  - Topics: road tax/myCAR, immobilisation, plates, transfers, insurance and KTEO checks, motorcycle licensing, EV programmes and road-code changes. Crime reports, procurement and freight/public-transport-only items are filtered out.
-  - Successful sources update independently. Each source shows its own last complete check and whether a retry is needed.
-  - A partial or failed check keeps the last successful data, deploys available news, then marks the workflow failed. One operational issue tracks source failures and closes automatically on recovery.
-  - The page reads same-origin `/news.json` on opening, every 15 minutes while visible, and on returning to the tab. No third-party news scripts run in the visitor's browser.
-  - This is a news collector, **not an automatic legal interpretation service**. It does not infer a new payment deadline or rewrite rates from headlines. Those values remain in `app/src/lib/gov.ts`; new official announcements can require a reviewed rules update.
-  - The former TaxHeaven fingerprint was removed: a subscription page must never count as a successful law check.
+Teli is a free calculator for cars and motorbikes in Greece. Answer a few
+questions from the registration certificate and get the amount, deadline and
+late-payment stages in plain language.
 
-## Runtime resilience
+No account. No ads. Vehicle details stay in your browser.
 
-- Use Node.js 22.12 or newer. The dependency lock pins the tested build tools.
-- Saved calculator data is validated before use. Corrupt records cannot crash the page; valid vehicles and preferences are retained, and restored vehicles stay bounded to six.
-- If storage is blocked, consent choices still work for the open tab. Rejecting analytics dismisses the banner and sends no analytics; the next visit can ask again.
-- Source requests retry invalid HTTP 200 pages as well as network failures. Off-source/insecure redirects and oversized responses fail validation; unsuccessful checks retain previous news and dates.
-- Public news snapshots reject duplicate URLs, impossible/future dates and inconsistent check timestamps. Reconnecting to the network triggers a refresh without waiting for the next polling interval.
-- Browser tests cover source navigation, remembered choices, every mobile language, corrupt saved data, blocked storage and news recovery. These checks run automatically before publishing code changes.
+![Teli road-tax calculator](app/public/og.png)
 
-## Reading news
+**[Open Teli](https://aineia.github.io/teli.gr/)** | [Greek road-tax guides](https://aineia.github.io/teli.gr/odigos/akinisia/)
 
-- The latest headline opens its original publisher. **View all news** opens a keyboard-accessible popover with dated article rows, publisher domains, hover/focus feedback and a bounded scrolling list. On phones, the deadline and countdown sit together above a separate news section.
-- News links show the destination before opening a new tab; the calculation stays in the original tab. Closing the confirmation or pressing Escape keeps the visitor on the calculator.
-- The compact confirmation has two actions: **Continue** opens once; **Continue & don’t ask again** opens and saves the preference in one click. It applies to news links in this browser, including the news accordion. **Privacy → Ask before opening news links** restores confirmation; erasing local data clears the choice too. This preference is not sent to any server.
-- Interface checks: `cd app`, `npx playwright install chromium` once, then `npm run build:site && npm run test:browser`. Pull requests and pushes run these browser checks in CI; scheduled news collection keeps the existing lightweight checks.
+## What Teli helps with
 
-## Automatic updates and their limits
-- `app/src/content/news-sources.json` is the source registry. URLs are restricted to each official publisher's hosts.
-- AADE's latest three listing pages and the configured ministry RSS pages are checked with bounded requests, timeouts and retries. The first run imports matching recent items; edited items are re-evaluated. Duplicate URLs are merged; items older than 180 days expire; at most 40 are displayed.
-- This is bounded collection, not an exhaustive government archive. Announcements outside those pages or without matching title/summary terms can be missed. PDF bodies are not interpreted.
-- The countdown refreshes every minute and on returning to the tab. Tax year, deadline and fine stages roll forward together; the static guides and SEO use the same year at build time.
-- The freshness stamp explicitly refers to **AADE news**, not verification of the calculator's tax tables. Source failures or checks older than 36 hours produce a visible warning.
-- EV funding amounts and availability are linked to the official programme instead of presenting a saved amount as current. Personal push/email reminders remain a proposed feature, not an enabled service.
-- `npm test` covers calculation/translation checks, source parsers, filtering, edited news, partial/total failure, snapshot validation and backend helpers. `npm run build:site` runs these checks before building.
+- Work out road tax from the first-registration year and either CO2 emissions
+  or engine size.
+- Add up to six cars or motorbikes and see the household total.
+- Compare a current vehicle with a newer one before buying it.
+- See the payment deadline and how much late payment adds.
+- Understand immobilisation, disability exemptions, electric and hybrid rules,
+  ownership changes and the most common confusing cases.
+- Read recent road-tax news from official Greek government sources.
 
-## Dates to remember
-- **10 Dec 2026:** decide on smart alerts using the GoatCounter votes (`alerts_interest-yes-…` / `alerts_interest-no-…`).
-  - Many yes: build them (`app/SETUP.md`).
-  - Few: remove the card.
-- **1 Nov 2027:** the site switches to 2028 by itself. Check the rates and the deadline then.
+Teli is an independent tool, not AADE. The amount on the official myCAR notice
+is always the one that applies.
 
-## Changing the site later (github.com only)
-1. Make the change in a **copy** of the `app` folder (or ask Claude to do it).
-2. In that copy, **delete** `app/src/content/aade-data.ts` and `app/scripts/aade-state.json`. GitHub's automatic check keeps these two up to date, and uploading them would overwrite its newer copies.
-3. github.com → repository → **Add file → Upload files** → drag the `app` folder → **Commit changes**.
-4. In the **Actions** tab, wait for the green tick (about 2 minutes). Check the result in a private browser window.
+## Five languages
 
-## When you buy a domain
-1. In `deploy/settings.json`, write the domain without https or www, e.g. `"domain": "teli.gr"`, set `"basePath": "/"`, then commit.
-2. GitHub → repository → **Settings → Pages → Custom domain** → `teli.gr` → **Save**.
-3. In your domain seller's DNS settings, add:
-   - four **A** records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - one **CNAME** record for `www` → `aineia.github.io`
-4. Wait up to 24 hours, then tick **Enforce HTTPS** in Settings → Pages.
-5. Google Search Console → **Add property → Domain** → add the TXT record it gives you → **Verify** → add `sitemap.xml`.
+| Language | Page |
+| --- | --- |
+| Greek | [teli.gr](https://aineia.github.io/teli.gr/) |
+| English | [teli.gr/en](https://aineia.github.io/teli.gr/en/) |
+| Albanian | [teli.gr/sq](https://aineia.github.io/teli.gr/sq/) |
+| Chinese | [teli.gr/zh](https://aineia.github.io/teli.gr/zh/) |
+| Russian | [teli.gr/ru](https://aineia.github.io/teli.gr/ru/) |
 
-## Still to do
-- Switch off the old Firebase copy: run `firebase hosting:disable --project teli-a7061` in Terminal and type `y`.
+The same five-language calculator sits alongside five short Greek guides for
+the questions people search most often.
 
-## Privacy (GDPR) in short
-- Nothing is counted before «Ναι».
-- «Ναι» and «Όχι» look exactly the same. ✕ means "not now" and counts nothing.
-- The choice expires after 12 months, and the site asks again.
-- Browsers that send "Do Not Track" or "Global Privacy Control" are never asked and never counted.
-- «Απόρρητο» names you as the person responsible and explains:
-  - GitHub hosting, which logs visitor IPs for security;
-  - GoatCounter (EU servers, no cookies);
-  - what's stored on the visitor's device;
-  - visitors' rights.
-- Visitors can delete everything the site saved on their device from «Απόρρητο».
+## News that stays useful
 
-## What's in this folder
-- **`app/`:** the source code (React + Vite + Tailwind).
-  - Texts for each language: `app/src/i18n/`.
-  - Tax rates: `app/src/lib/gov.ts`. Change them only after checking the law.
-  - News and the date of the last check: `app/src/content/aade-data.ts`.
-  - The AADE check itself: `app/scripts/check-aade.mjs`.
-- **`deploy/`:** `settings.json`, the built site (`site/`) and `fill.mjs`, which fills in the address, counter and email.
-  - `deploy/README.md` explains every GoatCounter event (what `pay_click`, `result_shown`… mean) and the Firebase way to publish.
-- **`github-workflow.yml`:** a copy of `.github/workflows/publish.yml` on GitHub (publishing plus official-source collection).
-- **`app/SETUP.md`:** smart alerts (Phase 2). Off; it needs Firebase's paid Blaze plan.
-- **To try the site on a computer:** in the `app` folder run `npm ci` once, then `npm run build:site`.
+GitHub Actions checks AADE and three Greek ministries every six hours. Teli
+collects only relevant vehicle and road-tax announcements, shows when each
+source was last checked, and keeps older news visible if one source fails.
+
+This is a news collector, not an automatic legal interpretation service.
+Headlines never change tax rates, deadlines or fine stages by themselves. Those
+values live in `app/src/lib/gov.ts` and require a reviewed code change.
+
+## Privacy by default
+
+- Nothing is counted until a visitor explicitly agrees.
+- Both consent choices have equal visual weight.
+- Do Not Track and Global Privacy Control always mean no counting.
+- Vehicle details, saved choices and calculator state stay on the device.
+- News links can show their destination before opening in a new tab.
+- Visitors can erase everything Teli saved from the privacy notice.
+
+GoatCounter is the only visitor counter. It uses EU servers and no cookies.
+
+## Built to be easy to use
+
+- WCAG 2.1 AA is the accessibility target.
+- Controls are at least 44 px high, with clear focus states and keyboard use.
+- All five languages are checked at 360 px without sideways scrolling.
+- Corrupt or blocked local storage cannot stop the calculator working.
+- Reconnecting to the network refreshes news without waiting for the next poll.
+
+## Run Teli locally
+
+You need Node.js 22.12 or newer and npm.
+
+```sh
+cd app
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite.
+
+## Run the checks
+
+```sh
+cd app
+npm test
+npm run build:site
+```
+
+`npm test` checks the tax calculations, every translation, news parsing,
+collection failures, saved state and backend helpers. `npm run build:site`
+runs those checks again and rebuilds `deploy/site`.
+
+For the real browser checks:
+
+```sh
+cd app
+npx playwright install chromium
+npm run build:site
+npm run test:browser
+```
+
+The browser suite covers desktop and mobile navigation, all five languages,
+news confirmation, corrupt and blocked storage, source failures and reconnect
+recovery.
+
+## Where things live
+
+| Path | Contents |
+| --- | --- |
+| `app/src/App.tsx` | Main calculator page |
+| `app/src/components/` | Cards, dialogs, news and shared UI |
+| `app/src/i18n/` | Greek, English, Albanian, Chinese and Russian copy |
+| `app/src/lib/gov.ts` | Reviewed tax rates and official sources |
+| `app/src/content/` | Guides, SEO copy, FAQs and generated news data |
+| `app/scripts/` | AADE and ministry collector |
+| `deploy/settings.json` | Public domain, project path, GoatCounter code and contact email |
+| `.github/workflows/publish.yml` | Tests, browser checks, news collection and Pages deployment |
+
+## How publishing works
+
+The repository is **`Aineia/teli.gr`** and the live GitHub Pages project URL is
+**https://aineia.github.io/teli.gr/**.
+
+Keep the repository name `teli.gr`. Its `/teli.gr/` base path is used by Vite,
+the manifest, language routes, guides, news requests and generated links.
+`deploy/settings.json` contains the same path, and the publish workflow checks
+that it matches before building.
+
+A push to `main` runs the `Publish site` workflow, which tests the project,
+collects official news, builds the site and deploys GitHub Pages. Scheduled
+runs refresh the news every six hours.
+
+Never upload the locally generated `app/src/content/aade-data.ts` or
+`app/scripts/aade-state.json` over newer files from the scheduled collector.
+
+For a custom domain, set `"domain": "teli.gr"` and `"basePath": "/"` in
+`deploy/settings.json`, configure the domain in GitHub Pages and DNS, then let
+the publish workflow rebuild the site.
+
+## Feedback
+
+Found a wrong amount, a confusing label or something that breaks on your phone?
+
+[Open a GitHub issue](https://github.com/Aineia/teli.gr/issues/new/choose) or
+[email Enea](mailto:hi@eneapapa.com?subject=Teli%20feedback).
+
+Tax amounts follow Greek law 5177/2025, article 55. Please include the official
+source when suggesting a rule change.
+
+Created by **Enea Papa** - [eneapapa.com](https://eneapapa.com)
