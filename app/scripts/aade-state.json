@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-12T13:25:46Z",
+      "checkedAt": "2026-12-13T04:27:38Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-12T13:25:46Z",
+      "checkedAt": "2026-12-13T04:27:38Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-12T13:25:46Z",
+      "checkedAt": "2026-12-13T04:27:38Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-12T13:25:46Z",
+      "checkedAt": "2026-12-13T04:27:38Z",
       "failures": 0
     }
   },
@@ -171,7 +171,8 @@
     "https://minfin.gov.gr/diakiryxi-a%ce%84-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-as-koufonisiou/": "bd9ca1aa09ef6d301df3fdca4ba609bfbda290a877543bee6d7877c9a6a8f571",
     "https://minfin.gov.gr/ypethoo-aade-se-eos-120-doseis-i-rythmisi-ofeilon-dievrynontai-oi-dynatotites-apopliromis/": "35158e6a9ef023db17164d30bbfda769a58005745eefec2f7578c0e82b77fec2",
     "https://www.mindigital.gr/archives/9486": "b1aeaeb26a160c94caf164f2cdfe81c2b3b6408eb665b2fcacb025a1442bc2c6",
-    "https://www.mindigital.gr/archives/9484": "ebb556b7263e3e5136430e8885a27b27a6b85c177ef70a879779b2ea85857989"
+    "https://www.mindigital.gr/archives/9484": "ebb556b7263e3e5136430e8885a27b27a6b85c177ef70a879779b2ea85857989",
+    "https://minfin.gov.gr/der-spiegel-elliniko-thavma-ti-borei-na-didachthei-i-germania-apo-tin-ellada-kyriakos-pierrakakis-oi-metarrythmiseis-veltionoun-tin-kathimerinotita-tou-politi-kai-apoteloun-ant/": "b1a9a48ab90f917d4fa191c1f543faddcfae6a5fd9099a2c9afbffc50be4b57c"
   },
   "schema": 2
 }
