@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-13T04:27:38Z",
+      "checkedAt": "2026-12-13T21:38:08Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-13T04:27:38Z",
+      "checkedAt": "2026-12-13T21:38:08Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-13T04:27:38Z",
+      "checkedAt": "2026-12-13T21:38:08Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-13T04:27:38Z",
+      "checkedAt": "2026-12-13T21:38:08Z",
       "failures": 0
     }
   },
@@ -172,7 +172,9 @@
     "https://minfin.gov.gr/ypethoo-aade-se-eos-120-doseis-i-rythmisi-ofeilon-dievrynontai-oi-dynatotites-apopliromis/": "35158e6a9ef023db17164d30bbfda769a58005745eefec2f7578c0e82b77fec2",
     "https://www.mindigital.gr/archives/9486": "b1aeaeb26a160c94caf164f2cdfe81c2b3b6408eb665b2fcacb025a1442bc2c6",
     "https://www.mindigital.gr/archives/9484": "ebb556b7263e3e5136430e8885a27b27a6b85c177ef70a879779b2ea85857989",
-    "https://minfin.gov.gr/der-spiegel-elliniko-thavma-ti-borei-na-didachthei-i-germania-apo-tin-ellada-kyriakos-pierrakakis-oi-metarrythmiseis-veltionoun-tin-kathimerinotita-tou-politi-kai-apoteloun-ant/": "b1a9a48ab90f917d4fa191c1f543faddcfae6a5fd9099a2c9afbffc50be4b57c"
+    "https://minfin.gov.gr/der-spiegel-elliniko-thavma-ti-borei-na-didachthei-i-germania-apo-tin-ellada-kyriakos-pierrakakis-oi-metarrythmiseis-veltionoun-tin-kathimerinotita-tou-politi-kai-apoteloun-ant/": "b1a9a48ab90f917d4fa191c1f543faddcfae6a5fd9099a2c9afbffc50be4b57c",
+    "https://minfin.gov.gr/omilia-tou-yfypourgou-ethnikis-oikonomias-kai-oikonomikon-thanou-petralia-stin-olomeleia-tis-voulis-sto-plaisio-tis-syzitisis-epi-tou-schediou-nomou-kyrosi-tou-kratikou-proypologismou-oikonomik/": "a5eee544acb08ca6f258fb033a96ef309846ca279dcf6d8846493bd00ffa1e7f",
+    "https://www.mindigital.gr/archives/9490": "ba8be53e3c079f7d095b61b6e74bcc18628ba8533b0d569d1f5d2643183f3300"
   },
   "schema": 2
 }
