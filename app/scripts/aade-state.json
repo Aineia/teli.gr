@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-13T21:38:08Z",
+      "checkedAt": "2026-12-14T14:06:52Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-13T21:38:08Z",
+      "checkedAt": "2026-12-14T14:06:52Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-13T21:38:08Z",
+      "checkedAt": "2026-12-14T14:06:52Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-13T21:38:08Z",
+      "checkedAt": "2026-12-14T14:06:52Z",
       "failures": 0
     }
   },
@@ -174,7 +174,11 @@
     "https://www.mindigital.gr/archives/9484": "ebb556b7263e3e5136430e8885a27b27a6b85c177ef70a879779b2ea85857989",
     "https://minfin.gov.gr/der-spiegel-elliniko-thavma-ti-borei-na-didachthei-i-germania-apo-tin-ellada-kyriakos-pierrakakis-oi-metarrythmiseis-veltionoun-tin-kathimerinotita-tou-politi-kai-apoteloun-ant/": "b1a9a48ab90f917d4fa191c1f543faddcfae6a5fd9099a2c9afbffc50be4b57c",
     "https://minfin.gov.gr/omilia-tou-yfypourgou-ethnikis-oikonomias-kai-oikonomikon-thanou-petralia-stin-olomeleia-tis-voulis-sto-plaisio-tis-syzitisis-epi-tou-schediou-nomou-kyrosi-tou-kratikou-proypologismou-oikonomik/": "a5eee544acb08ca6f258fb033a96ef309846ca279dcf6d8846493bd00ffa1e7f",
-    "https://www.mindigital.gr/archives/9490": "ba8be53e3c079f7d095b61b6e74bcc18628ba8533b0d569d1f5d2643183f3300"
+    "https://www.mindigital.gr/archives/9490": "ba8be53e3c079f7d095b61b6e74bcc18628ba8533b0d569d1f5d2643183f3300",
+    "https://minfin.gov.gr/nea-epochi-stin-episitistiki-voitheia-simera-i-proti-pistosi-133-ekat-evro-meso-ton-psifiakon-karton-evys-se-180-000-polites-me-proypologismo-400-ekat-evro-to-neo-programma-sta/": "a7f3354a47dd7cb8025f5b6a0394d6bd00a49a903e7a6b8244e3860984c83e38",
+    "https://www.mindigital.gr/archives/9496": "a8d3d97e513e7bae9a3100b9439555c490d6d839a467bfaddf101b3e6d9dca4d",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14914-giorgos-kotsiras-sygxrones-kai-aksiopistes-metafores-me-emfasi-stin-kathimerinotita-tou-politi": "8d4a9bc7484faded83cc22d9a7b7cb44a5c523722addd4a50a0220d8c52c3085",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14913-xristos-dimas-10-simeia-gia-tis-ypodomes-kai-tis-metafores": "2934800355786abfc47fcccd8b06223f92aceb1dd44953e7c91896615b89e799"
   },
   "schema": 2
 }
