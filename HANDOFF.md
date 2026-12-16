@@ -11,6 +11,8 @@ Updated: 16 December 2026. Scope: single-host Cloudflare architecture and first-
 - `CLOUDFLARE_PAGES_DEPLOY_HOOK` remains the only hosted deployment secret. One POST triggers Cloudflare after a successful build.
 - GitHub Pages is retired from the deployment path and is no longer updated.
 
+Current `main` is `e0c4b35` after the latest automated AADE check. The Cloudflare-only architecture is `76719f1`; the source-warning cleanup is `934cd7f`.
+
 ## Latest work
 
 - Removed GitHub Pages permissions, address calculation, artifact upload and deployment from both workflow copies.
@@ -26,11 +28,13 @@ Updated: 16 December 2026. Scope: single-host Cloudflare architecture and first-
 - `npm run build:cloudflare`: passed; produced root assets, Cloudflare canonical, CSP, counter, contact, current news, robots and sitemap.
 - Delayed-JavaScript test with 1.5-second asset delay: fallback stayed `display:none`, compact boot loader stayed visible, and both became ready/hidden once React rendered.
 - `npm run test:browser`: 13/13 passed through `/`, including all five 360 px languages.
-- Cloudflare Pages live value matched GitHub at `2026-12-16T16:20:40Z` before the single-host cleanup.
+- Push run `49846972798`: `build`, `source-health` and `cloudflare-pages` all passed; no GitHub Pages job remains.
+- Cloudflare deployment `688b0590-b4df-4140-b32e-a80b6c0bdc8a` was triggered automatically by the deploy hook from the workflow's newest AADE commit and succeeded.
+- Live Cloudflare delayed-JavaScript check confirmed the new loader, then the rendered app, with no raw fallback flash.
 
 ## Next step
 
-Push the Cloudflare-only workflow and verify one green `Publish site` run triggers a new Cloudflare production deployment without any GitHub Pages job.
+No implementation work remains. Scheduled source review, tests, data commits and Cloudflare production builds now run as one pipeline.
 
 ## Constraints
 
