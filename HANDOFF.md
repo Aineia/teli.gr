@@ -9,7 +9,7 @@ Updated: 16 December 2026. Scope: single-host Cloudflare architecture and first-
 - Cloudflare Pages is the only public host: https://telikikloforias.pages.dev/
 - Cloudflare builds `app/` with `npm run build:cloudflare` and output `dist`.
 - `CLOUDFLARE_PAGES_DEPLOY_HOOK` remains the only hosted deployment secret. One POST triggers Cloudflare after a successful build.
-- GitHub Pages is retired from the deployment path and is no longer updated.
+- GitHub Pages is retired, no longer updated and was disabled in repository settings on 16 December 2026.
 
 Current `main` is `e0c4b35` after the latest automated AADE check. The Cloudflare-only architecture is `76719f1`; the source-warning cleanup is `934cd7f`.
 
@@ -31,6 +31,7 @@ Current `main` is `e0c4b35` after the latest automated AADE check. The Cloudflar
 - Push run `49846972798`: `build`, `source-health` and `cloudflare-pages` all passed; no GitHub Pages job remains.
 - Cloudflare deployment `688b0590-b4df-4140-b32e-a80b6c0bdc8a` was triggered automatically by the deploy hook from the workflow's newest AADE commit and succeeded.
 - Live Cloudflare delayed-JavaScript check confirmed the new loader, then the rendered app, with no raw fallback flash.
+- After disabling GitHub Pages, `https://aineia.github.io/teli.gr/` returns HTTP 404 while `https://telikikloforias.pages.dev/` returns HTTP 200.
 
 ## Next step
 
