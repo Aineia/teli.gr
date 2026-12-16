@@ -4,7 +4,7 @@ Updated: 16 December 2026. Scope: GitHub Pages deployment and news-source workfl
 
 ## Working-tree baseline
 
-`main` is at `299da82` after the latest automated AADE check. The project-site fix is `fa96ec2`, and dialog/reconnect hardening is `36bd978`.
+`main` is at `97cf7ff` after the latest automated AADE check. The workflow policy change is `e9882d2`; the project-site fix is `fa96ec2`, and dialog/reconnect hardening is `36bd978`.
 
 ## Deployment shape
 
@@ -33,6 +33,7 @@ Updated: 16 December 2026. Scope: GitHub Pages deployment and news-source workfl
 - `npm test`: passed all calculator, translation, collection-failure and helper checks.
 - Simulated `REFRESH_FAILED=true`: the source-health shell block exits 0 and emits a warning summary.
 - Latest scheduled run 49754672350 on 16 December: all four sources healthy, issue #13 closed, workflow passed.
+- Push run 49841271308 on `e9882d2`: all four sources healthy, browser checks passed, Pages deployed and workflow completed successfully.
 - `npm run build:site`: passed calculator, translation, source-collection, backend-helper and production build checks.
 - `npm run test:browser`: 13/13 passed twice through `/teli.gr/`, including five 360 px language layouts.
 - Filled deploy artifact: canonical URLs, sitemap, robots, CSP, assets and `news.json` all use `https://aineia.github.io/teli.gr/`.
@@ -45,7 +46,7 @@ Updated: 16 December 2026. Scope: GitHub Pages deployment and news-source workfl
 
 ## Next step
 
-Push the workflow warning change to `main` and confirm the next `Publish site` run remains green when the Finance Ministry feed is unavailable. Keep the recovery issue and website freshness warning visible.
+No implementation work remains. If an official source fails, the site keeps retained news and visible freshness state, the workflow records a warning, and the recovery issue stays open until a healthy check closes it.
 
 ## Constraints
 
