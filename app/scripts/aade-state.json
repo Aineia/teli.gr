@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-16T08:35:00Z",
+      "checkedAt": "2026-12-16T16:05:37Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-16T08:35:00Z",
+      "checkedAt": "2026-12-16T16:05:37Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-16T08:35:00Z",
+      "checkedAt": "2026-12-16T16:05:37Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-16T08:35:00Z",
+      "checkedAt": "2026-12-16T16:05:37Z",
       "failures": 0
     }
   },
@@ -191,7 +191,13 @@
     "https://minfin.gov.gr/nikos-papathanasis-30-ekat-evro-gia-tin-energeiaki-anavathmisi-scholeion-kai-dimosion-ktirion-sti-dytiki-makedonia-chrimatodotisi-apo-to-programma-dikaii-anaptyxiaki-metavasi-2021-2027/": "7a6193b159c46027f966f4085f184fb7add11a616a9fddb24364e123a3fee9aa",
     "https://minfin.gov.gr/nikos-papathanasis-o-proypologismos-tou-2027-einai-enas-proypologismos-anaptyxis-efthynis-kai-koinonikis-dikaiosynis/": "f796e41fdc2491e9b924cee8889a6089e5359ac8ad15a28e742d8b1eb0c6ba30",
     "https://minfin.gov.gr/epekteinetai-i-epidotisi-kafsimon-gia-tin-periodo-16-dekemvriou-2026-eos-tis-7-ianouariou-2027/": "809544d7b7482c723550d6739fbf5e9aca02e43dc66c2a1a8bfa177eb35812a1",
-    "https://minfin.gov.gr/nikos-papathanasis-egkrithike-apo-tin-e-e-i-ektamiefsi-ton-1132-dis-evro-apo-porous-tou-tameiou-anakampsis-pros-tin-ellada-den-chathike-oute-evro-sto-100-i-aporrofisi-kondylion/": "76c14fac038eefa6d674fcaed1b5ab2ac4748825ddb3e904d94f199c7ae9829d"
+    "https://minfin.gov.gr/nikos-papathanasis-egkrithike-apo-tin-e-e-i-ektamiefsi-ton-1132-dis-evro-apo-porous-tou-tameiou-anakampsis-pros-tin-ellada-den-chathike-oute-evro-sto-100-i-aporrofisi-kondylion/": "76c14fac038eefa6d674fcaed1b5ab2ac4748825ddb3e904d94f199c7ae9829d",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-16122026": "e51f5cfa8f559032e5be79948397c239bae63ae5e76fb554b17bcf289b38c9f0",
+    "https://minfin.gov.gr/kyriakos-pierrakakis-schedon-800-ekat-evro-epipleon-refstotita-stin-pragmatiki-oikonomia-to-2027-apo-ti-stadiaki-katargisi-tis-prokatavolis-forou-afta-einai-chrimata-pou-boroun-n/": "2dfc01b9c2498d8f7cfe9b43e345fffa4c2d769103bb0fcd8055077d2ae52afd",
+    "https://minfin.gov.gr/eidopoiisi-klisi-tis-apo-13-04-2022-me-arithmo-katathesis-14-14-04-2026-kai-arithmo-dikografias-662-2023-aitisis-tou-ellinikou-dimosiou-apefthynomeni-enopion-tou-areiou-pagou-kai-strefomen/": "3a70f71df75dca9987452dd540751f4298007aac01bfedb6f332aceb4be469ab",
+    "https://minfin.gov.gr/dimitris-markopoulos-sto-ertnews-i-stadiaki-katargisi-tis-prokatavolis-forou-einai-apotelesma-systimatikou-schediasmou-kai-tetraminis-diapragmatefsis/": "213a30236689d97ee18046dc228b5ef9184f715464317e8e37545bbbf9add623",
+    "https://minfin.gov.gr/prosklisi-gia-gnostopoiisi-stoicheion-apo-ktimatiki-ypiresia-kerkyras/": "533e058f8797584400e29d4e9545a371fd298c4261a4fe5cf694f6df7466385a",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14918-xristos-dimas-ergasies-anavathmisis-se-dyo-sxolika-sygkrotimata-eidikis-agogis-sti-larisa": "a1f41fd45e75f2b03b9cc16cd0077c2e1d19cbfb1c4338ef989c5d8270ed5eca"
   },
   "schema": 2
 }
