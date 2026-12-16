@@ -96,6 +96,10 @@ npm run build:site
 collection failures, saved state and backend helpers. `npm run build:site`
 runs those checks again and rebuilds `deploy/site`.
 
+Cloudflare Pages runs `npm run build:cloudflare`. That command runs the same
+checks and build, fills in the public address, consent counter, contact email
+and CSP, then places the complete upload in `app/dist`.
+
 For the real browser checks:
 
 ```sh
