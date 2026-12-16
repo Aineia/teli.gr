@@ -1,4 +1,4 @@
-# Publishes the site and collects official vehicle news every six hours.
+# Reviews official vehicle-news sources, saves the result and triggers Cloudflare Pages.
 # Source failures remain visible as warnings and issues while retained/partial news is deployed.
 name: Publish site
 
@@ -12,12 +12,10 @@ on:
 
 permissions:
   contents: write   # save the AADE check (news + date of the check)
-  issues: write     # tell you about news: GitHub emails you new issues
-  pages: write
-  id-token: write
+  issues: write     # tell the owner about new or failed source checks
 
 concurrency:
-  group: pages-${{ github.event.pull_request.number || github.ref }}
+  group: publish-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -31,34 +29,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-
-      - name: Check the site address
-        id: address
-        run: |
-          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
-          REPO="${GITHUB_REPOSITORY#*/}"
-          REPO_LC="${REPO,,}"
-          DOMAIN=$(node -p "require('./deploy/settings.json').domain || ''")
-          CONFIGURED_BASE=$(node -p "require('./deploy/settings.json').basePath || ''")
-          if [ -n "$DOMAIN" ]; then
-            URL="https://$DOMAIN"
-            BASE_PATH="/"
-          elif [ "$REPO_LC" = "$OWNER.github.io" ]; then
-            URL="https://$OWNER.github.io"
-            BASE_PATH="/"
-          else
-            BASE_PATH="/$REPO/"
-            NORMALIZED_BASE="/${CONFIGURED_BASE#/}"
-            NORMALIZED_BASE="${NORMALIZED_BASE%/}/"
-            if [ -n "$CONFIGURED_BASE" ] && [ "$NORMALIZED_BASE" != "$BASE_PATH" ]; then
-              echo "::error::deploy/settings.json basePath must be $BASE_PATH for repository $REPO."
-              exit 1
-            fi
-            URL="https://$OWNER.github.io$BASE_PATH"
-            URL="${URL%/}"
-          fi
-          echo "url=$URL" >> "$GITHUB_OUTPUT"
-          echo "base_path=$BASE_PATH" >> "$GITHUB_OUTPUT"
 
       - name: Install build and collector dependencies
         working-directory: app
@@ -87,12 +57,12 @@ jobs:
             git push
           fi
 
-      - name: Build the site
+      - name: Validate the complete Cloudflare Pages build
         working-directory: app
         env:
-          VITE_BASE_PATH: ${{ steps.address.outputs.base_path }}
-        run: |
-          npm run build:site
+          VITE_BASE_PATH: /
+          VITE_SITE_URL: https://telikikloforias.pages.dev
+        run: npm run build:cloudflare
 
       - name: Install Chromium for interface checks
         if: github.event_name == 'pull_request' || github.event_name == 'push'
@@ -104,34 +74,9 @@ jobs:
         working-directory: app
         run: npm run test:browser
 
-      - name: Fill in the address
-        run: node deploy/fill.mjs
-        env:
-          SITE_ADDRESS: ${{ steps.address.outputs.url }}
-          META_CSP: "1"
-
-      - uses: actions/configure-pages@v5
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-
-      - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        with:
-          path: deploy/public
-
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
   cloudflare-pages:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [build, deploy]
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Cloudflare Pages production build
@@ -145,7 +90,7 @@ jobs:
           curl --fail --silent --show-error --request POST "$CLOUDFLARE_PAGES_DEPLOY_HOOK" > /dev/null
 
   source-health:
-    needs: [build, deploy]
+    needs: build
     if: always() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     steps:
@@ -155,7 +100,7 @@ jobs:
         run: |
           if [ "$REFRESH_FAILED" = "true" ]; then
             echo "### News source check incomplete" >> "$GITHUB_STEP_SUMMARY"
-            echo "The site was published with the latest available news. Retained articles and source dates remain visible on the site." >> "$GITHUB_STEP_SUMMARY"
+            echo "Cloudflare will publish the latest available news. Retained articles and source dates remain visible on the site." >> "$GITHUB_STEP_SUMMARY"
             echo "One or more official sources could not be checked. The collector issue stays open until a later check recovers." >> "$GITHUB_STEP_SUMMARY"
-            echo "::warning::One or more official sources could not be checked. The site was published with retained news; the source warning and recovery issue remain visible."
+            echo "::warning::One or more official sources could not be checked. Cloudflare will publish retained news; the source warning and recovery issue remain visible."
           fi

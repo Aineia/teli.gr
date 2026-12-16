@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
-const SITE = "/teli.gr/";
+const SITE = "/";
 const source = readFileSync(new URL("../../src/content/aade-data.ts", import.meta.url), "utf8");
 const snapshot = JSON.parse(source.slice(source.indexOf("= {") + 2, source.lastIndexOf("}") + 1));
 const sorted = [...snapshot.notices].sort((a, b) => b.date.localeCompare(a.date));

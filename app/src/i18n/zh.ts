@@ -283,7 +283,7 @@ export const zh: Dict = {
     lead: "简单来说：没有广告，我们不出售数据，您的车辆信息不会离开您的设备。",
     whoT: "负责人。", who: (owner, site) => `${owner}（${site}）。独立工具，不属于希腊税务局（AADE）。`,
     vehiclesT: "保存在您的设备上。", vehicles: "您输入的车辆、语言、投票答案和统计选择只保存在您的浏览器中，方便您下次使用，不会发送到任何地方。可以用下方按钮全部删除。",
-    hostT: "网站托管。", host: "本网站托管在 GitHub Pages（GitHub，美国）。和所有服务器一样，GitHub 会出于安全原因记录访问者的 IP 地址。向美国的数据传输依据欧美数据隐私框架和欧盟标准合同条款。法律依据：正当利益（网站安全）。", hostLink: "GitHub 隐私声明",
+    hostT: "网站托管。", host: "本网站托管在 Cloudflare Pages（Cloudflare，美国）。和所有服务器一样，Cloudflare 会出于安全原因记录访问者的 IP 地址。向美国的数据传输依据欧美数据隐私框架、适用的英国和瑞士扩展，以及欧盟标准合同条款。法律依据：正当利益（网站安全）。", hostLink: "Cloudflare 隐私声明",
     countT: "访问统计（仅在您点击“同意”后）。", count: "我们使用 GoatCounter（服务器位于欧盟）匿名统计打开了哪些页面、点击了哪些按钮。我们只保留总数：页面、来源网站、浏览器和系统、屏幕尺寸、语言、国家。不使用 Cookie。您的 IP 地址不会被保存：它最多在内存中保留8小时，以免同一次访问被重复计算。如果您的浏览器发送“Global Privacy Control”或“Do Not Track”，我们不会统计。",
     voteT: "提醒功能投票。", vote: "如果您回答关于智能提醒的问题，我们只会把您的答案（例如“是”）发送给 GoatCounter，即使您没有接受统计，因为这正是您点击时要求的。不会发送关于您或您设备的其他任何信息。",
     gaT: "Google Analytics（仅在您同意时）。", ga: "如果您点击“同意”，Google 会设置最长保存13个月的 Cookie（_ga），用于使用情况统计。没有广告，也不使用 Google Signals。Google 可能依据欧美数据隐私框架在美国处理数据。",

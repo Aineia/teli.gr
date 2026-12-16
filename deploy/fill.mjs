@@ -1,7 +1,7 @@
 // Runs by itself: on GitHub (.github/workflows/publish.yml) and before every `firebase deploy` (firebase.json).
 // It copies site/ to public/ and puts in the site address, the visitor counter and the contact email from settings.json.
-// No domain in settings.json? Then it uses the free address: https://<name>.github.io or https://<project-id>.web.app
-// On GitHub it also adds the security rules as <meta> tags, because GitHub Pages can't send them as headers.
+// No domain in settings.json? Then it uses SITE_ADDRESS or the Firebase project address.
+// META_CSP adds the security rules as <meta> tags for static hosts without custom headers.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";

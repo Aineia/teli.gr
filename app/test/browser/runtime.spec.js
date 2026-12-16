@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
-const SITE = "/teli.gr/";
+const SITE = "/";
 const src = readFileSync(new URL("../../src/content/aade-data.ts", import.meta.url), "utf8");
 const news = JSON.parse(src.slice(src.indexOf("= {") + 2, src.lastIndexOf("}") + 1));
 test.beforeEach(async ({ context }) => {

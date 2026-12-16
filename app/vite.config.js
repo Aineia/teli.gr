@@ -12,11 +12,30 @@ function configuredBase(env) {
   if (env.VITE_BASE_PATH) return normalizeBase(env.VITE_BASE_PATH);
   try {
     const settings = JSON.parse(readFileSync(new URL("../deploy/settings.json", import.meta.url), "utf8"));
-    return normalizeBase(settings.basePath || "/teli.gr/");
+    return normalizeBase(settings.basePath || "/");
   } catch {
-    return normalizeBase("/teli.gr/");
+    return normalizeBase("/");
   }
 }
+
+const bootStyle = `<style id="teli-boot-style">
+html:not(.teli-ready) #root>[data-teli-fallback]{display:none}
+#teli-boot{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;background:#f5f7fa;color:#0b1220;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .16s ease,visibility .16s ease}
+.teli-boot__plate{display:flex;align-items:stretch;overflow:hidden;border:2px solid #0b1220;border-radius:8px;background:#fff;box-shadow:0 4px 16px rgba(16,24,40,.1)}
+.teli-boot__eu{display:flex;align-items:center;padding:0 9px;background:#039;color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em}
+.teli-boot__word{padding:11px 18px;font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-size:22px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.teli-boot__bar{width:140px;height:3px;overflow:hidden;border-radius:999px;background:#e3e7ee}
+.teli-boot__bar::after{content:"";display:block;width:55%;height:100%;border-radius:inherit;background:#0f6b3a;animation:teli-boot 1s ease-in-out infinite alternate}
+html.teli-ready #teli-boot{visibility:hidden;opacity:0;pointer-events:none}
+@keyframes teli-boot{from{transform:translateX(-35%)}to{transform:translateX(115%)}}
+@media(prefers-reduced-motion:reduce){.teli-boot__bar::after{width:100%;animation:none}}
+</style>
+<noscript><style>html:not(.teli-ready) #root>[data-teli-fallback]{display:block}#teli-boot{display:none}</style></noscript>`;
+
+const bootMarkup = `<div id="teli-boot" aria-hidden="true">
+<div class="teli-boot__plate"><span class="teli-boot__eu">GR</span><strong class="teli-boot__word">Teli</strong></div>
+<span class="teli-boot__bar"></span>
+</div>`;
 
 /* VITE_TARGET=artifact builds the Claude-hosted page (no manifest, no SEO fallback). Default = public website. */
 function seo(env, basePath) {
@@ -36,8 +55,8 @@ function seo(env, basePath) {
       return html
         .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
         .replace(/<title>[\s\S]*?<\/title>\s*/, "").replace(/<meta name="description"[^>]*>\s*/, "")
-        .replace("</head>", `${seoHead(site, lang, basePath)}\n${metas}\n</head>`)
-        .replace('<div id="root"></div>', `<div id="root">${seoBody(lang, basePath)}</div>`);
+        .replace("</head>", `${bootStyle}\n${seoHead(site, lang, basePath)}\n${metas}\n</head>`)
+        .replace('<div id="root"></div>', `<div id="root"><div data-teli-fallback>${seoBody(lang, basePath)}</div></div>\n${bootMarkup}`);
     },
   };
 }
@@ -83,7 +102,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const basePath = configuredBase(env);
   return {
-    // GitHub Pages project site: https://aineia.github.io/teli.gr/
+    // Cloudflare Pages production site: https://telikikloforias.pages.dev/
     base: basePath,
     plugins: [react(), seo(env, basePath), preloadLang(env, basePath), guides(env, basePath), newsSnapshot(env), ...(env.VITE_TARGET === "artifact" ? [viteSingleFile()] : [])],
     resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },

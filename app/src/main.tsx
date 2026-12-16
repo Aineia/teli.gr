@@ -11,5 +11,15 @@ import { initConsent } from "./lib/consent";
 import { NewsNavigationProvider } from "./components/NewsLinks";
 watchErrors();
 initConsent();
-// load this page's language, then start (the static page stays visible meanwhile)
-loadLang(initialLang()).then(() => createRoot(document.getElementById("root")!).render(<React.StrictMode><I18nProvider><NewsNavigationProvider><App /></NewsNavigationProvider></I18nProvider></React.StrictMode>));
+function ReadyOnMount() {
+  React.useEffect(() => { document.documentElement.classList.add("teli-ready"); }, []);
+  return null;
+}
+
+// Load this page's language, then replace the compact boot screen with the app.
+loadLang(initialLang()).then(() => createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <ReadyOnMount />
+    <I18nProvider><NewsNavigationProvider><App /></NewsNavigationProvider></I18nProvider>
+  </React.StrictMode>,
+));

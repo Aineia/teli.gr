@@ -12,7 +12,7 @@ No account. No ads. Vehicle details stay in your browser.
 
 ![Teli road-tax calculator](app/public/og.png)
 
-**[Open Teli](https://telikikloforias.pages.dev/)** | [GitHub Pages mirror](https://aineia.github.io/teli.gr/) | [Greek road-tax guides](https://aineia.github.io/teli.gr/odigos/akinisia/)
+**[Open Teli](https://telikikloforias.pages.dev/)** | [Greek road-tax guides](https://telikikloforias.pages.dev/odigos/akinisia/)
 
 ## What Teli helps with
 
@@ -32,11 +32,11 @@ is always the one that applies.
 
 | Language | Page |
 | --- | --- |
-| Greek | [teli.gr](https://aineia.github.io/teli.gr/) |
-| English | [teli.gr/en](https://aineia.github.io/teli.gr/en/) |
-| Albanian | [teli.gr/sq](https://aineia.github.io/teli.gr/sq/) |
-| Chinese | [teli.gr/zh](https://aineia.github.io/teli.gr/zh/) |
-| Russian | [teli.gr/ru](https://aineia.github.io/teli.gr/ru/) |
+| Greek | [telikikloforias.pages.dev](https://telikikloforias.pages.dev/) |
+| English | [telikikloforias.pages.dev/en](https://telikikloforias.pages.dev/en/) |
+| Albanian | [telikikloforias.pages.dev/sq](https://telikikloforias.pages.dev/sq/) |
+| Chinese | [telikikloforias.pages.dev/zh](https://telikikloforias.pages.dev/zh/) |
+| Russian | [telikikloforias.pages.dev/ru](https://telikikloforias.pages.dev/ru/) |
 
 The same five-language calculator sits alongside five short Greek guides for
 the questions people search most often.
@@ -124,34 +124,25 @@ recovery.
 | `app/src/content/` | Guides, SEO copy, FAQs and generated news data |
 | `app/scripts/` | AADE and ministry collector |
 | `deploy/settings.json` | Public domain, project path, GoatCounter code and contact email |
-| `.github/workflows/publish.yml` | Tests, browser checks, news collection and Pages deployment |
+| `.github/workflows/publish.yml` | Tests, browser checks, news collection and Cloudflare trigger |
 
 ## How publishing works
 
-The repository is **`Aineia/teli.gr`** and the live GitHub Pages project URL is
-**https://aineia.github.io/teli.gr/**.
+GitHub holds the source and runs the automation. Cloudflare Pages is the only
+public host at **https://telikikloforias.pages.dev/**.
 
-Keep the repository name `teli.gr`. Its `/teli.gr/` base path is used by Vite,
-the manifest, language routes, guides, news requests and generated links.
-`deploy/settings.json` contains the same path, and the publish workflow checks
-that it matches before building.
-
-A push to `main` runs the `Publish site` workflow, which tests the project,
-collects official news, builds the site and deploys GitHub Pages. Scheduled
-runs refresh the news every six hours.
-
-Cloudflare Pages builds the same repository with `npm run build:cloudflare`
-from `app/`, using `/` as its base path and
-`https://telikikloforias.pages.dev` as its public address. After a successful
-production deployment, the workflow uses a stored Pages Deploy Hook to trigger
-the Cloudflare build.
+A push to `main`, a six-hour schedule or a manual run starts `Publish site`.
+The workflow tests the calculator, checks the four official news sources,
+commits the new snapshot, validates the complete Cloudflare build and calls a
+Pages Deploy Hook. Cloudflare then builds the latest `main` commit with
+`npm run build:cloudflare`.
 
 Never upload the locally generated `app/src/content/aade-data.ts` or
 `app/scripts/aade-state.json` over newer files from the scheduled collector.
 
-For a custom domain, set `"domain": "teli.gr"` and `"basePath": "/"` in
-`deploy/settings.json`, configure the domain in GitHub Pages and DNS, then let
-the publish workflow rebuild the site.
+For a custom domain, add it to the Cloudflare Pages project, update `domain`
+in `deploy/settings.json` and `VITE_SITE_URL` in the Pages production
+environment, then trigger the normal publish workflow.
 
 ## Source and license
 

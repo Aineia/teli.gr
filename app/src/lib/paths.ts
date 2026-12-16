@@ -6,7 +6,7 @@ export function normalizeBase(value?: string) {
   return clean ? `/${clean}/` : "/";
 }
 
-/* Build a site path inside the configured Vite base (for example /teli.gr/en/). */
+/* Build a site path inside the configured Vite base. */
 export function withBase(basePath: string, path = "/") {
   const base = normalizeBase(basePath);
   const rest = String(path).replace(/^\/+/, "");

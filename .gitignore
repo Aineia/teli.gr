@@ -1,5 +1,6 @@
 node_modules/
 app/dist/
+deploy/site/
 deploy/public/
 .DS_Store
 .env

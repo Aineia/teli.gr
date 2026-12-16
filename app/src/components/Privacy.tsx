@@ -10,7 +10,7 @@ import { browserSaysNo, contactEmail, eraseLocal, gaId, getConsent, goatCode, ha
 
 const GITHUB_PRIVACY = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement";
 const link = "font-semibold text-brand underline underline-offset-2";
-/* The Claude-hosted preview isn't on GitHub Pages, so it doesn't show the hosting paragraph. */
+/* The Claude-hosted preview is not on Cloudflare Pages, so it omits the hosting paragraph. */
 const onClaude = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_TARGET === "artifact";
 
 function useConsent() {
