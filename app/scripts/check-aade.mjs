@@ -76,11 +76,15 @@ if (process.env.GITHUB_ACTIONS === "true" && process.env.NEWS_NOTIFY === "1") {
     const issue = issues.find((i) => i.title === title);
     if (failed.length) {
       const args = issue ? ["issue", "edit", String(issue.number)] : ["issue", "create", "--title", title];
-      execFileSync("gh", [...args, "--body", `${summary}\n\nSuccessful sources still publish. Failed sources retain their last successful dates and news. The workflow fails visibly after deployment and retries on the next six-hour schedule.`], { stdio: "inherit" });
+      execFileSync("gh", [...args, "--body", `${summary}\n\nSuccessful sources still publish. Failed sources retain their last successful dates and news. The workflow stays green with a visible warning and retries on the next six-hour schedule.`], { stdio: "inherit" });
     } else if (issue) execFileSync("gh", ["issue", "close", String(issue.number), "--reason", "completed"], { stdio: "inherit" });
   } catch (e) { console.error(`::error::Could not update source-health issue: ${e.message}`); process.exitCode = 1; }
 }
 if (failed.length) {
-  console.error("::error::Some official-source checks failed. Publish retained/partial data, then mark the workflow failed.");
-  process.exitCode = 1;
+  const message = `One or more official sources could not be checked. ${health.length - failed.length}/${health.length} sources updated; retained news will still be published.`;
+  if (process.env.GITHUB_ACTIONS === "true") console.log(`::warning::${message}`);
+  else {
+    console.error(message);
+    process.exitCode = 1;
+  }
 }

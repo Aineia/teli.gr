@@ -22,7 +22,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
-      refresh_failed: ${{ steps.news.outcome == 'failure' }}
+      refresh_failed: ${{ steps.news.outputs.failed }}
     steps:
       - uses: actions/checkout@v6
 
@@ -40,7 +40,6 @@ jobs:
 
       - name: Check official sources for vehicle news
         id: news
-        continue-on-error: true
         run: node app/scripts/check-aade.mjs
         env:
           GH_TOKEN: ${{ github.token }}
