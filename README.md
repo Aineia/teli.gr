@@ -12,7 +12,7 @@ No account. No ads. Vehicle details stay in your browser.
 
 ![Teli road-tax calculator](app/public/og.png)
 
-**[Open Teli](https://aineia.github.io/teli.gr/)** | [Greek road-tax guides](https://aineia.github.io/teli.gr/odigos/akinisia/)
+**[Open Teli](https://telikikloforias.pages.dev/)** | [GitHub Pages mirror](https://aineia.github.io/teli.gr/) | [Greek road-tax guides](https://aineia.github.io/teli.gr/odigos/akinisia/)
 
 ## What Teli helps with
 
@@ -139,6 +139,10 @@ that it matches before building.
 A push to `main` runs the `Publish site` workflow, which tests the project,
 collects official news, builds the site and deploys GitHub Pages. Scheduled
 runs refresh the news every six hours.
+
+Cloudflare Pages builds the same repository with `npm run build:cloudflare`
+from `app/`, using `/` as its base path and
+`https://telikikloforias.pages.dev` as its public address.
 
 Never upload the locally generated `app/src/content/aade-data.ts` or
 `app/scripts/aade-state.json` over newer files from the scheduled collector.
