@@ -142,7 +142,9 @@ runs refresh the news every six hours.
 
 Cloudflare Pages builds the same repository with `npm run build:cloudflare`
 from `app/`, using `/` as its base path and
-`https://telikikloforias.pages.dev` as its public address.
+`https://telikikloforias.pages.dev` as its public address. After a successful
+production deployment, the workflow uses a stored Pages Deploy Hook to trigger
+the Cloudflare build.
 
 Never upload the locally generated `app/src/content/aade-data.ts` or
 `app/scripts/aade-state.json` over newer files from the scheduled collector.

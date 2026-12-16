@@ -129,6 +129,21 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
+  cloudflare-pages:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages production build
+        env:
+          CLOUDFLARE_PAGES_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CLOUDFLARE_PAGES_DEPLOY_HOOK" ]; then
+            echo "::error::CLOUDFLARE_PAGES_DEPLOY_HOOK is missing from GitHub Actions secrets."
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST "$CLOUDFLARE_PAGES_DEPLOY_HOOK" > /dev/null
+
   source-health:
     needs: [build, deploy]
     if: always() && needs.build.result == 'success'
