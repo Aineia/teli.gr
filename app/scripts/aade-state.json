@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-15T13:57:05Z",
+      "checkedAt": "2026-12-16T08:35:00Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-15T13:57:05Z",
+      "checkedAt": "2026-12-16T08:35:00Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-15T13:57:05Z",
+      "checkedAt": "2026-12-16T08:35:00Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-14T14:06:52Z",
-      "failures": 1
+      "checkedAt": "2026-12-16T08:35:00Z",
+      "failures": 0
     }
   },
   "digests": {
@@ -180,7 +180,18 @@
     "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14914-giorgos-kotsiras-sygxrones-kai-aksiopistes-metafores-me-emfasi-stin-kathimerinotita-tou-politi": "8d4a9bc7484faded83cc22d9a7b7cb44a5c523722addd4a50a0220d8c52c3085",
     "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14913-xristos-dimas-10-simeia-gia-tis-ypodomes-kai-tis-metafores": "2934800355786abfc47fcccd8b06223f92aceb1dd44953e7c91896615b89e799",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-15122026": "13e2d509b8bbfa05c8f0a91bc99be52fc83d4a4dec621ad0fd72818ddeb52a51",
-    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-14122026": "01a7152cb698b9090bf125941380be2d0bb541e86f7a4ef70c7bd54512611550"
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-14122026": "01a7152cb698b9090bf125941380be2d0bb541e86f7a4ef70c7bd54512611550",
+    "https://minfin.gov.gr/perilipsi-1is-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-misthosi-akinitou-katallilou-gia-ti-stegasi-ton-ypiresion-tis-apokentromenis-dioikisis-thessalias-stereas/": "a2a0d18318e99b906704a6c5c8d27289184813f4d13b8895d8fc5d79be95f858",
+    "https://minfin.gov.gr/ektelesi-kratikou-proypologismou-periodou-ianouariou-noemvriou-2026-prosorina-stoicheia/": "c562629a4ab98ae26222ee1515af98c6cae531ccaea27a270228e9fe5da75251",
+    "https://minfin.gov.gr/stadiaki-katargisi-tis-prokatavolis-forou-gia-eleftherous-epangelmaties-kai-epicheiriseis-meiosi-kata-10-posostiaies-monades-etisios-apo-to-2027/": "bb88b5ddf25912408dfa4723aca25e9f1108563601de7dc7c11c40ef7e21a332",
+    "https://minfin.gov.gr/kyriakos-pierrakakis-i-ellada-ezise-tin-tragodia-den-echei-tin-polyteleia-na-zisei-kai-ti-farsa/": "ac4a525a2fa6f4160dee397bb7c1c7e2a65329a4dcbc94ea8705b1a33c4cf45c",
+    "https://minfin.gov.gr/eidopoiisi-i-opoia-afora-ti-syzitisi-tis-me-geak-3445-3388-2026-aitisis-perifereiakou-syndesmou-foreon-diacheirisis-stereon-apovliton-fo-d-s-a-kentrikis-makedonias-sto-trimeles-efeteio-thessaloniki/": "cd1dd5b56ea661c074a19566ab5f36c0cb6a42a75a6baf386c54557db0f96f86",
+    "https://minfin.gov.gr/diakiryxi-v-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tis-perifereiakis-diefthynsis-epitheorisis-asfaleias-kai-ygeias-stin-ergasia-thessalias-st-elladas-tmima-synto/": "1d2e0ee4b6e5811bfaf07e24ab8fb42db8670424704eb6fcaa3fae9db46ce699",
+    "https://minfin.gov.gr/anakoinosi-gia-to-prosorino-deltio-ektelesis-kratikou-proypologismou-tis-periodou-ianouariou-noemvriou-2026/": "9bb72ce4f23ab6e3f5b8f194c318a6cd518cf0e5934deb12fcb3e99db608aa40",
+    "https://minfin.gov.gr/nikos-papathanasis-30-ekat-evro-gia-tin-energeiaki-anavathmisi-scholeion-kai-dimosion-ktirion-sti-dytiki-makedonia-chrimatodotisi-apo-to-programma-dikaii-anaptyxiaki-metavasi-2021-2027/": "7a6193b159c46027f966f4085f184fb7add11a616a9fddb24364e123a3fee9aa",
+    "https://minfin.gov.gr/nikos-papathanasis-o-proypologismos-tou-2027-einai-enas-proypologismos-anaptyxis-efthynis-kai-koinonikis-dikaiosynis/": "f796e41fdc2491e9b924cee8889a6089e5359ac8ad15a28e742d8b1eb0c6ba30",
+    "https://minfin.gov.gr/epekteinetai-i-epidotisi-kafsimon-gia-tin-periodo-16-dekemvriou-2026-eos-tis-7-ianouariou-2027/": "809544d7b7482c723550d6739fbf5e9aca02e43dc66c2a1a8bfa177eb35812a1",
+    "https://minfin.gov.gr/nikos-papathanasis-egkrithike-apo-tin-e-e-i-ektamiefsi-ton-1132-dis-evro-apo-porous-tou-tameiou-anakampsis-pros-tin-ellada-den-chathike-oute-evro-sto-100-i-aporrofisi-kondylion/": "76c14fac038eefa6d674fcaed1b5ab2ac4748825ddb3e904d94f199c7ae9829d"
   },
   "schema": 2
 }
