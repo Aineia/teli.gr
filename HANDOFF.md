@@ -1,10 +1,10 @@
 # Current handoff: Teli
 
-Updated: 12 December 2026. Scope: GitHub Pages deployment, project-site paths and public project presentation.
+Updated: 16 December 2026. Scope: GitHub Pages deployment and news-source workflow health.
 
 ## Working-tree baseline
 
-The project-site fix is `fa96ec2`. The reconnect/dialog hardening is `36bd978`. The latest automated AADE revision before this handoff is `f6eee13`. The generated deploy copy and this handoff are a documentation/output follow-up.
+`main` is at `299da82` after the latest automated AADE check. The project-site fix is `fa96ec2`, and dialog/reconnect hardening is `36bd978`.
 
 ## Deployment shape
 
@@ -16,6 +16,8 @@ The project-site fix is `fa96ec2`. The reconnect/dialog hardening is `36bd978`. 
 
 ## Latest work
 
+- Changed the final source-health job from a red error to a warning when an upstream official source is temporarily unavailable. The site still publishes retained news, keeps source dates/warnings visible and retains the recovery issue.
+- Updated both workflow copies and README to document the warning/recovery behavior.
 - Replaced root-relative links and fetches with a shared base-path helper.
 - Added path validation and correct GitHub Pages URL calculation to both workflow copies.
 - Made the web manifest relative and corrected project-site notification defaults.
@@ -28,6 +30,9 @@ The project-site fix is `fa96ec2`. The reconnect/dialog hardening is `36bd978`. 
 
 ## Verification
 
+- `npm test`: passed all calculator, translation, collection-failure and helper checks.
+- Simulated `REFRESH_FAILED=true`: the source-health shell block exits 0 and emits a warning summary.
+- Latest scheduled run 49754672350 on 16 December: all four sources healthy, issue #13 closed, workflow passed.
 - `npm run build:site`: passed calculator, translation, source-collection, backend-helper and production build checks.
 - `npm run test:browser`: 13/13 passed twice through `/teli.gr/`, including five 360 px language layouts.
 - Filled deploy artifact: canonical URLs, sitemap, robots, CSP, assets and `news.json` all use `https://aineia.github.io/teli.gr/`.
@@ -40,7 +45,7 @@ The project-site fix is `fa96ec2`. The reconnect/dialog hardening is `36bd978`. 
 
 ## Next step
 
-No path or build work remains. Keep the repository name. Monitor the Finance Ministry feed; a successful retry should clear the source-health warning and issue.
+Push the workflow warning change to `main` and confirm the next `Publish site` run remains green when the Finance Ministry feed is unavailable. Keep the recovery issue and website freshness warning visible.
 
 ## Constraints
 

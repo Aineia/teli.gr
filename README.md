@@ -46,6 +46,8 @@ the questions people search most often.
 GitHub Actions checks AADE and three Greek ministries every six hours. Teli
 collects only relevant vehicle and road-tax announcements, shows when each
 source was last checked, and keeps older news visible if one source fails.
+The workflow adds a warning and keeps an operational issue open until that
+source recovers; an upstream outage does not hide the published site.
 
 This is a news collector, not an automatic legal interpretation service.
 Headlines never change tax rates, deadlines or fine stages by themselves. Those

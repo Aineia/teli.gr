@@ -1,5 +1,5 @@
 # Publishes the site and collects official vehicle news every six hours.
-# Source failures remain visible even when the retained/partial news snapshot is deployed.
+# Source failures remain visible as warnings and issues while retained/partial news is deployed.
 name: Publish site
 
 on:
@@ -139,6 +139,8 @@ jobs:
           REFRESH_FAILED: ${{ needs.build.outputs.refresh_failed }}
         run: |
           if [ "$REFRESH_FAILED" = "true" ]; then
-            echo "::error::One or more official sources could not be checked. See the build summary. Available news was retained; the next scheduled check retries automatically."
-            exit 1
+            echo "### News source check incomplete" >> "$GITHUB_STEP_SUMMARY"
+            echo "The site was published with the latest available news. Retained articles and source dates remain visible on the site." >> "$GITHUB_STEP_SUMMARY"
+            echo "One or more official sources could not be checked. The collector issue stays open until a later check recovers." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::One or more official sources could not be checked. The site was published with retained news; the source warning and recovery issue remain visible."
           fi
