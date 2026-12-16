@@ -4,7 +4,7 @@ Updated: 16 December 2026. Scope: dual Cloudflare Pages and GitHub Pages deploym
 
 ## Working-tree baseline
 
-`main` is based on `e350231` after the Cloudflare build-pipeline change and `a5b6d00` after the latest automated AADE check. The workflow policy change is `e9882d2`; the project-site fix is `fa96ec2`.
+`main` is at `e858ebc` after the latest automated AADE check. The Cloudflare build pipeline is `e350231`; the workflow trigger is `8385509`; the project-site fix is `fa96ec2`.
 
 ## Deployment shape
 
@@ -18,7 +18,7 @@ Updated: 16 December 2026. Scope: dual Cloudflare Pages and GitHub Pages deploym
 
 - Added `npm run build:cloudflare`, which runs the full tests/build, fills the Cloudflare address, counter, contact email and CSP, and writes the complete site to `app/dist`.
 - Changed Cloudflare Pages project `telikikloforias` to run `npm run build:cloudflare` from `app/` with output `dist`.
-- Reconnected the Cloudflare Pages GitHub source and manually deployed `e350231`; Cloudflare and GitHub now serve the same `2026-12-16T16:08:27Z` news snapshot.
+- Created a Cloudflare Pages Deploy Hook for `main`, stored its URL in the hosted `CLOUDFLARE_PAGES_DEPLOY_HOOK` GitHub Actions secret, and added the `cloudflare-pages` job after GitHub Pages deployment.
 - Changed the final source-health job from a red error to a warning when an upstream official source is temporarily unavailable. The site still publishes retained news, keeps source dates/warnings visible and retains the recovery issue.
 - Updated both workflow copies and README to document the warning/recovery behavior.
 - Replaced root-relative links and fetches with a shared base-path helper.
@@ -34,8 +34,9 @@ Updated: 16 December 2026. Scope: dual Cloudflare Pages and GitHub Pages deploym
 ## Verification
 
 - Local `VITE_BASE_PATH=/ VITE_SITE_URL=https://telikikloforias.pages.dev npm run build:cloudflare`: passed and produced root-relative assets, Cloudflare canonical, CSP, contact, counter and current `news.json`.
-- Cloudflare deployment `fd3601aa-9384-4422-83dc-1ccdbb8afd75`: built with `npm run build:cloudflare` and published successfully.
-- Cloudflare Pages live value: `https://telikikloforias.pages.dev/news.json` matches GitHub Pages at `2026-12-16T16:08:27Z`.
+- Push run `49844565071`: build, browser checks, GitHub Pages deploy, source health and `cloudflare-pages` job all passed.
+- Cloudflare deployment `3c33518d-ee2a-4982-9182-c0e1bf752a17`: triggered automatically by `deploy_hook`, built commit `e858ebc` and published successfully.
+- Cloudflare Pages live value: `https://telikikloforias.pages.dev/news.json` matches GitHub Pages at `2026-12-16T16:20:40Z`.
 - `npm test`: passed all calculator, translation, collection-failure and helper checks.
 - Simulated `REFRESH_FAILED=true`: the source-health shell block exits 0 and emits a warning summary.
 - Latest scheduled run 49754672350 on 16 December: all four sources healthy, issue #13 closed, workflow passed.
@@ -52,7 +53,7 @@ Updated: 16 December 2026. Scope: dual Cloudflare Pages and GitHub Pages deploym
 
 ## Next step
 
-Push the next normal commit and confirm it creates a Cloudflare deployment with trigger `github:push`. If Cloudflare still does not receive GitHub webhooks, add a Pages Deploy Hook and call it from the `Publish site` workflow after the production deployment.
+No implementation work remains. Keep `CLOUDFLARE_PAGES_DEPLOY_HOOK` in GitHub Actions secrets. Every successful `Publish site` run now deploys GitHub Pages and triggers the Cloudflare production build from the latest `main` commit.
 
 ## Constraints
 
