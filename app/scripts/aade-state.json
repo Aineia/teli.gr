@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-17T13:06:12Z",
+      "checkedAt": "2026-12-17T22:06:05Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-17T13:06:12Z",
+      "checkedAt": "2026-12-17T22:06:05Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-17T13:06:12Z",
+      "checkedAt": "2026-12-17T22:06:05Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-17T13:06:12Z",
+      "checkedAt": "2026-12-17T22:06:05Z",
       "failures": 0
     }
   },
@@ -203,7 +203,10 @@
     "https://minfin.gov.gr/sto-ethniko-anaptyxiako-tameio-i-diacheirisi-tou-dikaiomatos-ananeosis-tis-symvasis-parachorisis-tou-opap/": "302a27a01552cf9c4b51a1e967d7365c9569b42384e7c60687ffeebce874ce34",
     "https://minfin.gov.gr/diakiryxi-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tis-pyrosvestikis-ypiresias-karpenisiou/": "53ab684dc44fc53f6c16243a548084ae0eab6b663e848a1f4fa25ba9aeae3744",
     "https://minfin.gov.gr/nikos-papathanasis-644-ekat-evro-gia-tin-energeiaki-anavathmisi-scholeion-kai-dimotikon-ktirion-sti-megalopoli-tin-tripoli-kai-tin-oichalia/": "c67324ed30d38231ea0ba398e057daa154b364f38b55f201d64e1225a3b67465",
-    "https://www.mindigital.gr/archives/9500": "d25c04bd74bb04636179da8e272b28d7e29f10fa14a4f8cec8e39f82a7a3ebcb"
+    "https://www.mindigital.gr/archives/9500": "d25c04bd74bb04636179da8e272b28d7e29f10fa14a4f8cec8e39f82a7a3ebcb",
+    "https://minfin.gov.gr/dilosi-tou-ypourgou-ethnikis-oikonomias-kai-oikonomikon-kyriakou-pierrakaki-anaforika-me-ta-stoicheia-tis-eurostat-pou-dimosieftikan-simera/": "09675ba643022f52ea3480c23abfe1d9264b040bdd3944584a428648bdf07d1b",
+    "https://minfin.gov.gr/nikos-papathanasis-361-ekat-evro-gia-tin-energeiaki-anavathmisi-scholeion-kai-dimosion-ypodomon-sto-voreio-aigaio/": "216560a9c1d5ee0bf0247dbf503ca03ea563df8195de994d015826d354e8ee6c",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-17122026-0": "132a824f484b1578e23f53a5e4dda86290f0dc5f8b3762e23f92df12ba78fc1d"
   },
   "schema": 2
 }
