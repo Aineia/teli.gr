@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-17T05:53:17Z",
+      "checkedAt": "2026-12-17T13:06:12Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-17T05:53:17Z",
+      "checkedAt": "2026-12-17T13:06:12Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-17T05:53:17Z",
+      "checkedAt": "2026-12-17T13:06:12Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-16T21:04:32Z",
-      "failures": 1
+      "checkedAt": "2026-12-17T13:06:12Z",
+      "failures": 0
     }
   },
   "digests": {
@@ -197,7 +197,13 @@
     "https://minfin.gov.gr/eidopoiisi-klisi-tis-apo-13-04-2022-me-arithmo-katathesis-14-14-04-2026-kai-arithmo-dikografias-662-2023-aitisis-tou-ellinikou-dimosiou-apefthynomeni-enopion-tou-areiou-pagou-kai-strefomen/": "3a70f71df75dca9987452dd540751f4298007aac01bfedb6f332aceb4be469ab",
     "https://minfin.gov.gr/dimitris-markopoulos-sto-ertnews-i-stadiaki-katargisi-tis-prokatavolis-forou-einai-apotelesma-systimatikou-schediasmou-kai-tetraminis-diapragmatefsis/": "213a30236689d97ee18046dc228b5ef9184f715464317e8e37545bbbf9add623",
     "https://minfin.gov.gr/prosklisi-gia-gnostopoiisi-stoicheion-apo-ktimatiki-ypiresia-kerkyras/": "533e058f8797584400e29d4e9545a371fd298c4261a4fe5cf694f6df7466385a",
-    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14918-xristos-dimas-ergasies-anavathmisis-se-dyo-sxolika-sygkrotimata-eidikis-agogis-sti-larisa": "a1f41fd45e75f2b03b9cc16cd0077c2e1d19cbfb1c4338ef989c5d8270ed5eca"
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14918-xristos-dimas-ergasies-anavathmisis-se-dyo-sxolika-sygkrotimata-eidikis-agogis-sti-larisa": "a1f41fd45e75f2b03b9cc16cd0077c2e1d19cbfb1c4338ef989c5d8270ed5eca",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-17122026": "2066192c505afaa8dbeb8a29f2333bb866bfb793fc58e968592554c3e26813ef",
+    "https://minfin.gov.gr/eidopoiisi-klisi-tis-apo-23-05-2017-me-arithmo-katathesis-14-30-05-2017-kai-arithmo-dikografias-2333-2021-aitisis-tou-ellinikou-dimosiou-apefthynomeni-enopion-tou-areiou-pagou-kai-strefome/": "f2b9a7f835877923c40448251c6da1ce04ab2821928e94c37dcd67ee6d5594e5",
+    "https://minfin.gov.gr/sto-ethniko-anaptyxiako-tameio-i-diacheirisi-tou-dikaiomatos-ananeosis-tis-symvasis-parachorisis-tou-opap/": "302a27a01552cf9c4b51a1e967d7365c9569b42384e7c60687ffeebce874ce34",
+    "https://minfin.gov.gr/diakiryxi-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tis-pyrosvestikis-ypiresias-karpenisiou/": "53ab684dc44fc53f6c16243a548084ae0eab6b663e848a1f4fa25ba9aeae3744",
+    "https://minfin.gov.gr/nikos-papathanasis-644-ekat-evro-gia-tin-energeiaki-anavathmisi-scholeion-kai-dimotikon-ktirion-sti-megalopoli-tin-tripoli-kai-tin-oichalia/": "c67324ed30d38231ea0ba398e057daa154b364f38b55f201d64e1225a3b67465",
+    "https://www.mindigital.gr/archives/9500": "d25c04bd74bb04636179da8e272b28d7e29f10fa14a4f8cec8e39f82a7a3ebcb"
   },
   "schema": 2
 }
