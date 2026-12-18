@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-18T05:24:15Z",
+      "checkedAt": "2026-12-18T12:46:12Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-18T05:24:15Z",
+      "checkedAt": "2026-12-18T12:46:12Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-18T05:24:15Z",
+      "checkedAt": "2026-12-18T12:46:12Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-18T05:24:15Z",
+      "checkedAt": "2026-12-18T12:46:12Z",
       "failures": 0
     }
   },
@@ -206,7 +206,11 @@
     "https://www.mindigital.gr/archives/9500": "d25c04bd74bb04636179da8e272b28d7e29f10fa14a4f8cec8e39f82a7a3ebcb",
     "https://minfin.gov.gr/dilosi-tou-ypourgou-ethnikis-oikonomias-kai-oikonomikon-kyriakou-pierrakaki-anaforika-me-ta-stoicheia-tis-eurostat-pou-dimosieftikan-simera/": "09675ba643022f52ea3480c23abfe1d9264b040bdd3944584a428648bdf07d1b",
     "https://minfin.gov.gr/nikos-papathanasis-361-ekat-evro-gia-tin-energeiaki-anavathmisi-scholeion-kai-dimosion-ypodomon-sto-voreio-aigaio/": "216560a9c1d5ee0bf0247dbf503ca03ea563df8195de994d015826d354e8ee6c",
-    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-17122026-0": "132a824f484b1578e23f53a5e4dda86290f0dc5f8b3762e23f92df12ba78fc1d"
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-17122026-0": "132a824f484b1578e23f53a5e4dda86290f0dc5f8b3762e23f92df12ba78fc1d",
+    "https://minfin.gov.gr/ellada-kai-kypros-enonoun-tis-dynameis-tous-gia-tin-anavathmisi-tou-matiou-erga-9-ekat-evro-gia-tin-anaplasi-tou-paraliakou-metopou/": "733714c9d4a0b98455b6cf7e75c0cf58d02bbebc6bc38b8f3ba1e291bc2b4e05",
+    "https://minfin.gov.gr/eidopoiisi-klisi-tis-apo-20-11-2026-kai-me-arith-kat-717-100-2026-aitisis-tou-ellinikou-dimosiou-enopion-tou-monomelous-efeteiou-thrakis-me-tin-opoia-ziteitai-o-kathorismos-ektimomenis/": "e31cd3ea80fecfb8cd48f9fe91e6cf016fb6b5fdd18f263201ee7efd0df3fea6",
+    "https://minfin.gov.gr/diakiryxi-meiodotikis-dimoprasias-misthosis-akinitou-katallilou-gia-ti-stegasi-tis-dioikisis-pyrosvestikon-ypiresion-nomou-di-p-y-n-lasithiou/": "e72676d03da4d12cf8c6de993d8e1af13a43bcc8fbc4aef530ec6b1b62770d00",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14920-athina-17-dekemvriou-2026-olo-to-24oro-to-metro-thessalonikis-tis-paramones-xristougennon-kai-protoxronias": "21cd603a4f968ba43032bcedb43ef4b7bb806eafbda743d2c43e59b5e33d0208"
   },
   "schema": 2
 }
