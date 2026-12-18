@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-18T12:46:12Z",
+      "checkedAt": "2026-12-18T21:59:17Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-18T12:46:12Z",
+      "checkedAt": "2026-12-18T21:59:17Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-18T12:46:12Z",
+      "checkedAt": "2026-12-18T21:59:17Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-18T12:46:12Z",
+      "checkedAt": "2026-12-18T21:59:17Z",
       "failures": 0
     }
   },
@@ -210,7 +210,14 @@
     "https://minfin.gov.gr/ellada-kai-kypros-enonoun-tis-dynameis-tous-gia-tin-anavathmisi-tou-matiou-erga-9-ekat-evro-gia-tin-anaplasi-tou-paraliakou-metopou/": "733714c9d4a0b98455b6cf7e75c0cf58d02bbebc6bc38b8f3ba1e291bc2b4e05",
     "https://minfin.gov.gr/eidopoiisi-klisi-tis-apo-20-11-2026-kai-me-arith-kat-717-100-2026-aitisis-tou-ellinikou-dimosiou-enopion-tou-monomelous-efeteiou-thrakis-me-tin-opoia-ziteitai-o-kathorismos-ektimomenis/": "e31cd3ea80fecfb8cd48f9fe91e6cf016fb6b5fdd18f263201ee7efd0df3fea6",
     "https://minfin.gov.gr/diakiryxi-meiodotikis-dimoprasias-misthosis-akinitou-katallilou-gia-ti-stegasi-tis-dioikisis-pyrosvestikon-ypiresion-nomou-di-p-y-n-lasithiou/": "e72676d03da4d12cf8c6de993d8e1af13a43bcc8fbc4aef530ec6b1b62770d00",
-    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14920-athina-17-dekemvriou-2026-olo-to-24oro-to-metro-thessalonikis-tis-paramones-xristougennon-kai-protoxronias": "21cd603a4f968ba43032bcedb43ef4b7bb806eafbda743d2c43e59b5e33d0208"
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14920-athina-17-dekemvriou-2026-olo-to-24oro-to-metro-thessalonikis-tis-paramones-xristougennon-kai-protoxronias": "21cd603a4f968ba43032bcedb43ef4b7bb806eafbda743d2c43e59b5e33d0208",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-18122026": "425865d739dee676539a11b4da26975f4da797be9d85e31a612b6e6247013510",
+    "https://minfin.gov.gr/nikos-papathanasis-40-ekat-evro-gia-nees-kai-ypo-systasi-mesaies-kai-megales-epicheiriseis-stous-tomeis-step-kai-amynas-asfaleias/": "709ab9b13e10e9d6b4ca8edc54c3b89be069ee98b6e2bd5287d45c1ec2b9e6fe",
+    "https://minfin.gov.gr/dimoprasia-entokon-grammation-26-evdomadon-36/": "04d6f3df76d53ed5117382b0b460cf04b613647c339eb12eaa6370bf5aa1eae9",
+    "https://www.mindigital.gr/archives/9520": "1589140ae5a466a1e400ea5c0baa80382a57c6d8d8a94e8e5e459a656ff7fe2d",
+    "https://www.mindigital.gr/archives/9515": "7088792ee23b2971d93e8198de48998d307682977905c59ddb2cd1ec79402995",
+    "https://www.mindigital.gr/archives/9513": "99ec45d2c66bf44da1b65a55ddf870e92681620e43e2a44544e74df524bba388",
+    "https://www.mindigital.gr/archives/9504": "11892fd2be5ad1af0942e4ef335ea3c0161038b9c08e0b6e79a35cccbc1d8fb7"
   },
   "schema": 2
 }
