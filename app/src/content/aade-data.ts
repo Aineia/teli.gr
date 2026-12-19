@@ -60,43 +60,43 @@ export const AADE_DATA: NewsData = {
     }
   ],
   "schema": 2,
-  "attemptedAt": "2026-12-18T21:59:17Z",
+  "attemptedAt": "2026-12-19T05:13:49Z",
   "sources": [
     {
       "id": "aade",
       "label": "ΑΑΔΕ",
       "url": "https://www.aade.gr/deltia-typoy-anakoinoseis",
-      "status": "ok",
+      "status": "error",
       "checkedAt": "2026-12-18T21:59:17Z",
-      "attemptedAt": "2026-12-18T21:59:17Z",
-      "items": 45
+      "attemptedAt": "2026-12-19T05:13:49Z",
+      "items": 0
     },
     {
       "id": "finance",
       "label": "Υπουργείο Εθνικής Οικονομίας και Οικονομικών",
       "url": "https://minfin.gov.gr/",
-      "status": "ok",
+      "status": "error",
       "checkedAt": "2026-12-18T21:59:17Z",
-      "attemptedAt": "2026-12-18T21:59:17Z",
-      "items": 20
+      "attemptedAt": "2026-12-19T05:13:49Z",
+      "items": 0
     },
     {
       "id": "transport",
       "label": "Υπουργείο Υποδομών και Μεταφορών",
       "url": "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49",
       "status": "ok",
-      "checkedAt": "2026-12-18T21:59:17Z",
-      "attemptedAt": "2026-12-18T21:59:17Z",
+      "checkedAt": "2026-12-19T05:13:49Z",
+      "attemptedAt": "2026-12-19T05:13:49Z",
       "items": 10
     },
     {
       "id": "digital",
       "label": "Υπουργείο Ψηφιακής Διακυβέρνησης",
       "url": "https://www.mindigital.gr/archives/category/deltia-typou-anakoinoseis",
-      "status": "ok",
+      "status": "error",
       "checkedAt": "2026-12-18T21:59:17Z",
-      "attemptedAt": "2026-12-18T21:59:17Z",
-      "items": 20
+      "attemptedAt": "2026-12-19T05:13:49Z",
+      "items": 0
     }
   ]
 };
