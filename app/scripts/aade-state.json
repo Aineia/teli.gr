@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-21T05:41:11Z",
+      "checkedAt": "2026-12-21T15:23:12Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-21T05:41:11Z",
+      "checkedAt": "2026-12-21T15:23:12Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-21T05:41:11Z",
+      "checkedAt": "2026-12-21T15:23:12Z",
       "failures": 0
     },
     "finance": {
       "checkedAt": "2026-12-21T05:41:11Z",
-      "failures": 0
+      "failures": 1
     }
   },
   "digests": {
@@ -217,7 +217,10 @@
     "https://www.mindigital.gr/archives/9520": "1589140ae5a466a1e400ea5c0baa80382a57c6d8d8a94e8e5e459a656ff7fe2d",
     "https://www.mindigital.gr/archives/9515": "7088792ee23b2971d93e8198de48998d307682977905c59ddb2cd1ec79402995",
     "https://www.mindigital.gr/archives/9513": "99ec45d2c66bf44da1b65a55ddf870e92681620e43e2a44544e74df524bba388",
-    "https://www.mindigital.gr/archives/9504": "11892fd2be5ad1af0942e4ef335ea3c0161038b9c08e0b6e79a35cccbc1d8fb7"
+    "https://www.mindigital.gr/archives/9504": "11892fd2be5ad1af0942e4ef335ea3c0161038b9c08e0b6e79a35cccbc1d8fb7",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-21122026-0": "634923723e3c916a44bdb8a91ddf273b18f4baf2e3b529fe4a2a6d756ad8bf6d",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-21122026": "8382a4393861033efd1a133eb260be140df161424ff973e066380f667cbb58c0",
+    "https://www.yme.gov.gr/2013-01-31-06-37-23/2013-01-31-07-00-49/item/14924-athina-18-dekemvriou-2026-giorgos-kotsiras-vasiki-mas-stoxefsi-i-enisxysi-tis-ethnikis-prospatheias-gia-meiosi-ton-troxaion-dystyximaton": "0271134682fb208ca907f7fc7aba1c00d1977399d81d7871a58db10171f2819e"
   },
   "schema": 2
 }
