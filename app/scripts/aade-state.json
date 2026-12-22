@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-22T00:36:59Z",
+      "checkedAt": "2026-12-22T14:01:41Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-22T00:36:59Z",
+      "checkedAt": "2026-12-22T14:01:41Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-22T00:36:59Z",
+      "checkedAt": "2026-12-22T14:01:41Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-22T00:36:59Z",
+      "checkedAt": "2026-12-22T14:01:41Z",
       "failures": 0
     }
   },
@@ -225,7 +225,9 @@
     "https://minfin.gov.gr/diakiryxi-meiodotikis-dimoprasias-misthosis-oikimatos-gia-ti-stegasi-tou-dasonomeiou-tropaion/": "976e891e0ea96abd3110171a1a16b98471f3a801a0e210ae747d00679c35a569",
     "https://minfin.gov.gr/diakiryxi-a-epanaliptikis-meiodotikis-dimoprasias-misthosis-oikimatos-gia-ti-stegasi-tis-perifereiakis-ypiresias-tripolis-tis-ethnikis-archis-diafaneias/": "02eb075228522e8486303e2688e7a2b207d9747dabc763793cc7a12c77470597",
     "https://minfin.gov.gr/diakiryxi-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-ton-ypiresion-tis-apokentromenis-dioikisis-aigaiou-sti-chio-perilamvanetai-kai-to-ktiriologiko/": "efcf8dbb5f851a10416c47ab1e76bf7fa7bfe2cba41dd794db07e5805ab53f48",
-    "https://minfin.gov.gr/koinopoiisi-dioikitikis-kodikopoiisis-tou-ethnikou-teloneiakou-kodika-n-5222-2025-symfona-me-to-arthro-83-par-55-tou-n-5104-2024-2/": "962d7364ffbc60af20894ffa0718d1b376857d40c3deea66be1626adbbd48309"
+    "https://minfin.gov.gr/koinopoiisi-dioikitikis-kodikopoiisis-tou-ethnikou-teloneiakou-kodika-n-5222-2025-symfona-me-to-arthro-83-par-55-tou-n-5104-2024-2/": "962d7364ffbc60af20894ffa0718d1b376857d40c3deea66be1626adbbd48309",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-22122026": "136fdfd5b1e4bca351c4c05d3d08094a9cafe5a605933b5658cceccc0afcf724",
+    "https://minfin.gov.gr/prosklisi-gia-tin-ypovoli-protasis-sto-tpa-ypourgeiou-ethnikis-oikonomias-kai-oikonomikon-2026-2030-ypoprogramma-a%ce%84-tomeas-oikonomikis-kai-anaptyxiakis-stratigikis-axona-proteraio/": "925ac7b6c48e07a5ab07af936ef148b418524538089ab9ba64942ef94d481b1a"
   },
   "schema": 2
 }
