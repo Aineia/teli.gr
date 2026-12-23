@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-23T06:00:34Z",
+      "checkedAt": "2026-12-23T13:49:42Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-23T06:00:34Z",
+      "checkedAt": "2026-12-23T13:49:42Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-23T06:00:34Z",
+      "checkedAt": "2026-12-23T13:49:42Z",
       "failures": 0
     },
     "finance": {
       "checkedAt": "2026-12-22T23:07:35Z",
-      "failures": 1
+      "failures": 2
     }
   },
   "digests": {
@@ -227,7 +227,8 @@
     "https://minfin.gov.gr/diakiryxi-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-ton-ypiresion-tis-apokentromenis-dioikisis-aigaiou-sti-chio-perilamvanetai-kai-to-ktiriologiko/": "efcf8dbb5f851a10416c47ab1e76bf7fa7bfe2cba41dd794db07e5805ab53f48",
     "https://minfin.gov.gr/koinopoiisi-dioikitikis-kodikopoiisis-tou-ethnikou-teloneiakou-kodika-n-5222-2025-symfona-me-to-arthro-83-par-55-tou-n-5104-2024-2/": "962d7364ffbc60af20894ffa0718d1b376857d40c3deea66be1626adbbd48309",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-22122026": "136fdfd5b1e4bca351c4c05d3d08094a9cafe5a605933b5658cceccc0afcf724",
-    "https://minfin.gov.gr/prosklisi-gia-tin-ypovoli-protasis-sto-tpa-ypourgeiou-ethnikis-oikonomias-kai-oikonomikon-2026-2030-ypoprogramma-a%ce%84-tomeas-oikonomikis-kai-anaptyxiakis-stratigikis-axona-proteraio/": "925ac7b6c48e07a5ab07af936ef148b418524538089ab9ba64942ef94d481b1a"
+    "https://minfin.gov.gr/prosklisi-gia-tin-ypovoli-protasis-sto-tpa-ypourgeiou-ethnikis-oikonomias-kai-oikonomikon-2026-2030-ypoprogramma-a%ce%84-tomeas-oikonomikis-kai-anaptyxiakis-stratigikis-axona-proteraio/": "925ac7b6c48e07a5ab07af936ef148b418524538089ab9ba64942ef94d481b1a",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-23122026": "518f37d680d0c4f2970fe4bb4994db4e5e0909a70f414382939398b8bced3ff0"
   },
   "schema": 2
 }
