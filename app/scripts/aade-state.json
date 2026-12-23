@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-23T13:49:42Z",
+      "checkedAt": "2026-12-23T22:56:54Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-23T13:49:42Z",
+      "checkedAt": "2026-12-23T22:56:54Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-23T13:49:42Z",
+      "checkedAt": "2026-12-23T22:56:54Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-22T23:07:35Z",
-      "failures": 2
+      "checkedAt": "2026-12-23T22:56:54Z",
+      "failures": 0
     }
   },
   "digests": {
@@ -228,7 +228,15 @@
     "https://minfin.gov.gr/koinopoiisi-dioikitikis-kodikopoiisis-tou-ethnikou-teloneiakou-kodika-n-5222-2025-symfona-me-to-arthro-83-par-55-tou-n-5104-2024-2/": "962d7364ffbc60af20894ffa0718d1b376857d40c3deea66be1626adbbd48309",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-22122026": "136fdfd5b1e4bca351c4c05d3d08094a9cafe5a605933b5658cceccc0afcf724",
     "https://minfin.gov.gr/prosklisi-gia-tin-ypovoli-protasis-sto-tpa-ypourgeiou-ethnikis-oikonomias-kai-oikonomikon-2026-2030-ypoprogramma-a%ce%84-tomeas-oikonomikis-kai-anaptyxiakis-stratigikis-axona-proteraio/": "925ac7b6c48e07a5ab07af936ef148b418524538089ab9ba64942ef94d481b1a",
-    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-23122026": "518f37d680d0c4f2970fe4bb4994db4e5e0909a70f414382939398b8bced3ff0"
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-23122026": "518f37d680d0c4f2970fe4bb4994db4e5e0909a70f414382939398b8bced3ff0",
+    "https://minfin.gov.gr/ektelesi-proypologismou-oikonomikou-etous-2027/": "e79e7439774cd49d4394ee143bcef7941b9ecbac0754829f7a6d46321205fb7d",
+    "https://minfin.gov.gr/ektamiefthikan-apo-tin-e-e-ta-teleftaia-1132-dis-evro-tou-tameiou-anakampsis-pros-tin-ellada-den-chathike-oute-evro-sto-100-i-aporrofisi-poron/": "1b840284fb6f0478057f8757a2eedde3b2c41c80d3d8270c6dd63e152f0827dd",
+    "https://minfin.gov.gr/apotelesmata-dimoprasias-entokon-26-evdomadon-45/": "59d881bb06cfcc09f0a30691f14dbb9feb49dbb464b0b4be340aeff0d9a39eb7",
+    "https://minfin.gov.gr/apofasi-tis-grammateos-apokentromenis-dioikisis-kritis-me-ar-3357-27-10-2026-fek-987-t-d-09-11-2026-peri-epanakathorismou-aigialou-kai-paralias-sti-thesi-kamarola-periochis-lat/": "6f338de7bf09663692656950365fad685707b92254c79cadd053655b1f071931",
+    "https://minfin.gov.gr/koini-apofasi-tou-ypourgou-ethnikis-oikonomias-kai-oikonomikon-tis-yfypourgou-tou-ypourgeiou-esoterikon-kai-tou-dioikiti-tis-aade-me-thema-katargisi-prokiryxis-plirosis-thesis-efthynis-epipedou/": "cb04d6aa94fd8e7ec01be5948e23a75143d4f81e99a93fd23d97e97a889f0946",
+    "https://minfin.gov.gr/diakiryxi-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-a-t-messinis/": "4876b2c0253e9d99b3011131f34ae4eee223886459b237f38a80cc456ba2f78d",
+    "https://minfin.gov.gr/diakiryxi-gia-tin-stegasi-tis-diefthynsis-astynomias-chalkidikis-epiteleio-ton-systegazomenon-ypiresion/": "f881ed0bd4a70f5e32dbf0ab621ab2381e1a3edf0733f60e9b83ab072777b367",
+    "https://www.mindigital.gr/archives/9522": "4808a0999b844cca00ba5bfb48b6f9ac0593de0b2c3137208906e30bc83c6c84"
   },
   "schema": 2
 }
