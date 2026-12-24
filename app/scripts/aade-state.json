@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-24T13:54:23Z",
+      "checkedAt": "2026-12-24T22:55:57Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-24T13:54:23Z",
+      "checkedAt": "2026-12-24T22:55:57Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-24T13:54:23Z",
+      "checkedAt": "2026-12-24T22:55:57Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-24T13:54:23Z",
+      "checkedAt": "2026-12-24T22:55:57Z",
       "failures": 0
     }
   },
@@ -239,7 +239,8 @@
     "https://www.mindigital.gr/archives/9522": "4808a0999b844cca00ba5bfb48b6f9ac0593de0b2c3137208906e30bc83c6c84",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-24122026-0": "e81ad797f461bcb3f634cef889facce19f765e0b6d7cba69378c943515aa2c5d",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-24122026": "7f5a6c6924dce51ad034646904a3265680ca85a44d09c55b1a3e995815217861",
-    "https://minfin.gov.gr/koini-anakoinosi-typou-ypourgeion-ethnikis-oikonomias-kai-oikonomikon-perivallontos-kai-energeias-kai-aade-pano-apo-149-ekat-evro-katavlithikan-se-123-ekat-dikaiouchous-epidomatos-thermansis/": "1bd51ab550c2453c1a690bfedb3f7b37ba9485b13c60c05ac19a5175161395f1"
+    "https://minfin.gov.gr/koini-anakoinosi-typou-ypourgeion-ethnikis-oikonomias-kai-oikonomikon-perivallontos-kai-energeias-kai-aade-pano-apo-149-ekat-evro-katavlithikan-se-123-ekat-dikaiouchous-epidomatos-thermansis/": "1bd51ab550c2453c1a690bfedb3f7b37ba9485b13c60c05ac19a5175161395f1",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-24122026-1": "e562aa3cb864cf1a3bda885cd74c635375f1d10e596cf6d8c009cc1ba7b3b876"
   },
   "schema": 2
 }
