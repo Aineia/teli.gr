@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-24T06:05:34Z",
+      "checkedAt": "2026-12-24T13:54:23Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-24T06:05:34Z",
+      "checkedAt": "2026-12-24T13:54:23Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-24T06:05:34Z",
+      "checkedAt": "2026-12-24T13:54:23Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-24T06:05:34Z",
+      "checkedAt": "2026-12-24T13:54:23Z",
       "failures": 0
     }
   },
@@ -236,7 +236,10 @@
     "https://minfin.gov.gr/koini-apofasi-tou-ypourgou-ethnikis-oikonomias-kai-oikonomikon-tis-yfypourgou-tou-ypourgeiou-esoterikon-kai-tou-dioikiti-tis-aade-me-thema-katargisi-prokiryxis-plirosis-thesis-efthynis-epipedou/": "cb04d6aa94fd8e7ec01be5948e23a75143d4f81e99a93fd23d97e97a889f0946",
     "https://minfin.gov.gr/diakiryxi-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tou-a-t-messinis/": "4876b2c0253e9d99b3011131f34ae4eee223886459b237f38a80cc456ba2f78d",
     "https://minfin.gov.gr/diakiryxi-gia-tin-stegasi-tis-diefthynsis-astynomias-chalkidikis-epiteleio-ton-systegazomenon-ypiresion/": "f881ed0bd4a70f5e32dbf0ab621ab2381e1a3edf0733f60e9b83ab072777b367",
-    "https://www.mindigital.gr/archives/9522": "4808a0999b844cca00ba5bfb48b6f9ac0593de0b2c3137208906e30bc83c6c84"
+    "https://www.mindigital.gr/archives/9522": "4808a0999b844cca00ba5bfb48b6f9ac0593de0b2c3137208906e30bc83c6c84",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-24122026-0": "e81ad797f461bcb3f634cef889facce19f765e0b6d7cba69378c943515aa2c5d",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-24122026": "7f5a6c6924dce51ad034646904a3265680ca85a44d09c55b1a3e995815217861",
+    "https://minfin.gov.gr/koini-anakoinosi-typou-ypourgeion-ethnikis-oikonomias-kai-oikonomikon-perivallontos-kai-energeias-kai-aade-pano-apo-149-ekat-evro-katavlithikan-se-123-ekat-dikaiouchous-epidomatos-thermansis/": "1bd51ab550c2453c1a690bfedb3f7b37ba9485b13c60c05ac19a5175161395f1"
   },
   "schema": 2
 }
