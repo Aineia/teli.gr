@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-29T07:08:00Z",
+      "checkedAt": "2026-12-29T19:58:05Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-29T07:08:00Z",
+      "checkedAt": "2026-12-29T19:58:05Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-29T07:08:00Z",
+      "checkedAt": "2026-12-29T19:58:05Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-28T06:34:54Z",
-      "failures": 2
+      "checkedAt": "2026-12-29T19:58:05Z",
+      "failures": 0
     }
   },
   "digests": {
@@ -242,7 +242,18 @@
     "https://minfin.gov.gr/koini-anakoinosi-typou-ypourgeion-ethnikis-oikonomias-kai-oikonomikon-perivallontos-kai-energeias-kai-aade-pano-apo-149-ekat-evro-katavlithikan-se-123-ekat-dikaiouchous-epidomatos-thermansis/": "1bd51ab550c2453c1a690bfedb3f7b37ba9485b13c60c05ac19a5175161395f1",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-24122026-1": "e562aa3cb864cf1a3bda885cd74c635375f1d10e596cf6d8c009cc1ba7b3b876",
     "https://www.mindigital.gr/archives/9529": "0f6d0a92e4f018a71a343877ddc05cdc088274fb488e3a122a98262558fd5eba",
-    "https://www.mindigital.gr/archives/9524": "4a82c86420ebc58a9802b0d234600567ffa126f0f8f786620476eab4f9e79d77"
+    "https://www.mindigital.gr/archives/9524": "4a82c86420ebc58a9802b0d234600567ffa126f0f8f786620476eab4f9e79d77",
+    "https://minfin.gov.gr/983-ekat-evro-se-dimous-kai-perifereies-gia-tin-apokatastasi-zimion-apo-fysikes-katastrofes-anakoinosi-typou-ypourgeion-ethnikis-oikonomias-kai-oikonomikon-kai-klimatikis-krisis-kai-politikis-pros/": "d78e675bc821fe8b74c389ae34b50e8cd9e5b10a25b714e10aca1127812d89cf",
+    "https://minfin.gov.gr/diakiryxi-v-epanaliptikis-dimoprasias-misthosis-akinitou-katallilou-gia-ti-stegasi-ypiresion-tis-anexartitis-archis-epitheorisis-ergasias-atmimatos-epitheorisis-ergasiakon-scheseon-chanion-tis-per/": "b33077cb463fd2d24be51970422a40679530b1af6bb57f20aa40d9416c6c1ad2",
+    "https://minfin.gov.gr/dimoprasia-entokon-grammation-13-evdomadon-25/": "ad73e708c487141463c1fcb931d5776c7503539f8cc77e9f4869a773ab3ce23f",
+    "https://minfin.gov.gr/anakatanomi-pistoseon-tou-kratikou-proypologismou-2/": "41a9c1fb00ffd2f0638b27c20c5f500069f6d9b3f2077329d41cb6c2f560586e",
+    "https://minfin.gov.gr/anakoinosi-peri-anartisis-stoicheion-epanakathorismou-oriogrammon-aigialou-kai-dimiourgia-paralias-sti-thesi-mylos-t-k-peratias-d-e-palairou-tou-dimou-aktiou-vonitsas-perifereiakis-enot/": "ecb8264a7e46d7be1bb6a8ef84ecdd68673dddfc342ee33284e5f2b1ff2ed14b",
+    "https://minfin.gov.gr/diakiryxi-meiodotikis-dimoprasias-misthosis-akinitou-katallilou-gia-ti-stegasi-ton-genikon-archeion-tou-kratous-tmima-evrytanias/": "52ed5588791b1028e516ae65a678d329fa29ec6b08ac7715a253e639371ddd02",
+    "https://minfin.gov.gr/diakiryxi-v-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-gia-ti-stegasi-tis-dioikisis-pyrosvestikis-ypiresias-n-zakynthou/": "0579940ca9953fb27093a2243a58db3605c854409b1eed11dda77cf0d0712315",
+    "https://minfin.gov.gr/diathesi-ton-pistoseon-tou-kratikou-proypologismou-oikonomikou-etous-2027/": "d254a978550fbdbca4297fa539b37116359aae2d7ec1f36c6ba0fb8de009a3e3",
+    "https://minfin.gov.gr/ektelesi-kratikou-proypologismou-periodou-ianouariou-noemvriou-2026-oristika-stoicheia/": "b5a47fa4bf4b5b93ba14d3711da3f710be48a4b0a60462db4a596a274ba64923",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-29122026": "d2abf6428bbba0d85e1b6f23f02606ad8ccbd72c99756988cd3dc4e34d672466",
+    "https://www.mindigital.gr/archives/9532": "bc94866203853cbd93eb305bf46be19499eae6f5beda7acd4d3920d469a0d848"
   },
   "schema": 2
 }
