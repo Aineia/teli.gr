@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-30T06:28:07Z",
+      "checkedAt": "2026-12-30T19:32:50Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-30T06:28:07Z",
+      "checkedAt": "2026-12-30T19:32:50Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-30T06:28:07Z",
+      "checkedAt": "2026-12-30T19:32:50Z",
       "failures": 0
     },
     "finance": {
       "checkedAt": "2026-12-30T06:28:07Z",
-      "failures": 0
+      "failures": 1
     }
   },
   "digests": {
@@ -241,7 +241,7 @@
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-24122026": "7f5a6c6924dce51ad034646904a3265680ca85a44d09c55b1a3e995815217861",
     "https://minfin.gov.gr/koini-anakoinosi-typou-ypourgeion-ethnikis-oikonomias-kai-oikonomikon-perivallontos-kai-energeias-kai-aade-pano-apo-149-ekat-evro-katavlithikan-se-123-ekat-dikaiouchous-epidomatos-thermansis/": "1bd51ab550c2453c1a690bfedb3f7b37ba9485b13c60c05ac19a5175161395f1",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-24122026-1": "e562aa3cb864cf1a3bda885cd74c635375f1d10e596cf6d8c009cc1ba7b3b876",
-    "https://www.mindigital.gr/archives/9529": "0f6d0a92e4f018a71a343877ddc05cdc088274fb488e3a122a98262558fd5eba",
+    "https://www.mindigital.gr/archives/9529": "5519a52a8125b7a93ed84912d44f63d60da2d2755494c3e407283bdf88ab6389",
     "https://www.mindigital.gr/archives/9524": "4a82c86420ebc58a9802b0d234600567ffa126f0f8f786620476eab4f9e79d77",
     "https://minfin.gov.gr/983-ekat-evro-se-dimous-kai-perifereies-gia-tin-apokatastasi-zimion-apo-fysikes-katastrofes-anakoinosi-typou-ypourgeion-ethnikis-oikonomias-kai-oikonomikon-kai-klimatikis-krisis-kai-politikis-pros/": "d78e675bc821fe8b74c389ae34b50e8cd9e5b10a25b714e10aca1127812d89cf",
     "https://minfin.gov.gr/diakiryxi-v-epanaliptikis-dimoprasias-misthosis-akinitou-katallilou-gia-ti-stegasi-ypiresion-tis-anexartitis-archis-epitheorisis-ergasias-atmimatos-epitheorisis-ergasiakon-scheseon-chanion-tis-per/": "b33077cb463fd2d24be51970422a40679530b1af6bb57f20aa40d9416c6c1ad2",
@@ -253,7 +253,12 @@
     "https://minfin.gov.gr/diathesi-ton-pistoseon-tou-kratikou-proypologismou-oikonomikou-etous-2027/": "d254a978550fbdbca4297fa539b37116359aae2d7ec1f36c6ba0fb8de009a3e3",
     "https://minfin.gov.gr/ektelesi-kratikou-proypologismou-periodou-ianouariou-noemvriou-2026-oristika-stoicheia/": "b5a47fa4bf4b5b93ba14d3711da3f710be48a4b0a60462db4a596a274ba64923",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-29122026": "d2abf6428bbba0d85e1b6f23f02606ad8ccbd72c99756988cd3dc4e34d672466",
-    "https://www.mindigital.gr/archives/9532": "bc94866203853cbd93eb305bf46be19499eae6f5beda7acd4d3920d469a0d848"
+    "https://www.mindigital.gr/archives/9532": "bc94866203853cbd93eb305bf46be19499eae6f5beda7acd4d3920d469a0d848",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-30122026-2": "77954f9d3e4be8cac5f139e898f6b1c7d4933c67e9c0ef664e672aec3800b86a",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-30122026-1": "759d26caeabd3367bb07686e4f1325ada641cb3c9fa43fad29de14d325f977ba",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-30122026-0": "589682cacb771b033f9a9cab511e974d4a8f698d5856e7ba920c29512d53373e",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-30122026": "f3e410c520cbe703d9f604985cc2eec523bf6242503776548e0ed05fab1b586d",
+    "https://www.mindigital.gr/archives/9531": "1032ed38b294d9d3acb5a56012668b741a389258ed492cc6d8c4ab826d5222f5"
   },
   "schema": 2
 }
