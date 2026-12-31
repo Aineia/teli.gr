@@ -1,20 +1,20 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-30T19:32:50Z",
+      "checkedAt": "2026-12-31T06:22:42Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-30T19:32:50Z",
+      "checkedAt": "2026-12-31T06:22:42Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-30T19:32:50Z",
+      "checkedAt": "2026-12-31T06:22:42Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-30T06:28:07Z",
-      "failures": 1
+      "checkedAt": "2026-12-31T06:22:42Z",
+      "failures": 0
     }
   },
   "digests": {
@@ -258,7 +258,10 @@
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-30122026-1": "759d26caeabd3367bb07686e4f1325ada641cb3c9fa43fad29de14d325f977ba",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-30122026-0": "589682cacb771b033f9a9cab511e974d4a8f698d5856e7ba920c29512d53373e",
     "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-30122026": "f3e410c520cbe703d9f604985cc2eec523bf6242503776548e0ed05fab1b586d",
-    "https://www.mindigital.gr/archives/9531": "1032ed38b294d9d3acb5a56012668b741a389258ed492cc6d8c4ab826d5222f5"
+    "https://www.mindigital.gr/archives/9531": "1032ed38b294d9d3acb5a56012668b741a389258ed492cc6d8c4ab826d5222f5",
+    "https://minfin.gov.gr/ypethoo-aade-nees-prothesmies-gia-ti-v1-fasi-ton-psifiakonparastatikon-diakinisis/": "fd4ee9a2289fd81ac4ed010decdb1cb42d24c2afd91558973de8d196c6134a0c",
+    "https://minfin.gov.gr/nikos-papathanasis-egkrithike-i-exeidikefsi-tou-ethnikou-programmatos-anaptyxis-2026-2030/": "54901792ff9863b9d3bb297b2c278a48782d93bc71d6570935936999c43b6fad",
+    "https://minfin.gov.gr/anartisi-prosorinon-pinakon-prokrinomenon-kai-apokleiomenon-ypopsifion-tis-yp-arith-163017-09-10-2026-prosklisis-ekdilosis-endiaferontos-gia-tin-kalypsi-tis-theseos-tou-proedrou-tou-dioikiti/": "26429899f23dc26c63c48f9d91b9d77b0dbee61727b9e584320601c194e57918"
   },
   "schema": 2
 }
