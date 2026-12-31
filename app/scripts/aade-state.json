@@ -1,19 +1,19 @@
 {
   "sources": {
     "transport": {
-      "checkedAt": "2026-12-31T06:22:42Z",
+      "checkedAt": "2026-12-31T19:51:23Z",
       "failures": 0
     },
     "digital": {
-      "checkedAt": "2026-12-31T06:22:42Z",
+      "checkedAt": "2026-12-31T19:51:23Z",
       "failures": 0
     },
     "aade": {
-      "checkedAt": "2026-12-31T06:22:42Z",
+      "checkedAt": "2026-12-31T19:51:23Z",
       "failures": 0
     },
     "finance": {
-      "checkedAt": "2026-12-31T06:22:42Z",
+      "checkedAt": "2026-12-31T19:51:23Z",
       "failures": 0
     }
   },
@@ -261,7 +261,19 @@
     "https://www.mindigital.gr/archives/9531": "1032ed38b294d9d3acb5a56012668b741a389258ed492cc6d8c4ab826d5222f5",
     "https://minfin.gov.gr/ypethoo-aade-nees-prothesmies-gia-ti-v1-fasi-ton-psifiakonparastatikon-diakinisis/": "fd4ee9a2289fd81ac4ed010decdb1cb42d24c2afd91558973de8d196c6134a0c",
     "https://minfin.gov.gr/nikos-papathanasis-egkrithike-i-exeidikefsi-tou-ethnikou-programmatos-anaptyxis-2026-2030/": "54901792ff9863b9d3bb297b2c278a48782d93bc71d6570935936999c43b6fad",
-    "https://minfin.gov.gr/anartisi-prosorinon-pinakon-prokrinomenon-kai-apokleiomenon-ypopsifion-tis-yp-arith-163017-09-10-2026-prosklisis-ekdilosis-endiaferontos-gia-tin-kalypsi-tis-theseos-tou-proedrou-tou-dioikiti/": "26429899f23dc26c63c48f9d91b9d77b0dbee61727b9e584320601c194e57918"
+    "https://minfin.gov.gr/anartisi-prosorinon-pinakon-prokrinomenon-kai-apokleiomenon-ypopsifion-tis-yp-arith-163017-09-10-2026-prosklisis-ekdilosis-endiaferontos-gia-tin-kalypsi-tis-theseos-tou-proedrou-tou-dioikiti/": "26429899f23dc26c63c48f9d91b9d77b0dbee61727b9e584320601c194e57918",
+    "https://minfin.gov.gr/nikos-papathanasis-sto-100-i-ektelesi-tou-anaptyxiakou-programmatos-dimosion-ependyseon-to-2026-enischyetai-i-dynamiki-tis-anaptyxis-me-koinoniko-prosimo/": "ec0de182235ce11faed8c4337c7480c4f1c39d520ffdfa910e0970cd8f275e02",
+    "https://minfin.gov.gr/anakoinosi-typou-ton-ypourgeion-ethnikis-oikonomias-kai-oikonomikon-kai-koinonikis-synochis-kai-oikogeneias-sto-espa-i-ypostirixi-paidion-me-anapiria-i-anaptyxiakes-diataraches-eos-exi-eton/": "8eda3fde73dc4f2cad71d01d51643904b9a2bc4f56d314724c2ab0a26ce3ce20",
+    "https://minfin.gov.gr/diakiryxi-v-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-katallilou-gia-ti-stegasi-tis-ypiresias-dimosia-oikonomiki-ypiresia-florinasd-o-y-florinas-tis-anexartitis-archis-dimosion-esod/": "e3e4095714c4573c38b8f10206dceb6604fbb9cefb02c7ae0bf9e8e389af0547",
+    "https://minfin.gov.gr/diakiryxi-g-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-katallilou-gia-ti-stegasi-tis-ypiresias-diefthynsi-astynomias-florinas-kai-ton-yfistamenon-ypiresion-tis-edras-tis/": "b0b6680256d9a02bec40169456931d3a8cb967497669e59bc608da4f9b70b05c",
+    "https://minfin.gov.gr/diakiryxi-a-epanaliptikis-meiodotikis-dimoprasias-misthosis-akinitou-katallilou-gia-ti-stegasi-tis-ypiresias-tmima-epitheorisis-ergasiakon-scheseont-e-e-s-florinas-tis-anexartitis-archis-epitheori/": "27e4d03c846e090149a71c073bf5b9780cbd64537e5bbd9b149b7f322dd73494",
+    "https://minfin.gov.gr/diakiryxi-meiodotikis-dimoprasias-misthosis-akinitou-katallilou-gia-ti-stegasi-tis-ypiresias-tmimatos-genikon-archeion-tou-kratous/": "64598740dfa741ae7085b12c14f55a358618376523461b6bd449e583a00f22ae",
+    "https://minfin.gov.gr/anakoinosi-gia-to-deltio-miniaion-stoicheion-genikis-kyvernisis-noemvriou-2026/": "a5273d1a83f1c19ea2344a474b87eaa33fca3e3a4a9fa3a1471c5264e495000b",
+    "https://minfin.gov.gr/kyriakos-pierrakakis-i-meiosi-tou-chreous-ypervainei-ena-komma-kai-mia-kyvernisi-einai-ethniki-kataktisi-to-2027-boroume-na-apeleftherosoume-nees-anaptyxiakes-dynameis-oste-i-pr/": "54cfa86917c0c535f1625d1e837fdf90602d226ccb2c46357c884ec2be706159",
+    "https://minfin.gov.gr/prosklisi-me-titlo-draseis-psifiopoiisis-kai-aftomatopoiisis-diadikasion-ypoprogramma-a%ce%84-gia-ti-synechisi-tis-chrimatodotisis-ergon-tou-tameiou-anakampsis-kai-anthektikotitas/": "6021abf416f736a7f31074b19ad8e68623e516c753387f4ce3a36f10a90423d7",
+    "https://minfin.gov.gr/prosklisi-me-titlo-draseis-endynamosis-dioikitikis-ikanotitas-eblekomenon-foreon-ekdosi-4-0/": "81c63ace027141a4fc4dea71fd5be9a9f1fa9f10ef00fcd06ec0c35f0b8ff743",
+    "https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-31122026": "afcb65fa2e690ed805c5e61621ef0b98a861fca329cf041e2304db650b38981b",
+    "https://www.mindigital.gr/archives/9560": "549db15566328b0bd19609200242df3982f7bf19cb07512856b583205d085e8d"
   },
   "schema": 2
 }
